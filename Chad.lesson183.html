@@ -54,7 +54,7 @@
         .zy-neutral { position: absolute; top: -11px; left: 50%; transform: translateX(-50%); font-size: 11px; }
         
         .en-trans { color: #777; font-size: 15px; font-style: italic; margin-left: 85px; width: 100%; }
-        .grammar-box { background: #FFF9F0; border: 1px solid #E6D5B8; border-radius: 8px; padding: 15px; margin: 15px 0; }
+        .grammar-box { background: #FFF9F0; border: 1px solid #E6D5B8; border-radius: 8px; padding: 15px; margin: 15px 0; scroll-margin-top: 140px; }
         .wrong { color: #D9534F; font-size: 20px; font-weight: bold;}
         .correct { color: #5CB85C; font-size: 20px; font-weight: bold;}
         .note { font-size: 14px; color: #666; margin-bottom: 10px; }
@@ -86,9 +86,31 @@
             <li><a href="#sec-1">Measure Words & Verbs for Clothes</a></li>
             <li><a href="#sec-2">Mid-Autumn & Teachers' Day</a></li>
             <li><a href="#sec-3">Video Games & Comic Books</a></li>
-            <li><a href="#sec-4">Pronunciation Practice (發音練習)</a></li>
-            <li><a href="#sec-5">Authentic Expressions (道地說法)</a></li>
-            <li><a href="#sec-6">Clock & Carve (鐘與刻)</a></li>
+            <li><a href="#sec-4">Pronunciation Practice (發音練習)</a>
+                <ul>
+                    <li><a href="#pn-1">1. 終於 (Zhōngyú)</a></li>
+                    <li><a href="#pn-2">2. 樓梯 (Lóutī)</a></li>
+                    <li><a href="#pn-3">3. 健康 (Jiànkāng)</a></li>
+                </ul>
+            </li>
+            <li><a href="#sec-5">Authentic Expressions (道地說法)</a>
+                <ul>
+                    <li><a href="#rl-1">1. Floor (樓) vs. Building (大樓)</a></li>
+                    <li><a href="#rl-2">2. Feeling Unwell vs. Physical Pain</a></li>
+                    <li><a href="#rl-3">3. Eat Well vs. Eat More Rice</a></li>
+                    <li><a href="#rl-4">4. Awesome</a></li>
+                    <li><a href="#rl-5">5. Let's Do Something</a></li>
+                    <li><a href="#rl-6">6. Expressing 'A New Restaurant'</a></li>
+                    <li><a href="#rl-7">7. Translating 'Totally Vegetarian'</a></li>
+                    <li><a href="#rl-8">8. Using 又...又... (Both... and...)</a></li>
+                </ul>
+            </li>
+            <li><a href="#sec-6">Clock & Carve (鐘與刻)</a>
+                <ul>
+                    <li><a href="#cc-1">1. 鐘 (zhōng) - Clock / Bell</a></li>
+                    <li><a href="#cc-2">2. 刻 (kè) - Carve / Moment</a></li>
+                </ul>
+            </li>
             <li><a href="#sec-7">Homework Part 1: Translation</a></li>
             <li><a href="#sec-8">Homework Part 2: Reading</a></li>
         </ol>
@@ -357,9 +379,9 @@
         });
 
         let pronHtml = `<div class="section" id="sec-4"><h2>5. Pronunciation Practice (發音練習)</h2>`;
-        pronNotes.forEach(p => {
+        pronNotes.forEach((p, pIdx) => {
             pronHtml += `
-                <div class="grammar-box">
+                <div class="grammar-box" id="pn-${pIdx+1}">
                     <div style="font-weight:bold; margin-bottom: 5px;">${p.title}</div>
                     <div class="note">${p.note}</div>
                     <div class="item-content" style="margin-top: 10px; align-items:center;">
@@ -377,9 +399,9 @@
         container.innerHTML += pronHtml;
 
         let ruleHtml = `<div class="section" id="sec-5"><h2>6. Authentic Expressions (道地說法 ❌ vs ✅)</h2>`;
-        rules.forEach(rule => {
+        rules.forEach((rule, rIdx) => {
             ruleHtml += `
-                <div class="grammar-box">
+                <div class="grammar-box" id="rl-${rIdx+1}">
                     <div style="font-weight:bold; margin-bottom: 5px;">${rule.title}</div>
                     <div class="note">${rule.note}</div>
                     <div class="item-content" style="margin-top: 15px; align-items:center;">
@@ -403,7 +425,7 @@
             <div class="section" id="sec-6">
                 <h2>7. Character Etymology: 鐘 (Clock) & 刻 (Carve / Moment)</h2>
                 
-                <div class="grammar-box">
+                <div class="grammar-box" id="cc-1">
                     <div style="font-weight:bold; font-size:18px; color:#8C6239;">鐘 (zhōng) - Clock / Bell</div>
                     <p class="note" style="margin-top:8px;">Etymology note: The character '鐘' originates from a large ancient bell (大鐘). Therefore, '時鐘' means a clock.</p>
                     <div style="text-align:center; margin:15px 0;">
@@ -429,7 +451,7 @@
                     <div class="en-trans" style="margin-top:5px;">How many hours does your wife spend in the living room a day?</div>
                 </div>
 
-                <div class="grammar-box" style="margin-top:20px;">
+                <div class="grammar-box" id="cc-2" style="margin-top:20px;">
                     <div style="font-weight:bold; font-size:18px; color:#8C6239;">刻 (kè) - Carve / Moment</div>
                     <p class="note" style="margin-top:8px;">Etymology note: Originally meant 'to carve' (刻東西). Ancient people used water-dripping clepsydras (called 刻漏) to measure time. However, nobody in modern Taiwan uses '一刻' to mean 15 minutes anymore.</p>
                     <div style="text-align:center; margin:15px 0;">
