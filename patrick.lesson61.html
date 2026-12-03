@@ -277,6 +277,7 @@
                         type: "table",
                         subId: "sub-1-1",
                         title: "1. Key Vocabulary",
+                        note: "正在 and 可能 were taught before — see <a href=\"https://jany-mandarin.github.io/patrick.lesson59.html#sub-1-3\" target=\"_blank\">Lesson 59 (正在)</a> and <a href=\"https://jany-mandarin.github.io/patrick.lesson59.html#sub-2-5\" target=\"_blank\">Lesson 59 (可能)</a>.",
                         tableHeaders: ["中文 (Chinese)", "英文 (English)"],
                         tableRows: [
                             ["正(zhèng)在(zài)", "currently / in the middle of"],
@@ -307,7 +308,7 @@
                         type: "grammar",
                         subId: "sub-1-3",
                         title: "3. 怎么没... (zěnme méi)",
-                        note: "<b>Explanation:</b> Used to ask, or show concern about, why someone didn't do something.",
+                        note: "<b>Explanation:</b> Used to ask, or show concern about, why someone didn't do something. We taught 怎么 before — see <a href=\"https://jany-mandarin.github.io/patrick.lesson57.html#sub-2-1\" target=\"_blank\">Lesson 57</a>.",
                         examples: [
                             { zh: "我(wǒ)今(jīn)天(tiān)怎(zěn)么(me)没(méi)看(kàn)见(jiàn)他(tā)？因(yīn)为(wèi)他(tā)开(kāi)车(chē)出(chū)去(qù)了(le)！下(xià)午(wǔ)可(kě)能(néng)回(huí)来(lái)。", en: "Why haven't I seen him today? Because he drove out! He might come back this afternoon." },
                             { zh: "你(nǐ)今(jīn)天(tiān)怎(zěn)么(me)没(méi)来(lái)上(shàng)班(bān)？因(yīn)为(wèi)我(wǒ)感(gǎn)冒(mào)了(le)。", en: "Why didn't you come to work today? Because I caught a cold." }
@@ -456,6 +457,7 @@
                 } else if (item.type === "table") {
                     html += `<div class="grammar-box" ${anchorAttr}>
                         <div style="font-weight:bold; font-size:17px; color:#8C6239; margin-bottom:8px;">${item.title}</div>`;
+                    if(item.note) html += `<div class="note">${item.note}</div>`;
                     if(item.image) html += `<img src="${item.image}" class="lesson-img" alt="Vocabulary Image">`;
 
                     html += `<table class="custom-table"><thead><tr>`;
