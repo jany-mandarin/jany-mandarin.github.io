@@ -459,6 +459,37 @@ function parseZhuyinDOM() {
 
 // ====== Audio Reading (speaker labels are plain text, outside .audio-unit, so they are never read) ======
 let currentUtteranceText = "";
+let audioQueue = [];
+let audioQueueIndex = 0;
+let audioQueueTimer = null;
+// 把整段文字切成以逗號/句號/驚嘆號/問號/冒號結尾的小段，
+// 每段念完後用 setTimeout 插入真正的停頓，逗號/冒號停短一點、句號/驚嘆號/問號停長一點
+function splitIntoChunks(text) {
+  const regex = /([^，。！？：]+)([，。！？：]?)/g;
+  let chunks = [];
+  let m;
+  while ((m = regex.exec(text)) !== null) {
+    if (!m[1]) continue;
+    let punct = m[2];
+    let pause = 150;
+    if (punct === '，' || punct === '：') pause = 400;
+    else if (punct === '。' || punct === '！' || punct === '？') pause = 650;
+    chunks.push({ text: m[1] + punct, pauseAfter: pause });
+  }
+  return chunks;
+}
+function speakQueue() {
+  if (audioQueueIndex >= audioQueue.length) { currentUtteranceText = ""; return; }
+  const chunk = audioQueue[audioQueueIndex];
+  const utterance = new SpeechSynthesisUtterance(chunk.text);
+  utterance.lang = 'zh-TW';
+  utterance.rate = 0.85;
+  utterance.onend = () => {
+    audioQueueIndex++;
+    audioQueueTimer = setTimeout(speakQueue, chunk.pauseAfter);
+  };
+  speechSynthesis.speak(utterance);
+}
 function playAudioText(btn) {
   let container = btn.closest('.audio-unit');
   let zyDiv = container ? container.querySelector('.zy-text') : null;
@@ -467,17 +498,14 @@ function playAudioText(btn) {
   let wraps = zyDiv.querySelectorAll('.zy-char-wrap');
   let cleanText = "";
   if (wraps.length > 0) {
-    let strArr = [];
-    wraps.forEach(w => {
+    let clone = zyDiv.cloneNode(true);
+    clone.querySelectorAll('.zy-char-wrap').forEach(w => {
       let charEl = w.querySelector('.zy-char');
-      let symEl = w.querySelector('.zy-symbols');
-      let toneEl = w.querySelector('.zy-tone');
-      let neuEl = w.querySelector('.zy-neutral');
-      if (!charEl) return;
-      let ch = charEl.innerText;
-      strArr.push(ch);
+      if (!charEl) { w.remove(); return; }
+      w.replaceWith(document.createTextNode(charEl.innerText));
     });
-    cleanText = strArr.join('');
+    clone.querySelectorAll('br').forEach(br => br.replaceWith(document.createTextNode('。')));
+    cleanText = clone.textContent.replace(/\s+/g, '').replace(/。+/g, '。');
   } else {
     cleanText = zyDiv.innerText.replace(/\(.*?\)/g, '');
   }
@@ -490,12 +518,11 @@ function playAudioText(btn) {
   }
 
   speechSynthesis.cancel();
+  clearTimeout(audioQueueTimer);
   currentUtteranceText = cleanText;
-  const utterance = new SpeechSynthesisUtterance(cleanText);
-  utterance.lang = 'zh-TW';
-  utterance.rate = 0.85;
-  utterance.onend = () => { currentUtteranceText = ""; };
-  speechSynthesis.speak(utterance);
+  audioQueue = splitIntoChunks(cleanText);
+  audioQueueIndex = 0;
+  speakQueue();
 }
 
 let zyVisible = true;
