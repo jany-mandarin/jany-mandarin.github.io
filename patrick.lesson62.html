@@ -286,7 +286,7 @@
                         title: "2. 第 (dì) + Number + 题 (tí)",
                         note: "<b>Explanation:</b> Review — see <a href=\"https://jany-mandarin.github.io/patrick.lesson58.html#b3\" target=\"_blank\">Lesson 58</a> (第 + number + measure word).",
                         examples: [
-                            { zh: "我(wǒ)看(kàn)不(bú)懂(dǒng)第(dì)29题(tí)。", en: "I don't understand question 29." }
+                            { zh: "我(wǒ)看(kàn)不(bu)懂(dǒng)第(dì)29题(tí)。", en: "I don't understand question 29." }
                         ]
                     },
                     {
@@ -334,7 +334,10 @@
                         examples: [
                             { zh: "都(dōu)八(bā)点(diǎn)了(le)，快(kuài)起(qǐ)床(chuáng)吧(ba)！", en: "It's already 8 o'clock, hurry up and get out of bed!" },
                             { zh: "你(nǐ)都(dōu)十(shí)岁(suì)了(le)，可(kě)以(yǐ)自(zì)己(jǐ)洗(xǐ)衣(yī)服(fu)了(le)！", en: "You're already 10 years old, you can wash your own clothes now!" },
-                            { zh: "都(dōu)等(děng)他(tā)半(bàn)个(gè)小(xiǎo)时(shí)了(le)。", en: "I've already been waiting for him for half an hour." }
+                            { zh: "都(dōu)等(děng)他(tā)半(bàn)个(gè)小(xiǎo)时(shí)了(le)。", en: "I've already been waiting for him for half an hour." },
+                            { zh: "都(dōu)十(shí)二(èr)点(diǎn)了(le)！你(nǐ)怎(zěn)么(me)还(hái)没(méi)睡(shuì)觉(jiào)。", en: "It's already 12 o'clock! Why haven't you gone to sleep yet?", note: "<b>Review:</b> see <a href=\"https://jany-mandarin.github.io/patrick.lesson61.html#sub-1-3\" target=\"_blank\">Lesson 61</a> (怎么没...)." },
+                            { zh: "大(dà)家(jiā)都(dōu)回(huí)家(jiā)了(le)，公(gōng)司(sī)都(dōu)没(méi)有(yǒu)人(rén)了(le)。", en: "Everyone has gone home, there's no one left at the company." },
+                            { zh: "都(dōu)十(shí)点(diǎn)了(le)，别(bié)喝(hē)咖(kā)啡(fēi)了(le)。", en: "It's already 10 o'clock, stop drinking coffee.", note: "<b>Review:</b> see <a href=\"https://jany-mandarin.github.io/patrick.lesson61.html#sub-1-4\" target=\"_blank\">Lesson 61</a> (不要 = 别 + V.)." }
                         ]
                     },
                     {
@@ -388,6 +391,7 @@
                         item.examples.forEach(ex => {
                             let btnId = `play-btn-${counter}`;
                             let recId = `rec-${counter}`;
+                            if (ex.note) html += `<div class="note">${ex.note}</div>`;
                             html += `
                             <div class="item">
                                 <div class="sentence-row">
