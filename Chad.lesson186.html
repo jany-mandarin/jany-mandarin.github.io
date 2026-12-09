@@ -196,6 +196,37 @@
         }
 
         let currentUtteranceText = "";
+        let audioQueue = [];
+        let audioQueueIndex = 0;
+        let audioQueueTimer = null;
+        // 把整段文字切成以逗號/句號/驚嘆號/問號結尾的小段，
+        // 每段念完後用 setTimeout 插入真正的停頓，逗號停短一點、句號停長一點
+        function splitIntoChunks(text) {
+            const regex = /([^，。！？]+)([，。！？]?)/g;
+            let chunks = [];
+            let m;
+            while ((m = regex.exec(text)) !== null) {
+                if (!m[1]) continue;
+                let punct = m[2];
+                let pause = 150;
+                if (punct === '，') pause = 400;
+                else if (punct === '。' || punct === '！' || punct === '？') pause = 650;
+                chunks.push({ text: m[1] + punct, pauseAfter: pause });
+            }
+            return chunks;
+        }
+        function speakQueue() {
+            if (audioQueueIndex >= audioQueue.length) { currentUtteranceText = ""; return; }
+            const chunk = audioQueue[audioQueueIndex];
+            const utterance = new SpeechSynthesisUtterance(chunk.text);
+            utterance.lang = 'zh-TW';
+            utterance.rate = 0.85;
+            utterance.onend = () => {
+                audioQueueIndex++;
+                audioQueueTimer = setTimeout(speakQueue, chunk.pauseAfter);
+            };
+            speechSynthesis.speak(utterance);
+        }
 
         function playAudio(text, btn) {
             let cleanText = text.replace(/\(.*?\)/g, '')
@@ -217,13 +248,12 @@
                 return;
             }
 
-            speechSynthesis.cancel(); 
+            speechSynthesis.cancel();
+            clearTimeout(audioQueueTimer);
             currentUtteranceText = cleanText;
-            const utterance = new SpeechSynthesisUtterance(cleanText);
-            utterance.lang = 'zh-TW';
-            utterance.rate = 0.85;
-            utterance.onend = () => { currentUtteranceText = ""; };
-            speechSynthesis.speak(utterance);
+            audioQueue = splitIntoChunks(cleanText);
+            audioQueueIndex = 0;
+            speakQueue();
         }
 
         let mediaRecorders = {};
