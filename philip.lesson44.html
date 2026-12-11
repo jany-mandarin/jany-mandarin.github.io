@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>菲利普的第44堂中文课</title>
+    <style>
+        :root { --bg: #FDFBF7; --primary: #D4A373; --text: #4a4a4a; --white: #fff; --sidebar-width: 280px; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Helvetica Neue', Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; margin: 0; padding: 0; display: flex; transition: margin-left 0.3s ease; }
+
+        /* 左侧收合大纲导览列 */
+        .sidebar { width: var(--sidebar-width); background: #FFF9F0; border-right: 1px solid #E6D5B8; height: 100vh; position: fixed; top: 0; left: 0; overflow-y: auto; padding: 20px; box-sizing: border-box; transition: transform 0.3s ease; z-index: 1000; }
+        .sidebar.collapsed { transform: translateX(-100%); }
+        .sidebar h3 { margin-top: 0; color: #8C6239; font-size: 18px; border-bottom: 2px solid var(--primary); padding-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+        .sidebar ul { padding-left: 15px; margin: 5px 0 15px 0; list-style-type: disc; }
+        .sidebar li { margin-bottom: 6px; font-size: 13px; }
+        .sidebar .main-menu-item { font-weight: bold; margin-bottom: 4px; font-size: 14px; list-style-type: none; margin-left: -15px; }
+        .sidebar a { color: #555; text-decoration: none; display: block; }
+        .sidebar a:hover { color: #8C6239; font-weight: bold; }
+
+        /* 切换按钮 */
+        .sidebar-toggle { position: fixed; top: 15px; left: 15px; z-index: 1100; background: var(--primary); color: white; border: none; padding: 8px 12px; border-radius: 6px; cursor: pointer; font-size: 14px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+
+        /* 主内容区 */
+        .main-content { margin-left: var(--sidebar-width); width: calc(100% - var(--sidebar-width)); padding: 20px 40px; box-sizing: border-box; }
+        .main-content > * { max-width: 1050px; margin-left: auto; margin-right: auto; }
+        .main-content.expanded { margin-left: 0; width: 100%; }
+
+        /* 右上角固定导览列 */
+        .top-nav { position: fixed; top: 15px; right: 25px; z-index: 1050; display: flex; gap: 15px; font-size: 15px; font-weight: bold; }
+        .top-nav a { color: var(--primary); text-decoration: none; }
+        .top-nav a:hover { text-decoration: underline; color: #B5835A; }
+
+        .header { text-align: center; border-bottom: 2px solid var(--primary); padding-bottom: 10px; margin-bottom: 20px; margin-top: 20px; }
+
+        .controls { position: sticky; top: 0; background: var(--bg); padding: 15px; text-align: center; border-bottom: 1px solid #ccc; z-index: 100; margin-bottom: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); display: flex; justify-content: center; gap: 10px; }
+        button.control-btn { background: var(--primary); color: white; border: none; padding: 10px 15px; border-radius: 6px; cursor: pointer; font-size: 14px; font-weight: bold; }
+        button.control-btn:hover { background: #B5835A; }
+
+        /* 图示化按钮 */
+        .icon-btn { background: #f8f9fa; border: 1px solid #ddd; border-radius: 50%; width: 38px; height: 38px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; font-size: 16px; margin-right: 5px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); transition: background 0.2s; }
+        .icon-btn:hover { background: #e9ecef; }
+        .rec-btn.recording { background: #ff4d4f; color: white; animation: pulse 1.5s infinite; border-color: #ff4d4f; }
+        .play-rec-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+
+        h2 { color: #8C6239; border-left: 5px solid var(--primary); padding-left: 10px; margin-top: 30px; }
+        .section { margin-bottom: 30px; background: var(--white); padding: 20px; border-radius: 12px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .item { margin-bottom: 20px; display: flex; flex-direction: column; border-bottom: 1px dashed #eee; padding-bottom: 15px; }
+        .item-content { display: flex; align-items: center; flex-wrap: wrap; margin-bottom: 5px; gap: 5px; }
+
+        .grammar-box { background: #FFF9F0; border: 1px solid #E6D5B8; border-radius: 8px; padding: 15px; margin: 15px 0; scroll-margin-top: 80px; }
+        .note { font-size: 20px; color: #555; margin-top: 10px; margin-bottom: 10px; line-height: 1.6; background: #fdfaf6; padding: 8px 14px; border-left: 3px solid #D4A373; border-radius: 4px; }
+
+        /* 表格样式统一强制设定 */
+        .custom-table { width: 100%; border-collapse: collapse; margin: 12px 0; background: #fff; border-radius: 6px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.05); table-layout: fixed; }
+        .custom-table th, .custom-table td { border: 1px solid #E6D5B8; padding: 12px; text-align: left; vertical-align: top; font-size: 15px; color: #4a4a4a; line-height: 1.6; font-family: 'Helvetica Neue', Arial, sans-serif; word-wrap: break-word; }
+        .custom-table th { background: #F4EAD3; color: #8C6239; font-weight: bold; text-align: center; font-size: 16px; }
+
+        .vocab-table th:nth-child(1), .vocab-table td:nth-child(1) { width: 40%; font-weight: bold; background: #FAF3E0; }
+        .vocab-table th:nth-child(2), .vocab-table td:nth-child(2) { width: 60%; }
+
+        /* 内嵌图片样式 */
+        .inline-img { max-width: 240px; width: 100%; height: auto; border-radius: 8px; border: 1px solid #E6D5B8; box-shadow: 0 2px 5px rgba(0,0,0,0.05); display: block; margin: 10px auto; }
+
+        /* 录音播放器独立换行区块 */
+        .audio-player-container { width: 100%; margin-top: 8px; }
+        .audio-player-container audio { width: 100%; height: 36px; }
+
+        /* 上排拼音与汉字排版 */
+        .pinyin-group { display: inline-flex; flex-direction: column; align-items: center; margin-right: 3px; vertical-align: bottom; }
+        .py-text { font-size: 11px; color: #777; line-height: 1; margin-bottom: 2px; display: block; text-align: center; white-space: nowrap; }
+        .hz-text { font-size: 24px; font-family: 'Helvetica Neue', Arial, sans-serif; line-height: 1.2; font-weight: normal; text-align: center; }
+
+        .en-trans { color: #666; font-size: 15px; font-style: italic; margin-top: 5px; display: block; }
+
+        /* 隐藏拼音与英文的控制类 */
+        body.hide-pinyin .py-text { display: none !important; }
+        body.hide-english .en-trans { display: none !important; }
+
+        @media (max-width: 900px) {
+            .sidebar { transform: translateX(-100%); }
+            .sidebar.active { transform: translateX(0); }
+            .main-content { margin-left: 0; width: 100%; padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <button class="sidebar-toggle" onclick="toggleSidebar()">☰ 目录</button>
+
+    <div class="sidebar" id="sidebar">
+        <h3>📖 目录 (Outline) <button style="background:none; border:none; color:#8C6239; font-weight:bold; cursor:pointer; font-size:16px;" onclick="toggleSidebar()">×</button></h3>
+        <ul style="padding-left: 0; list-style: none;">
+            <li class="main-menu-item"><a href="#sec-0">一、暖身</a></li>
+            <ul>
+                <li><a href="#item-0-0">1. 最低配</a></li>
+                <li><a href="#item-0-1">2. 应急电源/备用电源/不间断电源</a></li>
+            </ul>
+            <li class="main-menu-item" style="margin-top:10px;"><a href="#sec-1">二、上次作业</a></li>
+            <ul>
+                <li><a href="#item-1-0">1. 卷土重来</a></li>
+                <li><a href="#item-1-1">2. 再度翻红</a></li>
+                <li><a href="#item-1-2">3. 受到...青睐</a></li>
+                <li><a href="#item-1-3">4. 藏起来/收藏</a></li>
+                <li><a href="#item-1-4">5. 味道</a></li>
+                <li><a href="#item-1-5">6. 外拍实操/外拍练习</a></li>
+            </ul>
+            <li class="main-menu-item" style="margin-top:10px;"><a href="#sec-2">三、新闻</a></li>
+            <ul>
+                <li><a href="#item-2-0">1. 翼</a></li>
+                <li><a href="#item-2-1">2. 遮</a></li>
+                <li><a href="#item-2-2">3. 乱码</a></li>
+                <li><a href="#item-2-3">4. 侧</a></li>
+                <li><a href="#item-2-4">5. 可疑</a></li>
+            </ul>
+        </ul>
+    </div>
+
+    <!-- 右上角固定导览列 -->
+    <div class="top-nav">
+        <a href="https://jany-mandarin.github.io/philip.html">Index</a>
+        <a href="https://jany-mandarin.github.io/philip.lesson43.html">第43堂</a>
+    </div>
+
+    <div class="main-content" id="mainContent">
+        <div class="header">
+            <h1>菲利普的第44堂中文课</h1>
+            <p>日期：2026/12/11</p>
+        </div>
+
+        <div class="controls">
+            <button class="control-btn" onclick="togglePinyin()">隐藏/显示拼音</button>
+            <button class="control-btn" onclick="toggleEnglish()">隐藏/显示英文</button>
+        </div>
+
+        <div id="content"></div>
+    </div>
+
+    <script>
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const mainContent = document.getElementById('mainContent');
+            if (window.innerWidth <= 900) {
+                sidebar.classList.toggle('active');
+                return;
+            }
+
+            let anchorEl = null, anchorTop = null;
+            document.querySelectorAll('.grammar-box[id], .section[id]').forEach(el => {
+                const top = el.getBoundingClientRect().top;
+                if (top <= 160) { anchorEl = el; anchorTop = top; }
+            });
+
+            sidebar.classList.toggle('collapsed');
+            mainContent.classList.toggle('expanded');
+
+            if (anchorEl) {
+                const delta = anchorEl.getBoundingClientRect().top - anchorTop;
+                const prevScrollBehavior = document.documentElement.style.scrollBehavior;
+                document.documentElement.style.scrollBehavior = 'auto';
+                window.scrollBy(0, delta);
+                document.documentElement.style.scrollBehavior = prevScrollBehavior;
+            }
+        }
+
+        function parsePinyin(text) {
+            const regex = /([一-龥a-zA-Z0-9，。？！、：“”‘’()./])\((.*?)\)/g;
+            let parsed = text.replace(regex, (match, char, py) => {
+                return `<span class="pinyin-group"><span class="py-text">${py}</span><span class="hz-text">${char}</span></span>`;
+            });
+            return parsed;
+        }
+
+        let currentUtterance = null;
+        function playAudio(text) {
+            let cleanText = text.replace(/\(.*?\)/g, '');
+            if (speechSynthesis.speaking) {
+                speechSynthesis.cancel();
+                if (currentUtterance === cleanText) {
+                    currentUtterance = null;
+                    return;
+                }
+            }
+            const utterance = new SpeechSynthesisUtterance(cleanText);
+            utterance.lang = 'zh-CN';
+            utterance.rate = 0.85;
+            utterance.onend = () => { currentUtterance = null; };
+            currentUtterance = cleanText;
+            speechSynthesis.speak(utterance);
+        }
+
+        let mediaRecorders = {};
+        let audioUrls = {};
+
+        async function toggleRecord(btn, id) {
+            if (!mediaRecorders[id] || mediaRecorders[id].state === "inactive") {
+                try {
+                    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                    let chunks = [];
+                    let recorder = new MediaRecorder(stream);
+
+                    recorder.ondataavailable = e => chunks.push(e.data);
+                    recorder.onstop = () => {
+                        const blob = new Blob(chunks, { 'type': 'audio/ogg; codecs=opus' });
+                        audioUrls[id] = URL.createObjectURL(blob);
+                        const playerContainer = document.getElementById(`audio-container-${id}`);
+                        playerContainer.innerHTML = `<audio controls src="${audioUrls[id]}"></audio>`;
+                    };
+
+                    recorder.start();
+                    mediaRecorders[id] = recorder;
+                    btn.innerHTML = "⏹️";
+                    btn.classList.add("recording");
+                } catch (err) {
+                    alert("麦克风权限被拒绝或不支持。");
+                }
+            } else {
+                mediaRecorders[id].stop();
+                btn.innerHTML = "🎤";
+                btn.classList.remove("recording");
+            }
+        }
+
+        function audioCell(plainText, id) {
+            return `<div class="item-content" style="margin-top:8px;">
+                <button class="icon-btn" onclick="playAudio('${plainText}')" title="朗读">🔊</button>
+                <button class="icon-btn rec-btn" onclick="toggleRecord(this, '${id}')" title="录音">🎤</button>
+                <button class="icon-btn play-rec-btn" id="play-rec-${id}" onclick="playRecording('${id}')" disabled title="播放自己">▶</button>
+            </div>
+            <div class="audio-player-container" id="audio-container-${id}"></div>`;
+        }
+
+        function exampleBlock(zh, en, id) {
+            return `<div class="item" style="border:none; margin-top:10px; padding-bottom:0;">
+                <div class="item-content">
+                    <button class="icon-btn" onclick="playAudio('${zh}')" title="朗读">🔊</button>
+                    <button class="icon-btn rec-btn" onclick="toggleRecord(this, '${id}')" title="录音">🎤</button>
+                    <button class="icon-btn play-rec-btn" id="play-rec-${id}" onclick="playRecording('${id}')" disabled title="播放自己">▶</button>
+                </div>
+                <div class="audio-player-container" id="audio-container-${id}"></div>
+                <div style="margin-top:5px;">${parsePinyin(zh)}</div>
+                <div class="en-trans">${en}</div>
+            </div>`;
+        }
+
+        const wingRows = [
+            { zh: "机(jī)翼(yì)", plain: "机翼", en: "airplane wing" },
+            { zh: "滑(huá)翔(xiáng)翼(yì)", plain: "滑翔翼", en: "hang glider (the wing itself)" },
+            { zh: "不(bú)翼(yì)而(ér)飞(fēi)", plain: "不翼而飞", en: "to vanish without a trace (idiom, lit. \"flew away without wings\")", note: "没(méi)有(yǒu)翅(chì)膀(bǎng)但(dàn)就(jiù)突(tū)然(rán)飞(fēi)走(zǒu)了(le)" }
+        ];
+        const wingRowsHtml = wingRows.map((r, idx) =>
+            `<tr><td>${parsePinyin(r.zh)}${audioCell(r.plain, 'rec-wing-' + idx)}${r.note ? `<div style="font-size:14px; color:#8C6239; margin-top:6px;">${parsePinyin(r.note)}</div>` : ''}</td><td>${r.en}</td></tr>`
+        ).join('');
+
+        const lessonData = [
+            {
+                title: "一、暖身",
+                items: [
+                    {
+                        type: "grammar",
+                        title: "1. 最(zuì)低(dī)配(pèi)",
+                        notes: ["解释：最(zuì)低(dī)标(biāo)准(zhǔn)配(pèi)备(bèi)也(yě)可(kě)以(yǐ)说(shuō)最(zuì)低(dī)标(biāo)配(pèi)（台(tái)湾(wān)用(yòng)语(yǔ)），或(huò)最(zuì)低(dī)配(pèi)（中(zhōng)国(guó)用(yòng)语(yǔ)）。只(zhǐ)有(yǒu)最(zuì)基(jī)本(běn)功(gōng)能(néng)的(de)东(dōng)西(xi)，不(bù)能(néng)再(zài)更(gèng)少(shǎo)了(le)，可(kě)以(yǐ)用(yòng)在(zài)电(diàn)脑(nǎo)、房(fáng)子(zi)、车(chē)子(zi)、工(gōng)作(zuò)、衣(yī)服(fu)、旅(lǚ)行(xíng)。"],
+                        examples: [
+                            { zh: "那(nà)台(tái)电(diàn)脑(nǎo)我(wǒ)买(mǎi)最(zuì)低(dī)配(pèi)，因(yīn)为(wèi)平(píng)常(cháng)我(wǒ)也(yě)只(zhǐ)是(shì)看(kàn)看(kàn)信(xìn)、打(dǎ)打(dǎ)字(zì)。", en: "I bought the base configuration for that computer, because normally I just check email and type a bit." },
+                            { zh: "这(zhè)间(jiān)房(fáng)间(jiān)是(shì)最(zuì)低(dī)配(pèi)的(de)，只(zhǐ)有(yǒu)床(chuáng)、桌(zhuō)椅(yǐ)和(hé)冰(bīng)箱(xiāng)，因(yīn)为(wèi)我(wǒ)只(zhǐ)有(yǒu)一(yí)个(gè)人(rén)住(zhù)。", en: "This room has the bare minimum setup — just a bed, a desk and chair, and a fridge — because I live alone." },
+                            { zh: "刚(gāng)开(kāi)始(shǐ)拍(pāi)照(zhào)，不(bú)用(yòng)买(mǎi)到(dào)最(zuì)好(hǎo)，只(zhǐ)要(yào)买(mǎi)一(yí)个(gè)相(xiàng)机(jī)和(hé)一(yí)个(gè)镜(jìng)头(tóu)的(de)最(zuì)低(dī)配(pèi)就(jiù)好(hǎo)。", en: "When you're just starting out in photography, you don't need to buy the best — just the minimum setup of one camera and one lens is fine." },
+                            { zh: "那(nà)个(gè)工(gōng)作(zuò)的(de)最(zuì)低(dī)配(pèi)就(jiù)只(zhǐ)是(shì)要(yào)会(huì)打(dǎ)字(zì)就(jiù)行(xíng)。", en: "The bare minimum requirement for that job is just knowing how to type." },
+                            { zh: "第(dì)一(yī)次(cì)去(qù)惠(huì)灵(líng)顿(dùn)玩(wán)，去(qù)港(gǎng)口(kǒu)边(biān)周(zhōu)末(mò)市(shì)集(jí)走(zǒu)走(zǒu)是(shì)观(guān)光(guāng)客(kè)的(de)最(zuì)低(dī)配(pèi)行(xíng)程(chéng)。", en: "The first time visiting Wellington, strolling around the waterfront weekend market is the bare-minimum itinerary for a tourist." }
+                        ]
+                    },
+                    {
+                        type: "grammar",
+                        title: "2. 应(yìng)急(jí)电(diàn)源(yuán) / 备(bèi)用(yòng)电(diàn)源(yuán) / 不(bú)间(jiàn)断(duàn)电(diàn)源(yuán)",
+                        notes: ["解释：在(zài)中(zhōng)国(guó)这(zhè)三(sān)个(gè)词(cí)都(dōu)可(kě)以(yǐ)使(shǐ)用(yòng)，紧(jǐn)急(jí)电(diàn)源(yuán)等(děng)于(yú)备(bèi)用(yòng)电(diàn)源(yuán)，就(jiù)是(shì)在(zài)突(tū)然(rán)状(zhuàng)况(kuàng)下(xià)，有(yǒu)其(qí)他(tā)可(kě)以(yǐ)使(shǐ)用(yòng)的(de)电(diàn)源(yuán)，不(bú)间(jiàn)断(duàn)电(diàn)源(yuán)就(jiù)是(shì)UPS。"],
+                        examples: [
+                            { zh: "我(wǒ)们(men)家(jiā)有(yǒu)装(zhuāng)不(bú)间(jiàn)断(duàn)电(diàn)源(yuán)，这(zhè)样(yàng)就(jiù)算(suàn)家(jiā)里(lǐ)停(tíng)电(diàn)，也(yě)有(yǒu)紧(jǐn)急(jí)备(bèi)用(yòng)电(diàn)源(yuán)。", en: "Our home has an uninterruptible power supply installed, so even if the power goes out at home, we still have emergency backup power." }
+                        ]
+                    }
+                ]
+            },
+            {
+                title: "二、上次作业",
+                items: [
+                    {
+                        type: "grammar",
+                        title: "1. 卷(juǎn)土(tǔ)重(chóng)来(lái)",
+                        notes: ["解释：这(zhè)个(gè)成(chéng)语(yǔ)原(yuán)本(běn)用(yòng)在(zài)打(dǎ)仗(zhàng)，打(dǎ)仗(zhàng)失(shī)败(bài)后(hòu)站(zhàn)起(qǐ)来(lái)，身(shēn)上(shàng)还(hái)有(yǒu)很(hěn)多(duō)土(tǔ)和(hé)沙(shā)，现(xiàn)在(zài)可(kě)以(yǐ)用(yòng)在(zài)生(shēng)活(huó)、职(zhí)场(chǎng)或(huò)考(kǎo)试(shì)。"],
+                        examples: [
+                            { zh: "这(zhè)次(cì)的(de)考(kǎo)试(shì)没(méi)有(yǒu)考(kǎo)过(guò)，他(tā)很(hěn)难(nán)过(guò)，不(bú)过(guò)经(jīng)过(guò)几(jǐ)天(tiān)心(xīn)情(qíng)调(tiáo)适(shì)，他(tā)决(jué)定(dìng)卷(juǎn)土(tǔ)重(chóng)来(lái)，再(zài)去(qù)挑(tiǎo)战(zhàn)一(yí)次(cì)。", en: "He didn't pass this exam and felt really down, but after a few days of adjusting his mood, he decided to pick himself back up and give it another try." },
+                            { zh: "这(zhè)家(jiā)店(diàn)在(zài)刚(gāng)开(kāi)幕(mù)的(de)时(shí)候(hòu)，生(shēng)意(yì)很(hěn)冷(lěng)清(qīng)，都(dōu)没(méi)什(shén)么(me)人(rén)，但(dàn)老(lǎo)板(bǎn)不(bú)放(fàng)弃(qì)，调(tiáo)整(zhěng)产(chǎn)品(pǐn)方(fāng)向(xiàng)后(hòu)，决(jué)定(dìng)卷(juǎn)土(tǔ)重(chóng)来(lái)、再(zài)次(cì)重(chóng)新(xīn)开(kāi)幕(mù)。", en: "When this shop first opened, business was really slow and there weren't many customers, but the owner didn't give up — after adjusting the product direction, he decided to make a comeback and reopen again." }
+                        ]
+                    },
+                    {
+                        type: "grammar",
+                        title: "2. 再(zài)度(dù)翻(fān)红(hóng)",
+                        notes: ["解释：用(yòng)在(zài)流(liú)行(xíng)上(shàng)，原(yuán)本(běn)不(bù)流(liú)行(xíng)，现(xiàn)在(zài)又(yòu)开(kāi)始(shǐ)流(liú)行(xíng)起(qǐ)来(lái)。"],
+                        examples: [
+                            { zh: "最(zuì)近(jìn)底(dǐ)片(piàn)相(xiàng)机(jī)又(yòu)再(zài)度(dù)在(zài)年(nián)轻(qīng)人(rén)之(zhī)间(jiān)翻(fān)红(hóng)。", en: "Lately, film cameras have become trendy again among young people." },
+                            { zh: "那(nà)位(wèi)歌(gē)手(shǒu)原(yuán)本(běn)被(bèi)大(dà)家(jiā)遗(yí)忘(wàng)好(hǎo)几(jǐ)年(nián)，在(zài)参(cān)加(jiā)完(wán)表(biǎo)演(yǎn)后(hòu)，又(yòu)再(zài)度(dù)翻(fān)红(hóng)。", en: "That singer had been forgotten by everyone for several years, but after taking part in a performance, became popular again." }
+                        ]
+                    },
+                    {
+                        type: "grammar",
+                        title: "3. 受(shòu)到(dào)...青(qīng)睐(lài)",
+                        notes: ["解释：青(qīng)睐(lài)表(biǎo)示(shì)被(bèi)特(tè)别(bié)重(zhòng)视(shì)或(huò)喜(xǐ)欢(huān)，用(yòng)在(zài)人(rén)、作(zuò)品(pǐn)、产(chǎn)品(pǐn)，可(kě)以(yǐ)看(kàn)<a href=\"https://www.rnz.co.nz/news/chinese/588029\" target=\"_blank\">这(zhè)篇(piān)新(xīn)闻(wén)</a>复(fù)习(xí)一(yí)下(xià)。"],
+                        examples: [
+                            { zh: "她(tā)做(zuò)事(shì)细(xì)心(xīn)又(yòu)可(kě)靠(kào)，在(zài)公(gōng)司(sī)里(lǐ)很(hěn)快(kuài)就(jiù)受(shòu)到(dào)主(zhǔ)管(guǎn)的(de)青(qīng)睐(lài)。", en: "She's careful and reliable in her work, so she quickly won favor with her manager at the company." },
+                            { zh: "这(zhè)款(kuǎn)耳(ěr)机(jī)很(hěn)好(hǎo)用(yòng)又(yòu)很(hěn)便(pián)宜(yí)，一(yí)上(shàng)市(shì)就(jiù)马(mǎ)上(shàng)受(shòu)到(dào)大(dà)家(jiā)的(de)青(qīng)睐(lài)。", en: "These headphones are great and very cheap — as soon as they launched, they immediately won everyone's favor." },
+                            { zh: "底(dǐ)片(piàn)相(xiàng)机(jī)再(zài)次(cì)受(shòu)到(dào)年(nián)轻(qīng)人(rén)的(de)青(qīng)睐(lài)。", en: "Film cameras are once again winning favor with young people." }
+                        ]
+                    },
+                    {
+                        type: "html",
+                        content: `<div class="grammar-box" id="item-1-3">
+                            <div style="font-weight:bold; font-size:20px; color:#8C6239; margin-bottom:5px;">${parsePinyin("4. 藏(cáng)起(qǐ)来(lái) / 收(shōu)藏(cáng)")}</div>
+                            <div class="note">${parsePinyin("解释：藏(cáng)起(qǐ)来(lái)是(shì)一(yí)个(gè)东(dōng)西(xi)收(shōu)起(qǐ)来(lái)不(bù)给(gěi)别(bié)人(rén)看(kàn)，收(shōu)藏(cáng)是(shì)收(shōu)集(jí)东(dōng)西(xi)。")}</div>
+                            <img src="https://cdn.phototourl.com/member/2026-12-10-8f19c3dc-3d66-4d47-b4f0-5b407fdcc756.png" class="inline-img">
+                            ${exampleBlock("快(kuài)点(diǎn)把(bǎ)这(zhè)些(xiē)钱(qián)藏(cáng)起(qǐ)来(lái)，这(zhè)是(shì)我(wǒ)偷(tōu)来(lái)的(de)。", "Quick, hide this money — I stole it.", "rec-cang-1")}
+                            ${exampleBlock("很(hěn)多(duō)人(rén)开(kāi)始(shǐ)把(bǎ)家(jiā)里(lǐ)收(shōu)藏(cáng)的(de)底(dǐ)片(piàn)相(xiàng)机(jī)拿(ná)出(chū)来(lái)拍(pāi)。", "Many people have started taking the film cameras they've collected at home out to use again.", "rec-cang-2")}
+                            ${exampleBlock("他(tā)们(men)家(jiā)收(shōu)藏(cáng)着(zhe)很(hěn)多(duō)古(gǔ)董(dǒng)相(xiàng)机(jī)。", "Their family has a collection of many antique cameras.", "rec-cang-3")}
+                            </div>`
+                    },
+                    {
+                        type: "grammar",
+                        title: "5. 味(wèi)道(dào)",
+                        notes: ["解释：原(yuán)本(běn)是(shì)吃(chī)东(dōng)西(xi)的(de)味(wèi)道(dào)或(huò)是(shì)喝(hē)东(dōng)西(xi)的(de)味(wèi)道(dào)，后(hòu)来(lái)也(yě)变(biàn)成(chéng)一(yì)种(zhǒng)内(nèi)心(xīn)的(de)感(gǎn)觉(jué)，好(hǎo)像(xiàng)想(xiǎng)起(qǐ)以(yǐ)前(qián)的(de)事(shì)情(qíng)，可(kě)以(yǐ)用(yòng)在(zài)正(zhèng)面(miàn)或(huò)负(fù)面(miàn)。"],
+                        examples: [
+                            { zh: "这(zhè)首(shǒu)老(lǎo)歌(gē)是(shì)我(wǒ)年(nián)轻(qīng)时(shí)在(zài)一(yì)家(jiā)惠(huì)灵(líng)顿(dùn)的(de)台(tái)湾(wān)餐(cān)厅(tīng)听(tīng)到(dào)的(de)，听(tīng)起(qǐ)来(lái)特(tè)别(bié)有(yǒu)味(wèi)道(dào)。", en: "This old song is one I heard when I was young, at a Taiwanese restaurant in Wellington — it sounds especially evocative.", note: "<b>说明：</b>味道在这里表示，很让人怀念的感觉。" },
+                            { zh: "他(tā)写(xiě)的(de)文(wén)章(zhāng)特(tè)别(bié)有(yǒu)味(wèi)道(dào)，我(wǒ)一(yí)看(kàn)文(wén)字(zì)就(jiù)知(zhī)道(dào)是(shì)他(tā)写(xiě)的(de)。", en: "The articles he writes have a real flavor to them — the moment I see the text I know it's his.", note: "<b>说明：</b>味道在这里表示很生动、很好看，想要一看再看的感动。" },
+                            { zh: "他(tā)们(men)两(liǎng)个(gè)现(xiàn)在(zài)在(zài)吵(chǎo)架(jià)，到(dào)处(chù)都(dōu)有(yǒu)火(huǒ)药(yào)的(de)味(wèi)道(dào)，你(nǐ)要(yào)小(xiǎo)心(xīn)。", en: "The two of them are fighting right now — there's tension in the air everywhere, so you should be careful.", note: "<b>说明：</b>这里的火药味道，不是真的火药味道，只是一种紧张的感觉。" },
+                            { zh: "圣(shèng)诞(dàn)节(jié)要(yào)到(dào)了(le)，路(lù)上(shàng)都(dōu)是(shì)过(guò)节(jié)的(de)味(wèi)道(dào)，真(zhēn)想(xiǎng)赶(gǎn)快(kuài)放(fàng)假(jià)。", en: "Christmas is coming — there's a festive feeling everywhere on the streets; I really want the holidays to start already.", note: "<b>说明：</b>这里的味道，除了闻到，还说明那种氛围和感觉。" }
+                        ]
+                    },
+                    {
+                        type: "grammar",
+                        title: "6. 外(wài)拍(pāi)实(shí)操(cāo) / 外(wài)拍(pāi)练(liàn)习(xí)",
+                        notes: ["解释：去(qù)外(wài)面(miàn)路(lù)上(shàng)练(liàn)习(xí)拍(pāi)照(zhào)，口(kǒu)语(yǔ)可(kě)以(yǐ)说(shuō)外(wài)拍(pāi)练(liàn)习(xí)，书(shū)面(miàn)语(yǔ)是(shì)外(wài)拍(pāi)实(shí)操(cāo)。"],
+                        examples: [
+                            { zh: "我(wǒ)下(xià)礼(lǐ)拜(bài)要(yào)帮(bāng)朋(péng)友(yǒu)拍(pāi)照(zhào)，现(xiàn)在(zài)我(wǒ)先(xiān)去(qù)外(wài)拍(pāi)练(liàn)习(xí)一(yí)下(xià)。", en: "I'm shooting photos for a friend next week, so right now I'm going to go practice some outdoor shooting first." }
+                        ]
+                    }
+                ]
+            },
+            {
+                title: "三、新闻",
+                items: [
+                    {
+                        type: "html",
+                        content: `<div class="grammar-box" id="item-2-0">
+                            <div style="font-weight:bold; font-size:20px; color:#8C6239; margin-bottom:5px;">${parsePinyin("1. 翼(yì)")}</div>
+                            <div class="note">${parsePinyin("解释：翼(yì)是(shì)翅(chì)膀(bǎng)的(de)意(yì)思(si)。")}</div>
+                            <img src="https://cdn.phototourl.com/member/2026-12-10-806b7320-01e2-4a2a-955c-aacc1d1280c9.png" class="inline-img">
+                            <table class="custom-table"><thead><tr><th style="width:50%;">中文</th><th style="width:50%;">英文</th></tr></thead><tbody>${wingRowsHtml}</tbody></table>
+                            ${exampleBlock("美(měi)国(guó)的(de)U2侦(zhēn)察(chá)机(jī)是(shì)间(jiàn)谍(dié)飞(fēi)机(jī)，他(tā)的(de)飞(fēi)机(jī)和(hé)机(jī)翼(yì)全(quán)部(bù)都(dōu)是(shì)黑(hēi)色(sè)，不(bù)容(róng)易(yì)被(bèi)其(qí)他(tā)国(guó)家(jiā)发(fā)现(xiàn)。", "America's U2 reconnaissance aircraft is a spy plane — its fuselage and wings are entirely black, making it hard for other countries to detect.", "rec-yi-1")}
+                            ${exampleBlock("我(wǒ)上(shàng)次(cì)在(zài)皇(huáng)后(hòu)镇(zhèn)玩(wán)滑(huá)翔(xiáng)翼(yì)，非(fēi)常(cháng)慢(màn)，在(zài)空(kōng)中(zhōng)飞(fēi)了(le)15分(fēn)钟(zhōng)，从(cóng)高(gāo)空(kōng)看(kàn)的(de)感(gǎn)觉(jué)真(zhēn)的(de)很(hěn)好(hǎo)。", "Last time in Queenstown I went paragliding — it was really slow, I flew in the air for 15 minutes, and the feeling of looking down from up high was really great.", "rec-yi-2")}
+                            ${exampleBlock("我(wǒ)的(de)钱(qián)包(bāo)放(fàng)在(zài)桌(zhuō)上(shàng)突(tū)然(rán)不(bú)翼(yì)而(ér)飞(fēi)了(le)，原(yuán)来(lái)是(shì)被(bèi)偷(tōu)走(zǒu)了(le)。", "My wallet, which I'd put on the table, suddenly vanished without a trace — it turned out it had been stolen.", "rec-yi-3")}
+                            </div>`
+                    },
+                    {
+                        type: "grammar",
+                        title: "2. 遮(zhē)",
+                        notes: ["解释：遮(zhē)表(biǎo)示(shì)走(zǒu)在(zài)路(lù)上(shàng)突(tū)然(rán)被(bèi)一(yí)个(gè)东(dōng)西(xi)挡(dǎng)住(zhù)，后(hòu)来(lái)也(yě)有(yǒu)被(bèi)盖(gài)住(zhù)的(de)意(yì)思(si)。"],
+                        examples: [
+                            { zh: "突(tū)然(rán)下(xià)起(qǐ)雨(yǔ)来(lái)，我(wǒ)赶(gǎn)快(kuài)撑(chēng)开(kāi)伞(sǎn)遮(zhē)一(yí)下(xià)，避(bì)免(miǎn)被(bèi)淋(lín)湿(shī)。", en: "It suddenly started raining, so I quickly opened my umbrella to shield myself, to avoid getting soaked." },
+                            { zh: "外(wài)面(miàn)的(de)阳(yáng)光(guāng)太(tài)强(qiáng)了(le)，帮(bāng)我(wǒ)拉(lā)一(yí)下(xià)窗(chuāng)帘(lián)遮(zhē)一(yí)下(xià)。", en: "The sunlight outside is too strong — help me pull the curtain to block it a bit." },
+                            { zh: "山(shān)被(bèi)浓(nóng)雾(wù)给(gěi)遮(zhē)了(le)，我(wǒ)都(dōu)看(kàn)不(bu)到(dào)。", en: "The mountain is covered by thick fog — I can't see it at all." }
+                        ]
+                    },
+                    {
+                        type: "grammar",
+                        title: "3. 乱(luàn)码(mǎ)",
+                        examples: [
+                            { zh: "现(xiàn)在(zài)电(diàn)脑(nǎo)上(shàng)都(dōu)是(shì)乱(luàn)码(mǎ)，我(wǒ)看(kàn)不(bu)到(dào)你(nǐ)传(chuán)了(le)什(shén)么(me)资(zī)料(liào)给(gěi)我(wǒ)。", en: "My computer is showing garbled text everywhere — I can't see what information you sent me." },
+                            { zh: "用(yòng)Apple Pay付(fù)款(kuǎn)的(de)时(shí)候(hòu)，店(diàn)家(jiā)的(de)机(jī)器(qì)会(huì)出(chū)现(xiàn)乱(luàn)码(mǎ)，不(bú)用(yòng)担(dān)心(xīn)资(zī)料(liào)会(huì)被(bèi)盗(dào)用(yòng)。", en: "When you pay with Apple Pay, the merchant's machine will display garbled characters — don't worry, that doesn't mean your information will be misused." }
+                        ]
+                    },
+                    {
+                        type: "grammar",
+                        title: "4. 侧(cè)",
+                        notes: ["解释：侧(cè)是(shì)旁(páng)边(biān)或(huò)身(shēn)体(tǐ)歪(wāi)到(dào)旁(páng)边(biān)。"],
+                        examples: [
+                            { zh: "在(zài)地(dì)铁(tiě)里(lǐ)，我(wǒ)的(de)两(liǎng)侧(cè)都(dōu)是(shì)人(rén)，非(fēi)常(cháng)挤(jǐ)。", en: "On the subway, there were people on both sides of me — it was really crowded." },
+                            { zh: "这(zhè)条(tiáo)路(lù)很(hěn)窄(zhǎi)，只(zhǐ)能(néng)侧(cè)身(shēn)通(tōng)过(guò)。", en: "This road is really narrow — you can only pass through by turning sideways." },
+                            { zh: "那(nà)家(jiā)店(diàn)很(hěn)黑(hēi)心(xīn)，老(lǎo)板(bǎn)会(huì)透(tòu)过(guò)侧(cè)录(lù)摄(shè)像(xiàng)头(tóu)，偷(tōu)看(kàn)消(xiāo)费(fèi)者(zhě)的(de)插(chā)卡(kǎ)密(mì)码(mǎ)，然(rán)后(hòu)盗(dào)刷(shuā)。", en: "That shop is really shady — the owner secretly records with a side-angle camera to peek at customers' card PINs, then makes fraudulent charges." }
+                        ]
+                    },
+                    {
+                        type: "grammar",
+                        title: "5. 可(kě)疑(yí)",
+                        notes: ["解释：可(kě)疑(yí)=让(ràng)人(rén)怀(huái)疑(yí)。"],
+                        examples: [
+                            { zh: "那(nà)个(gè)人(rén)在(zài)我(wǒ)家(jiā)门(mén)口(kǒu)很(hěn)可(kě)疑(yí)，一(yì)直(zhí)往(wǎng)我(wǒ)家(jiā)里(lǐ)面(miàn)看(kàn)。", en: "That person is acting suspicious outside my house — they keep looking inside." },
+                            { zh: "收(shōu)到(dào)可(kě)疑(yí)的(de)信(xìn)，不(bú)要(yào)随(suí)便(biàn)打(dǎ)开(kāi)。", en: "If you receive a suspicious message, don't open it carelessly." }
+                        ]
+                    }
+                ]
+            }
+        ];
+
+        const container = document.getElementById('content');
+        let counter = 0;
+
+        lessonData.forEach((sec, sIdx) => {
+            let html = `<div class="section" id="sec-${sIdx}">`;
+            if (sec.title) html += `<h2>${sec.title}</h2>`;
+
+            sec.items.forEach((item, iIdx) => {
+                if (item.type === "html") {
+                    html += `<div style="margin: 15px 0;">${item.content}</div>`;
+                } else if (item.type === "grammar") {
+                    html += `<div class="grammar-box" id="item-${sIdx}-${iIdx}">`;
+                    if(item.title) {
+                        html += `<div style="font-weight:bold; font-size:20px; color:#8C6239; margin-bottom:5px;">${parsePinyin(item.title)}</div>`;
+                    }
+                    if(item.notes) {
+                        item.notes.forEach(note => {
+                            html += `<div class="note">${parsePinyin(note)}</div>`;
+                        });
+                    }
+
+                    if (item.examples) {
+                        item.examples.forEach(ex => {
+                            if (ex.note) html += `<div class="note">${parsePinyin(ex.note)}</div>`;
+                            html += `
+                            <div class="item" style="border:none; margin-top:10px; padding-bottom:0;">
+                                <div class="item-content">
+                                    <button class="icon-btn" onclick="playAudio('${ex.zh}')" title="朗读">🔊</button>
+                                    <button class="icon-btn rec-btn" onclick="toggleRecord(this, 'rec-${counter}')" title="录音">🎤</button>
+                                    <button class="icon-btn play-rec-btn" id="play-rec-rec-${counter}" onclick="playRecording('rec-${counter}')" disabled title="播放自己">▶</button>
+                                </div>
+                                <div class="audio-player-container" id="audio-container-rec-${counter}"></div>
+                                <div style="margin-top:5px;">${parsePinyin(ex.zh)}</div>
+                                <div class="en-trans">${ex.en}</div>
+                            </div>`;
+                            counter++;
+                        });
+                    }
+                    html += `</div>`;
+                }
+            });
+            html += `</div>`;
+            container.innerHTML += html;
+        });
+
+        function playRecording(id) {
+            if (audioUrls[id]) {
+                const audio = new Audio(audioUrls[id]);
+                audio.play();
+            }
+        }
+
+        function togglePinyin() {
+            document.body.classList.toggle('hide-pinyin');
+        }
+
+        function toggleEnglish() {
+            document.body.classList.toggle('hide-english');
+        }
+    </script>
+</body>
+</html>
