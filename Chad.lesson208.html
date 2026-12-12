@@ -1206,15 +1206,20 @@
             let cleanText = "";
             if (wraps.length > 0) {
                 let clone = zyDiv.cloneNode(true);
-                clone.querySelectorAll('.zy-char-wrap').forEach(w => {
+                let cloneWraps = clone.querySelectorAll('.zy-char-wrap');
+                let info = Array.from(cloneWraps).map(w => {
                     let charEl = w.querySelector('.zy-char');
                     let symEl = w.querySelector('.zy-symbols');
                     let toneEl = w.querySelector('.zy-tone');
                     let neuEl = w.querySelector('.zy-neutral');
-                    if (!charEl) { w.remove(); return; }
-
+                    if (!charEl) return { w, ch: null, zy: '' };
                     let ch = charEl.innerText;
                     let zy = (neuEl ? '˙' : '') + (symEl ? symEl.innerText : '') + (toneEl ? toneEl.innerText : '');
+                    return { w, ch, zy };
+                });
+                info.forEach((item, i) => {
+                    let { w, ch, zy } = item;
+                    if (ch === null) { w.remove(); return; }
 
                     if (ch === '和' && zy === 'ㄏㄢˋ') {
                         ch = '漢';
@@ -1230,6 +1235,9 @@
                         if (zy === 'ㄉㄜ˙') ch = '的';
                         else if (zy === 'ㄉㄜˊ') ch = '記得這個字';
                         else if (zy === 'ㄉㄟˇ') ch = '得去上班';
+                    } else if (ch === '得' && zy === 'ㄉㄟˇ') {
+                        let next = info[i + 1];
+                        if (!(next && next.ch === '去')) ch = '得去';
                     }
                     w.replaceWith(document.createTextNode(ch));
                 });
