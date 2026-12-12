@@ -1238,6 +1238,9 @@
                     } else if (ch === '得' && zy === 'ㄉㄟˇ') {
                         let next = info[i + 1];
                         if (!(next && next.ch === '去')) ch = '得去';
+                    } else if (ch === '西' && zy === 'ㄒㄧ') {
+                        let prev = info[i - 1];
+                        if (prev && prev.ch === '東') ch = '希';
                     }
                     w.replaceWith(document.createTextNode(ch));
                 });
