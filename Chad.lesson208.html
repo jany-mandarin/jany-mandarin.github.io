@@ -1231,13 +1231,8 @@
                         ch = '插';
                     } else if (ch === '地' && zy === 'ㄉㄧˋ') {
                         ch = '弟';
-                    } else if (ch === '得' && wraps.length === 1) {
-                        if (zy === 'ㄉㄜ˙') ch = '的';
-                        else if (zy === 'ㄉㄜˊ') ch = '記得這個字';
-                        else if (zy === 'ㄉㄟˇ') ch = '得去上班';
-                    } else if (ch === '得' && zy === 'ㄉㄟˇ') {
-                        let next = info[i + 1];
-                        if (!(next && next.ch === '去')) ch = '得去';
+                    } else if (ch === '得' && zy === 'ㄉㄜ˙') {
+                        ch = '的';
                     } else if (ch === '西' && zy === 'ㄒㄧ') {
                         let prev = info[i - 1];
                         if (prev && prev.ch === '東') ch = '希';
