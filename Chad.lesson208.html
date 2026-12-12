@@ -1158,8 +1158,8 @@
                 if (!m[1]) continue;
                 let punct = m[2];
                 let pause = 150;
-                if (punct === '，' || punct === '：') pause = 400;
-                else if (punct === '。' || punct === '！' || punct === '？') pause = 650;
+                if (punct === '，' || punct === '：') pause = 200;
+                else if (punct === '。' || punct === '！' || punct === '？') pause = 500;
                 chunks.push({ text: m[1] + punct, pauseAfter: pause });
             }
             return chunks;
