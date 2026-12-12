@@ -902,27 +902,12 @@
                     <tr>
                         <th>
                             <span class="zy-text">得(ㄉㄜ˙)</span>
-                            <div class="btn-group" style="justify-content:center; margin:6px auto 0;">
-                                <button class="audio-btn" onclick="playAudioText(this)">🔊</button>
-                                <button class="rec-btn" onclick="toggleRecord(this)">🎤</button>
-                                <button class="play-rec-btn" disabled>▶️</button>
-                            </div>
                         </th>
                         <th>
                             <span class="zy-text">得(ㄉㄜˊ)</span>
-                            <div class="btn-group" style="justify-content:center; margin:6px auto 0;">
-                                <button class="audio-btn" onclick="playAudioText(this)">🔊</button>
-                                <button class="rec-btn" onclick="toggleRecord(this)">🎤</button>
-                                <button class="play-rec-btn" disabled>▶️</button>
-                            </div>
                         </th>
                         <th>
                             <span class="zy-text">得(ㄉㄟˇ)</span>
-                            <div class="btn-group" style="justify-content:center; margin:6px auto 0;">
-                                <button class="audio-btn" onclick="playAudioText(this)">🔊</button>
-                                <button class="rec-btn" onclick="toggleRecord(this)">🎤</button>
-                                <button class="play-rec-btn" disabled>▶️</button>
-                            </div>
                         </th>
                     </tr>
                     <tr>
@@ -1235,8 +1220,6 @@
                         ch = '的';
                     } else if (ch === '得' && zy === 'ㄉㄜˊ') {
                         ch = '德';
-                    } else if (ch === '得' && zy === 'ㄉㄟˇ' && wraps.length === 1) {
-                        ch = '我得去上班';
                     } else if (ch === '西' && zy === 'ㄒㄧ') {
                         let prev = info[i - 1];
                         if (prev && prev.ch === '東') ch = '希';
