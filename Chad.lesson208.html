@@ -1189,16 +1189,16 @@
                 zyDiv = container.parentElement.querySelector('.zy-text');
             }
             if (!zyDiv) {
+                let th = btn.closest('th');
+                if (th) zyDiv = th.querySelector('.zy-text');
+            }
+            if (!zyDiv) {
                 let tr = btn.closest('tr');
                 if (tr) zyDiv = tr.querySelector('.zy-text');
             }
             if (!zyDiv) {
                 let rp = btn.closest('.reading-paragraph');
                 if (rp) zyDiv = rp.querySelector('.zy-text');
-            }
-            if (!zyDiv) {
-                let th = btn.closest('th');
-                if (th) zyDiv = th.querySelector('.zy-text');
             }
             if(!zyDiv) return;
 
