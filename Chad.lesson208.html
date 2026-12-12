@@ -1237,6 +1237,7 @@
             cleanText = cleanText.replace(/在家教中文/g, '在家 教中文');
             cleanText = cleanText.replace(/在家教/g, '在家 教');
             cleanText = cleanText.replace(/吐了/g, '兔了');
+            cleanText = cleanText.replace(/[✅❌]/g, '');
 
             if (speechSynthesis.speaking && currentUtteranceText === cleanText) {
                 if (speechSynthesis.paused) {
