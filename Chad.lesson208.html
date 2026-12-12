@@ -794,7 +794,7 @@
                         <button class="play-rec-btn" disabled>▶️</button>
                     </div>
                     <div>
-                        <span class="zy-text">一(ㄧˊ)座(ㄗㄨㄛˋ)小(ㄒㄧㄠˇ)島(ㄉㄠˇ)</span>
+                        <span class="zy-text">一(ㄧˊ)座(ㄗㄨㄛˋ)小(ㄒㄧㄠˇ)島(ㄉㄠˇ)。</span>
                         <span class="en-trans">one small island</span>
                     </div>
                 </div>
@@ -1224,6 +1224,12 @@
                         ch = '交';
                     } else if (ch === '差' && zy === 'ㄔㄚ') {
                         ch = '插';
+                    } else if (ch === '地' && zy === 'ㄉㄧˋ') {
+                        ch = '弟';
+                    } else if (ch === '得' && wraps.length === 1) {
+                        if (zy === 'ㄉㄜ˙') ch = '的';
+                        else if (zy === 'ㄉㄜˊ') ch = '記得這個字';
+                        else if (zy === 'ㄉㄟˇ') ch = '得去上班';
                     }
                     w.replaceWith(document.createTextNode(ch));
                 });
