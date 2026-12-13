@@ -970,11 +970,7 @@
                 return;
             }
             const chunk = audioQueue[audioQueueIndex];
-            // Desktop Chrome clips the first ~2 characters of every utterance; phones don't have this
-            // problem, so only pad the lead-in on desktop (padding on mobile just audibly repeats text).
-            const isMobile = /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-            const leadIn = isMobile ? '' : chunk.text.slice(0, 2);
-            const utterance = new SpeechSynthesisUtterance(leadIn + chunk.text);
+            const utterance = new SpeechSynthesisUtterance(chunk.text);
             utterance.lang = 'zh-TW';
             utterance.rate = 0.85;
             utterance.onend = () => {
