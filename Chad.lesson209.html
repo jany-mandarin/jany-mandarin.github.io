@@ -978,6 +978,10 @@
                 audioQueueTimer = setTimeout(speakQueue, chunk.pauseAfter);
             };
             speechSynthesis.speak(utterance);
+            // Known Chrome bug: speechSynthesis clips the start of an utterance.
+            // Standard workaround: pause immediately then resume, which kicks the engine.
+            speechSynthesis.pause();
+            speechSynthesis.resume();
         }
 
         function playAudioText(btn) {
