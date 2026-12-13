@@ -886,7 +886,7 @@
                 chars.forEach(c => cleanText += c.innerText);
                 cleanText = zyDiv.innerText.replace(/[\u3105-\u312Cˊˇˋ˙]/g, '').replace(/\n/g,'').trim();
             } else {
-                cleanText = zyDiv.innerText.replace(/\(.*?\)/g, '');
+                cleanText = zyDiv.innerText.replace(/差(?=\(ㄔㄚ\))/g, '插').replace(/\(.*?\)/g, '');
             }
             
             cleanText = cleanText.replace(/\//g, ' ');
