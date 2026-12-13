@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Margot & Léni's Mandarin Lesson 46</title>
+    <style>
+        :root { --bg: #FDFBF7; --primary: #D4A373; --text: #4a4a4a; --white: #fff; --sidebar-width: 280px; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Helvetica Neue', Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; margin: 0; padding: 0; display: flex; transition: margin-left 0.3s ease; }
+
+        /* Top Navigation */
+        .top-nav { position: fixed; top: 0; left: 0; width: 100%; background: #FFF9F0; border-bottom: 1px solid #E6D5B8; padding: 10px 20px; box-sizing: border-box; text-align: right; z-index: 1200; display: flex; justify-content: flex-end; align-items: center; }
+        .top-nav a { color: var(--primary); font-weight: bold; text-decoration: none; margin-left: 20px; font-size: 15px; }
+        .top-nav a:hover { text-decoration: underline; color: #8C6239; }
+
+        /* Sidebar */
+        .sidebar { width: var(--sidebar-width); background: #FFF9F0; border-right: 1px solid #E6D5B8; height: 100vh; position: fixed; top: 0; left: 0; overflow-y: auto; padding: 60px 20px 20px 20px; box-sizing: border-box; transition: transform 0.3s ease; z-index: 1000; }
+        .sidebar.collapsed { transform: translateX(-100%); }
+        .sidebar h3 { margin-top: 0; color: #8C6239; font-size: 18px; border-bottom: 2px solid var(--primary); padding-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+        .sidebar ol { padding-left: 20px; margin: 10px 0; color: #555; }
+        .sidebar li { margin-bottom: 8px; font-size: 15px; font-weight: bold; color: #8C6239; }
+        .sidebar ul { padding-left: 15px; list-style-type: circle; margin-top: 5px; margin-bottom: 15px; font-weight: normal; }
+        .sidebar ul li { font-size: 13.5px; margin-bottom: 6px; color: #555; }
+        .sidebar a { color: #555; text-decoration: none; display: block; }
+        .sidebar a:hover { color: #D4A373; font-weight: bold; }
+
+        .sidebar-toggle { position: fixed; top: 50px; left: 15px; z-index: 1100; background: var(--primary); color: white; border: none; padding: 8px 12px; border-radius: 6px; cursor: pointer; font-size: 14px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+
+        /* Main Content */
+        .main-content { margin-top: 40px; margin-left: var(--sidebar-width); width: calc(100% - var(--sidebar-width)); padding: 20px 40px; box-sizing: border-box; }
+        .main-content > * { max-width: 900px; margin-left: auto; margin-right: auto; }
+        .main-content.expanded { margin-left: 0; width: 100%; }
+        .header { text-align: center; border-bottom: 2px solid var(--primary); padding-bottom: 10px; margin-bottom: 20px; margin-top: 20px; }
+
+        /* Controls */
+        .controls { position: sticky; top: 40px; background: rgba(253, 251, 247, 0.95); backdrop-filter: blur(5px); padding: 15px; text-align: center; border-bottom: 1px solid #ccc; z-index: 900; margin-bottom: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); border-radius: 8px; }
+        button.control-btn { background: var(--primary); color: white; border: none; padding: 10px 15px; margin: 5px; border-radius: 6px; cursor: pointer; font-size: 14px; font-weight: bold; box-shadow: 0 2px 4px rgba(0,0,0,0.08); }
+        button.control-btn:hover { background: #B5835A; }
+        button.control-btn.fr-btn { background: #457b9d; }
+        button.control-btn.fr-btn:hover { background: #35607d; }
+
+        /* Sentence Row & Audio Circle Buttons (Placed BEFORE sentence) */
+        .sentence-row { display: flex; align-items: center; gap: 15px; width: 100%; margin-bottom: 10px; }
+        .buttons-group { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+        .icon-btn { background: #EFEFEF; color: #4A4A4A; width: 40px; height: 40px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; border: none; cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,0.08); transition: transform 0.1s, background 0.2s; }
+        .icon-btn:hover { background: #E2E2E2; transform: scale(1.05); }
+        .icon-btn.recording { background: #ff4d4f; color: white; animation: pulse 1.5s infinite; }
+        .icon-btn.playing { background: #457b9d; color: white; }
+        .icon-btn:disabled { background: #F5F5F5; color: #CCC; cursor: not-allowed; box-shadow: none; transform: none; }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 77, 79, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(255, 77, 79, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 77, 79, 0); }
+        }
+
+        .text-content { display: flex; flex-direction: column; flex-grow: 1; }
+
+        /* Content Blocks */
+        h2 { color: #8C6239; border-left: 5px solid var(--primary); padding-left: 10px; margin-top: 30px; }
+        .section { margin-bottom: 30px; background: var(--white); padding: 25px; border-radius: 12px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); scroll-margin-top: 130px; }
+        .grammar-box { background: #FFF9F0; border: 1px solid #E6D5B8; border-radius: 8px; padding: 20px; margin: 20px 0; scroll-margin-top: 140px; }
+
+        .pinyin-group { display: inline-flex; flex-direction: column; align-items: center; margin-right: 2px; vertical-align: bottom; }
+        .py-text { font-size: 11px; color: #777; line-height: 1; margin-bottom: 2px; }
+        .hz-text { font-size: 24px; font-family: sans-serif; line-height: 1.2; }
+
+        .en-trans { color: #666; font-size: 15px; font-style: italic; margin-top: 4px; display: block; }
+        .fr-trans { color: #457b9d; font-size: 15px; font-style: italic; margin-top: 2px; display: block; }
+        .fr-trans::before { content: "🇫🇷 "; font-style: normal; }
+        .note-fr { font-size: 15px; color: #2c4c63; margin-bottom: 10px; line-height: 1.6; background: #f0f6fa; padding: 10px 14px; border-left: 3px solid #457b9d; border-radius: 4px; }
+        .note { font-size: 14px; color: #777; margin-bottom: 12px; line-height: 1.6; background: #fdfaf6; padding: 10px 14px; border-left: 3px solid #D4A373; border-radius: 4px; }
+        .speaker-label { font-weight: bold; color: #8C6239; font-size: 14px; margin-top: 12px; margin-bottom: 2px; }
+
+        .custom-table { width: 100%; border-collapse: collapse; margin: 15px 0; background: white; border-radius: 8px; overflow: hidden; border: 1px solid #E6D5B8; }
+        .custom-table th { background: #F4E8D8; color: #8C6239; padding: 12px; font-size: 16px; text-align: center; border-bottom: 2px solid #E6D5B8; }
+        .custom-table td { padding: 12px; border-bottom: 1px solid #eee; vertical-align: middle; text-align: center; }
+        .custom-table tr:last-child td { border-bottom: none; }
+
+        .lesson-img { max-width: 100%; border-radius: 8px; margin: 10px 0; border: 1px solid #E6D5B8; display: block; }
+        .th-img { max-width: 210px; width: 100%; height: auto; display: block; margin: 0 auto 6px auto; border-radius: 6px; }
+
+        /* Pronunciation tables */
+        .pron-cell { margin-bottom: 10px; }
+        .pron-cell:last-child { margin-bottom: 0; }
+
+        /* Interactive hotspot image */
+        .hotspot-wrap { position: relative; display: block; width: 100%; }
+        .hotspot-wrap .lesson-img { width: 100%; margin: 0; }
+        .hotspot-btn { position: absolute; transform: translate(-50%, -50%); background: rgba(255,255,255,0.9); border: 2px solid var(--primary); border-radius: 20px; padding: 2px 10px; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.2); white-space: nowrap; display: inline-flex; align-items: center; gap: 4px; }
+        .hotspot-btn:hover { background: var(--primary); }
+        .hotspot-btn.playing { background: #457b9d; border-color: #457b9d; }
+        .hotspot-btn .py-text { font-size: 9px; margin-bottom: 0; }
+        .hotspot-btn .hz-text { font-size: 15px; }
+        .hotspot-hint { font-size: 13px; color: #8C6239; font-weight: bold; margin-top: 8px; text-align: center; }
+
+        @media (max-width: 900px) {
+            .sidebar { transform: translateX(-100%); }
+            .sidebar.active { transform: translateX(0); }
+            .main-content { margin-left: 0; width: 100%; padding: 20px; }
+            .hotspot-btn { padding: 1px 6px; }
+            .hotspot-btn .hz-text { font-size: 12px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-nav">
+        <a href="https://jany-mandarin.github.io/margot-leni.html">Index</a>
+    </div>
+
+    <button class="sidebar-toggle" onclick="toggleSidebar()">☰ Outline</button>
+
+    <div class="sidebar" id="sidebar">
+        <h3>📖 Outline <button style="background:none; border:none; color:#8C6239; font-weight:bold; cursor:pointer; font-size:16px;" onclick="toggleSidebar()">×</button></h3>
+        <ol>
+            <li>
+                <a href="#sec-1">Pronunciation</a>
+                <ul class="sub-list">
+                    <li><a href="#sub-1-1">j / q / x</a></li>
+                    <li><a href="#sub-1-2">zh / ch / sh / r</a></li>
+                    <li><a href="#sub-1-3">z / c / s</a></li>
+                    <li><a href="#sub-1-4">ou / ao</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="#sec-2">Vocabulary</a>
+                <ul class="sub-list">
+                    <li><a href="#sub-2-1">Christmas Scene (Click to Listen)</a></li>
+                    <li><a href="#sub-2-2">Numbers</a></li>
+                    <li><a href="#sub-2-3">看到 (kàndào) — To See / Spot</a></li>
+                    <li><a href="#sub-2-4">死了 (sǐle) — Died</a></li>
+                    <li><a href="#sub-2-5">打算 (dǎsuàn) — To Plan</a></li>
+                    <li><a href="#sub-2-6">准备 (zhǔnbèi) — To Prepare</a></li>
+                    <li><a href="#sub-2-7">找 (zhǎo) — To Look For / Invite</a></li>
+                    <li><a href="#sub-2-8">超市 vs 市集 — Supermarket vs Market</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="#sec-3">Sentence Patterns</a>
+                <ul class="sub-list">
+                    <li><a href="#sub-3-1">人 + 在 + Place + Verb</a></li>
+                    <li><a href="#sub-3-2">...的时候, ... — When...</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="#sec-4">Homework</a>
+                <ul class="sub-list">
+                    <li><a href="#sub-4-1">Homework 1: Your Week's Emotions</a></li>
+                    <li><a href="#sub-4-2">Homework 2: Picture Story</a></li>
+                </ul>
+            </li>
+        </ol>
+    </div>
+
+    <div class="main-content" id="mainContent">
+        <div class="header">
+            <h1>Margot & Léni's Mandarin Lesson 46</h1>
+            <p>Date: 2026/12/13</p>
+        </div>
+
+        <div class="controls">
+            <button class="control-btn" onclick="togglePinyin()">Toggle Pinyin</button>
+            <button class="control-btn fr-btn" onclick="toggleFrench()">Toggle French</button>
+            <button class="control-btn" onclick="toggleEnglish()">Toggle English</button>
+        </div>
+
+        <div id="content"></div>
+    </div>
+
+    <script>
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const mainContent = document.getElementById('mainContent');
+            if (window.innerWidth <= 900) {
+                sidebar.classList.toggle('active');
+                return;
+            }
+
+            let anchorEl = null, anchorTop = null;
+            document.querySelectorAll('.grammar-box[id], .section[id]').forEach(el => {
+                const top = el.getBoundingClientRect().top;
+                if (top <= 160) { anchorEl = el; anchorTop = top; }
+            });
+
+            sidebar.classList.toggle('collapsed');
+            mainContent.classList.toggle('expanded');
+
+            if (anchorEl) {
+                const delta = anchorEl.getBoundingClientRect().top - anchorTop;
+                const prevScrollBehavior = document.documentElement.style.scrollBehavior;
+                document.documentElement.style.scrollBehavior = 'auto';
+                window.scrollBy(0, delta);
+                document.documentElement.style.scrollBehavior = prevScrollBehavior;
+            }
+        }
+
+        function parsePinyin(text) {
+            const regex = /([一-龥a-zA-Z0-9，。？！、：""''])\((.*?)\)/g;
+            let parsed = text.replace(regex, (match, char, py) => {
+                return `<span class="pinyin-group"><span class="py-text">${py}</span><span class="hz-text">${char}</span></span>`;
+            });
+            return parsed;
+        }
+
+        let currentUtterance = null;
+        let activePlayBtn = null;
+
+        function togglePlayAudio(text, btnId) {
+            const btn = document.getElementById(btnId);
+
+            if (speechSynthesis.speaking) {
+                if (speechSynthesis.paused) {
+                    speechSynthesis.resume();
+                    if(btn) btn.classList.add("playing");
+                    return;
+                } else {
+                    speechSynthesis.cancel();
+                    if(activePlayBtn) activePlayBtn.classList.remove("playing");
+                    if(activePlayBtn === btn) {
+                        activePlayBtn = null;
+                        return;
+                    }
+                }
+            }
+
+            let cleanText = text.replace(/<[^>]*>/g, '')
+                                .replace(/\(.*?\)/g, '')
+                                .replace(/^[a-zA-Z]:\s*/g, '')
+                                .replace(/^\d+\.\s*/, '');
+
+            const utterance = new SpeechSynthesisUtterance(cleanText);
+            utterance.lang = 'zh-CN';
+            utterance.rate = 0.85;
+
+            utterance.onstart = () => {
+                if(activePlayBtn) activePlayBtn.classList.remove("playing");
+                activePlayBtn = btn;
+                if(btn) btn.classList.add("playing");
+            };
+
+            utterance.onend = () => {
+                if(btn) btn.classList.remove("playing");
+                activePlayBtn = null;
+            };
+
+            utterance.onerror = () => {
+                if(btn) btn.classList.remove("playing");
+                activePlayBtn = null;
+            };
+
+            currentUtterance = utterance;
+            speechSynthesis.speak(utterance);
+        }
+
+        let mediaRecorders = {};
+        let audioUrls = {};
+
+        async function toggleRecord(btn, id) {
+            if (!mediaRecorders[id] || mediaRecorders[id].state === "inactive") {
+                try {
+                    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                    let chunks = [];
+                    let recorder = new MediaRecorder(stream);
+
+                    recorder.ondataavailable = e => chunks.push(e.data);
+                    recorder.onstop = () => {
+                        const blob = new Blob(chunks, { 'type': 'audio/webm' });
+                        audioUrls[id] = URL.createObjectURL(blob);
+                        let playRecBtn = document.getElementById(`play-rec-${id}`);
+                        if(playRecBtn) {
+                            playRecBtn.disabled = false;
+                            playRecBtn.onclick = () => {
+                                const audio = new Audio(audioUrls[id]);
+                                audio.play();
+                            };
+                        }
+                    };
+
+                    recorder.start();
+                    mediaRecorders[id] = recorder;
+                    btn.innerHTML = "⏹️";
+                    btn.classList.add("recording");
+                } catch (err) {
+                    alert("Microphone access denied or not supported.");
+                }
+            } else {
+                mediaRecorders[id].stop();
+                btn.innerHTML = "🎤";
+                btn.classList.remove("recording");
+            }
+        }
+
+        let counter = 0;
+
+        function exampleRow(ex) {
+            let btnId = `play-btn-${counter}`;
+            let recId = `rec-${counter}`;
+            let html = `
+            <div class="item">
+                <div class="sentence-row">
+                    <div class="buttons-group">
+                        <button class="icon-btn" id="${btnId}" onclick="togglePlayAudio('${ex.zh}', '${btnId}')" title="Listen Audio">🔊</button>
+                        <button class="icon-btn" onclick="toggleRecord(this, '${recId}')" title="Record Audio">🎤</button>
+                        <button class="icon-btn" id="play-rec-${recId}" title="Play Mine" disabled>▶️</button>
+                    </div>
+                    <div class="text-content">
+                        <div style="font-size:24px; margin-bottom:4px;">${parsePinyin(ex.zh)}</div>
+                        ${ex.fr ? `<div class="fr-trans">${ex.fr}</div>` : ''}
+                        ${ex.en ? `<div class="en-trans">${ex.en}</div>` : ''}
+                    </div>
+                </div>
+            </div>`;
+            counter++;
+            return html;
+        }
+
+        function speakerLabel(name) {
+            return `<div class="speaker-label">${name} :</div>`;
+        }
+
+        function audioCell(zh) {
+            let btnId = `play-btn-${counter}`;
+            let recId = `rec-${counter}`;
+            counter++;
+            return `<div class="buttons-group" style="margin-bottom:6px; justify-content:center;">
+                <button class="icon-btn" id="${btnId}" onclick="togglePlayAudio('${zh}', '${btnId}')" title="Listen Audio">🔊</button>
+                <button class="icon-btn" onclick="toggleRecord(this, '${recId}')" title="Record Audio">🎤</button>
+                <button class="icon-btn" id="play-rec-${recId}" title="Play Mine" disabled>▶️</button>
+            </div>
+            <div style="font-size:20px;">${parsePinyin(zh)}</div>`;
+        }
+
+        function pronCell(zh) {
+            return `<div class="pron-cell">${audioCell(zh)}</div>`;
+        }
+
+        function hotspot(id, zh, left, top) {
+            return `<button class="hotspot-btn" id="${id}" style="left:${left}%; top:${top}%;" onclick="togglePlayAudio('${zh}', '${id}')" title="Listen">${parsePinyin(zh)} <span style="font-size:13px;">🔊</span></button>`;
+        }
+
+        const lessonData = [
+            {
+                title: "1. Pronunciation",
+                items: [
+                    {
+                        type: "custom",
+                        subId: "sub-1-1",
+                        title: "j / q / x",
+                        html: `
+                        <img src="https://cdn.phototourl.com/member/2026-12-13-cb4f59c0-dc45-47cf-aab3-cdc4965e3024.png" class="lesson-img" alt="j q x mouth shape">
+                        <div class="note-fr">L'essentiel est de sourire.</div>
+                        <div class="note"><b>Tip:</b> The key is to smile.</div>
+                        <table class="custom-table">
+                            <thead><tr><th>j</th><th>q</th><th>x</th></tr></thead>
+                            <tbody>
+                                <tr>
+                                    <td>${pronCell("鸡(jī)")}${pronCell("鸡(jī)肉(ròu)")}${pronCell("酒(jiǔ)")}</td>
+                                    <td>${pronCell("七(qī)")}${pronCell("去(qù)")}</td>
+                                    <td>${pronCell("谢(xiè)谢(xie)")}${pronCell("西(xī)瓜(guā)")}${pronCell("东(dōng)西(xi)")}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        `
+                    },
+                    {
+                        type: "custom",
+                        subId: "sub-1-2",
+                        title: "zh / ch / sh / r",
+                        html: `
+                        <img src="https://cdn.phototourl.com/member/2026-12-13-d3c83585-cf29-4ecf-9b09-5902f9822ea1.png" class="lesson-img" alt="zh ch sh r mouth shape">
+                        <div class="note-fr">La langue touche le palais, mais ne la recourbez pas trop.</div>
+                        <div class="note"><b>Tip:</b> The tongue touches the roof of the mouth, but don't curl it too much.</div>
+                        <table class="custom-table">
+                            <thead><tr><th>zh</th><th>ch</th><th>sh</th><th>r</th></tr></thead>
+                            <tbody>
+                                <tr>
+                                    <td>${pronCell("猪(zhū)")}${pronCell("猪(zhū)肉(ròu)")}</td>
+                                    <td>${pronCell("吃(chī)")}${pronCell("吃(chī)饭(fàn)")}</td>
+                                    <td>${pronCell("师(shī)")}${pronCell("老(lǎo)师(shī)")}${pronCell("同(tóng)事(shì)")}</td>
+                                    <td>${pronCell("日(rì)")}${pronCell("星(xīng)期(qī)日(rì)")}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        `
+                    },
+                    {
+                        type: "custom",
+                        subId: "sub-1-3",
+                        title: "z / c / s",
+                        html: `
+                        <div class="note-fr">Ouvrez la bouche juste un petit peu, touchez la langue à l'arrière des dents du bas, puis retirez-la rapidement.</div>
+                        <div class="note"><b>Tip:</b> Open the mouth just a small crack, touch the tongue to the back of the lower teeth, then pull it back quickly.</div>
+                        <table class="custom-table">
+                            <thead><tr><th>z</th><th>c</th><th>s</th></tr></thead>
+                            <tbody>
+                                <tr>
+                                    <td>${pronCell("早(zǎo)")}${pronCell("早(zǎo)上(shang)好(hǎo)")}</td>
+                                    <td>${pronCell("草(cǎo)")}${pronCell("草(cǎo)莓(méi)")}</td>
+                                    <td>${pronCell("司(sī)")}${pronCell("公(gōng)司(sī)")}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        `
+                    },
+                    {
+                        type: "custom",
+                        subId: "sub-1-4",
+                        title: "ou / ao",
+                        html: `
+                        <div class="note-fr">Pour « ou », la bouche forme juste un petit rond. Pour « ao », à cause du son « a », la bouche s'ouvre grand puis se referme, comme un tigre qui rugit.</div>
+                        <div class="note"><b>Tip:</b> For "ou", the mouth just makes a small round shape. For "ao", because of the "a" sound the mouth opens wide and then narrows, like a tiger roaring.</div>
+                        <table class="custom-table">
+                            <thead><tr><th>ou</th><th>ao</th></tr></thead>
+                            <tbody>
+                                <tr>
+                                    <td>${pronCell("后(hòu)")}${pronCell("时(shí)候(hòu)")}${pronCell("都(dōu)")}</td>
+                                    <td>${pronCell("号(hào)")}${pronCell("1月(yuè)1号(hào)")}${pronCell("刀(dāo)")}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        `
+                    }
+                ]
+            },
+            {
+                title: "2. Vocabulary",
+                items: [
+                    {
+                        type: "custom",
+                        subId: "sub-2-1",
+                        title: "Christmas Scene (Click to Listen)",
+                        html: `
+                        <div class="hotspot-wrap">
+                            <img src="https://cdn.phototourl.com/member/2026-12-13-cd2841ee-ad89-40f5-a033-4da0fc4c832e.png" class="lesson-img" alt="Christmas living room scene">
+                            ${hotspot('hs-1', '小(xiǎo)矮(ǎi)人(rén)', 56, 35)}
+                            ${hotspot('hs-2', '地(dì)毯(tǎn)', 20, 88)}
+                            ${hotspot('hs-3', '圣(shèng)诞(dàn)树(shù)', 88, 24)}
+                            ${hotspot('hs-4', '礼(lǐ)物(wù)', 88, 78)}
+                            ${hotspot('hs-5', '英(yīng)国(guó)女(nǚ)王(wáng)的(de)杯(bēi)子(zi)', 64, 73)}
+                            ${hotspot('hs-6', '香(xiāng)槟(bīn)', 75, 65)}
+                        </div>
+                        <div class="hotspot-hint">🖱️ Click an object in the picture to hear it! / Clique sur un objet dans l'image pour l'entendre !</div>
+                        `
+                    },
+                    {
+                        type: "custom",
+                        subId: "sub-2-2",
+                        title: "Numbers",
+                        html: `
+                        <table class="custom-table">
+                            <thead><tr><th>Number</th><th>Chinese</th></tr></thead>
+                            <tbody>
+                                <tr><td style="font-weight:bold;">20</td><td>${audioCell("二(èr)十(shí)")}</td></tr>
+                                <tr><td style="font-weight:bold;">22</td><td>${audioCell("二(èr)十(shí)二(èr)")}</td></tr>
+                                <tr><td style="font-weight:bold;">200</td><td>${audioCell("两(liǎng)百(bǎi)")}</td></tr>
+                                <tr><td style="font-weight:bold;">222</td><td>${audioCell("两(liǎng)百(bǎi)二(èr)十(shí)二(èr)")}</td></tr>
+                                <tr><td style="font-weight:bold;">2000</td><td>${audioCell("两(liǎng)千(qiān)")}</td></tr>
+                                <tr><td style="font-weight:bold;">2200</td><td>${audioCell("两(liǎng)千(qiān)两(liǎng)百(bǎi)")}</td></tr>
+                                <tr><td style="font-weight:bold;">20000</td><td>${audioCell("两(liǎng)万(wàn)")}</td></tr>
+                            </tbody>
+                        </table>
+                        `
+                    },
+                    {
+                        type: "grammar",
+                        subId: "sub-2-3",
+                        title: "看到 (kàndào) — To See / Spot",
+                        noteFr: "看到 doit être suivi d'un objet ou d'une personne — on ne peut pas dire juste « 看到没人 » tout seul.",
+                        note: "<b>Explanation:</b> 看到 must be followed by an object or person — you can't just say \"看到没人\" on its own.",
+                        examples: [
+                            { zh: "我(wǒ)去(qù)了(le)我(wǒ)20年(nián)前(qián)的(de)家(jiā)，我(wǒ)没(méi)看(kàn)到(dào)人(rén)。", fr: "Je suis allé(e) dans ma maison d'il y a 20 ans, je n'ai vu personne.", en: "I went to my home from 20 years ago, I didn't see anyone there." }
+                        ]
+                    },
+                    {
+                        type: "grammar",
+                        subId: "sub-2-4",
+                        title: "死了 (sǐle) — Died",
+                        noteFr: "Ici, 了 marque un changement d'état (vivant → mort). Comme 死 (sǐ) se prononce comme 四 (sì, le chiffre 4), le chiffre 4 est considéré comme porte-malheur dans la culture chinoise.",
+                        note: "<b>Explanation:</b> Here, 了 marks a change of state (alive → dead). Because 死 (sǐ) sounds like 四 (sì, the number 4), the number 4 is considered unlucky in Chinese culture.",
+                        examples: [
+                            { zh: "英(yīng)国(guó)女(nǚ)王(wáng)死(sǐ)了(le)。", fr: "La reine d'Angleterre est morte.", en: "The Queen of England died." }
+                        ]
+                    },
+                    {
+                        type: "grammar",
+                        subId: "sub-2-5",
+                        title: "打算 (dǎsuàn) — To Plan",
+                        examples: [
+                            { zh: "我(wǒ)们(men)今(jīn)天(tiān)打(dǎ)算(suàn)去(qù)买(mǎi)沙(shā)发(fā)和(hé)地(dì)毯(tǎn)。", fr: "Aujourd'hui, nous prévoyons d'aller acheter un canapé et un tapis.", en: "Today we plan to go buy a sofa and a carpet." },
+                            { zh: "我(wǒ)打(dǎ)算(suàn)买(mǎi)新(xīn)桌(zhuō)子(zi)，因(yīn)为(wèi)现(xiàn)在(zài)的(de)桌(zhuō)子(zi)不(bù)稳(wěn)。", fr: "Je prévois d'acheter une nouvelle table, parce que la table actuelle n'est pas stable.", en: "I plan to buy a new table, because the current table isn't stable." },
+                            { zh: "我(wǒ)打(dǎ)算(suàn)做(zuò)巧(qiǎo)克(kè)力(lì)蛋(dàn)糕(gāo)。", fr: "Je prévois de faire un gâteau au chocolat.", en: "I plan to make a chocolate cake." },
+                            { zh: "我(wǒ)打(dǎ)算(suàn)画(huà)圣(shèng)诞(dàn)节(jié)卡(kǎ)片(piàn)。", fr: "Je prévois de dessiner des cartes de Noël.", en: "I plan to draw Christmas cards." }
+                        ]
+                    },
+                    {
+                        type: "grammar",
+                        subId: "sub-2-6",
+                        title: "准备 (zhǔnbèi) — To Prepare",
+                        examples: [
+                            { zh: "我(wǒ)会(huì)准(zhǔn)备(bèi)圣(shèng)诞(dàn)节(jié)礼(lǐ)物(wù)给(gěi)我(wǒ)的(de)家(jiā)人(rén)。", fr: "Je vais préparer des cadeaux de Noël pour ma famille.", en: "I will prepare Christmas gifts for my family." }
+                        ]
+                    },
+                    {
+                        type: "grammar",
+                        subId: "sub-2-7",
+                        title: "找 (zhǎo) — To Look For / Invite",
+                        noteFr: "找 signifie à l'origine « chercher », mais par l'usage courant, il a aussi pris le sens de « inviter quelqu'un à faire quelque chose ».",
+                        note: "<b>Explanation:</b> 找 originally means \"to look for\", but through common usage it has also come to mean \"to invite someone to do something\".",
+                        examples: [
+                            { zh: "我(wǒ)在(zài)找(zhǎo)我(wǒ)的(de)手(shǒu)机(jī)。", fr: "Je cherche mon téléphone.", en: "I'm looking for my phone." },
+                            { zh: "我(wǒ)找(zhǎo)不(bu)到(dào)我(wǒ)的(de)钱(qián)包(bāo)。", fr: "Je n'arrive pas à trouver mon portefeuille.", en: "I can't find my wallet." },
+                            { zh: "我(wǒ)找(zhǎo)朋(péng)友(yǒu)一(yì)起(qǐ)去(qù)吃(chī)饭(fàn)。", fr: "J'ai invité un ami à aller manger ensemble.", en: "I asked a friend to go eat together." },
+                            { zh: "我(wǒ)朋(péng)友(yǒu)找(zhǎo)我(wǒ)去(qù)派(pài)对(duì)。", fr: "Mon ami m'a invité(e) à une fête.", en: "My friend invited me to a party." },
+                            { zh: "我(wǒ)会(huì)找(zhǎo)同(tóng)事(shì)来(lái)我(wǒ)们(men)家(jiā)。", fr: "Je vais inviter des collègues à venir chez nous.", en: "I will invite coworkers to come to our house." }
+                        ]
+                    },
+                    {
+                        type: "custom",
+                        subId: "sub-2-8",
+                        title: "超市 vs 市集 — Supermarket vs Market",
+                        html: `
+                        <img src="https://cdn.phototourl.com/member/2026-12-13-0b179fb1-590a-4a57-814e-3fc581f73f4c.png" class="lesson-img" alt="超市 vs 市集">
+                        ${exampleRow({ zh: "我(wǒ)们(men)每(měi)年(nián)去(qù)圣(shèng)诞(dàn)市(shì)集(jí)买(mǎi)小(xiǎo)矮(ǎi)人(rén)。", fr: "Chaque année, nous allons au marché de Noël pour acheter des nains de jardin.", en: "Every year we go to the Christmas market to buy garden gnomes." })}
+                        ${exampleRow({ zh: "我(wǒ)去(qù)超(chāo)市(shì)买(mǎi)鸡(jī)蛋(dàn)。", fr: "Je vais au supermarché pour acheter des œufs.", en: "I go to the supermarket to buy eggs." })}
+                        `
+                    }
+                ]
+            },
+            {
+                title: "3. Sentence Patterns",
+                items: [
+                    {
+                        type: "grammar",
+                        subId: "sub-3-1",
+                        title: "人 + 在 + Place + Verb",
+                        noteFr: "Structure : personne + 在 (zài) + lieu + verbe.",
+                        note: "<b>Pattern:</b> person + 在 (zài) + place + verb.",
+                        examples: [
+                            { zh: "我(wǒ)在(zài)泰(tài)晤(wù)士(shì)河(hé)旁(páng)边(biān)走(zǒu)路(lù)。", fr: "Je marche à côté de la Tamise.", en: "I walk alongside the Thames River." },
+                            { zh: "我(wǒ)在(zài)家(jiā)上(shàng)班(bān)。", fr: "Je travaille à la maison.", en: "I work from home." },
+                            { zh: "我(wǒ)在(zài)雪(xuě)上(shàng)走(zǒu)路(lù)。", fr: "Je marche sur la neige.", en: "I walk on the snow." }
+                        ]
+                    },
+                    {
+                        type: "grammar",
+                        subId: "sub-3-2",
+                        title: "...的时候, ... — When...",
+                        noteFr: "Structure : ... 的时候 (de shíhòu)，... = « quand / pendant ..., ... ».",
+                        note: "<b>Pattern:</b> ... 的时候 (de shíhòu), ... = \"when / while ..., ...\"",
+                        examples: [
+                            { zh: "我(wǒ)吃(chī)饭(fàn)的(de)时(shí)候(hòu)，会(huì)看(kàn)电(diàn)视(shì)。", fr: "Quand je mange, je regarde la télé.", en: "When I eat, I watch TV." },
+                            { zh: "我(wǒ)们(men)去(qù)英(yīng)国(guó)的(de)时(shí)候(hòu)，爸(bà)爸(ba)在(zài)我(wǒ)们(men)家(jiā)。", fr: "Quand nous sommes allés en Angleterre, papa était à la maison.", en: "When we went to England, dad was at our house." },
+                            { zh: "我(wǒ)洗(xǐ)澡(zǎo)的(de)时(shí)候(hòu)，会(huì)唱(chàng)歌(gē)。", fr: "Quand je prends une douche, je chante.", en: "When I take a shower, I sing." }
+                        ]
+                    }
+                ]
+            },
+            {
+                title: "4. Homework",
+                items: [
+                    {
+                        type: "custom",
+                        subId: "sub-4-1",
+                        title: "Homework 1: Your Week's Emotions",
+                        html: `
+                        <div class="note-fr"><b>Devoir 1 :</b> Parle d'un moment heureux, triste, en colère ou nerveux que tu as vécu cette semaine. Vocabulaire à utiliser : 开心, 伤心, 生气, 紧张.</div>
+                        <div class="note"><b>Homework 1:</b> Talk about whether you had a happy, sad, angry, or nervous moment this week. Vocabulary to use: 开心, 伤心, 生气, 紧张.</div>
+                        `
+                    },
+                    {
+                        type: "custom",
+                        subId: "sub-4-2",
+                        title: "Homework 2: Picture Story",
+                        html: `
+                        <div class="note-fr"><b>Devoir 2 :</b> Regarde les images et raconte une histoire, en utilisant le vocabulaire ci-dessus.</div>
+                        <div class="note"><b>Homework 2:</b> Look at the pictures and tell a story, using the vocabulary from above.</div>
+                        <img src="https://cdn.phototourl.com/member/2026-12-13-5889f946-37a4-404b-9999-21a57eaeaa2a.jpg" class="lesson-img" alt="Story picture 1">
+                        <img src="https://cdn.phototourl.com/member/2026-12-13-60093789-b192-4bac-af2c-19d7c05156c7.jpg" class="lesson-img" alt="Story picture 2">
+                        <img src="https://cdn.phototourl.com/member/2026-12-13-3c0869b1-cec6-4dd5-9384-921726758f12.jpg" class="lesson-img" alt="Story picture 3">
+                        <img src="https://cdn.phototourl.com/member/2026-12-13-5186d84e-3491-4d2a-bc07-12e2f73bd749.jpg" class="lesson-img" alt="Story picture 4">
+                        <img src="https://cdn.phototourl.com/member/2026-12-13-1e88ffe9-680c-4806-9d1e-9d0bca38b964.jpg" class="lesson-img" alt="Story picture 5">
+                        `
+                    }
+                ]
+            }
+        ];
+
+        const container = document.getElementById('content');
+
+        lessonData.forEach((sec, sIdx) => {
+            let html = `<div class="section" id="sec-${sIdx+1}"><h2>${sec.title}</h2>`;
+
+            sec.items.forEach(item => {
+                let anchorAttr = item.subId ? `id="${item.subId}"` : '';
+
+                if (item.type === "custom") {
+                    html += `<div class="grammar-box" ${anchorAttr}>
+                        <div style="font-weight:bold; font-size:17px; color:#8C6239; margin-bottom:8px;">${item.title}</div>
+                        ${item.html}
+                    </div>`;
+                } else if (item.type === "grammar" || item.type === "reading") {
+                    html += `<div class="grammar-box" ${anchorAttr}>
+                        <div style="font-weight:bold; font-size:17px; color:#8C6239; margin-bottom:8px;">${item.title}</div>`;
+                    if(item.noteFr) html += `<div class="note-fr">${item.noteFr}</div>`;
+                    if(item.note) html += `<div class="note">${item.note}</div>`;
+                    if(item.image) html += `<img src="${item.image}" class="lesson-img" alt="Lesson Image">`;
+
+                    if (item.examples) {
+                        item.examples.forEach(ex => { html += exampleRow(ex); });
+                    }
+                    html += `</div>`;
+                }
+            });
+            html += `</div>`;
+            container.innerHTML += html;
+        });
+
+        let pinyinVisible = true;
+        let enVisible = true;
+        let frVisible = true;
+
+        function togglePinyin() {
+            pinyinVisible = !pinyinVisible;
+            document.querySelectorAll('.py-text').forEach(el => {
+                el.style.display = pinyinVisible ? 'block' : 'none';
+            });
+        }
+
+        function toggleEnglish() {
+            enVisible = !enVisible;
+            document.querySelectorAll('.en-trans').forEach(el => {
+                el.style.display = enVisible ? 'block' : 'none';
+            });
+        }
+
+        function toggleFrench() {
+            frVisible = !frVisible;
+            document.querySelectorAll('.fr-trans').forEach(el => {
+                el.style.display = frVisible ? 'block' : 'none';
+            });
+        }
+    </script>
+</body>
+</html>
