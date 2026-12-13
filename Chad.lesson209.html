@@ -1078,7 +1078,8 @@
             currentUtteranceText = cleanText;
             audioQueue = splitIntoChunks(cleanText);
             audioQueueIndex = 0;
-            speakQueue();
+            // Small delay after cancel() so the engine doesn't clip the start of the next utterance
+            audioQueueTimer = setTimeout(speakQueue, 80);
         }
 
         // ====== Audio Recording ======
