@@ -970,7 +970,10 @@
                 return;
             }
             const chunk = audioQueue[audioQueueIndex];
-            const utterance = new SpeechSynthesisUtterance(chunk.text);
+            // Chrome consistently clips the first ~2 characters of every utterance.
+            // Duplicate them as a throwaway lead-in so the real text survives even if the lead gets eaten.
+            const leadIn = chunk.text.slice(0, 2);
+            const utterance = new SpeechSynthesisUtterance(leadIn + chunk.text);
             utterance.lang = 'zh-TW';
             utterance.rate = 0.85;
             utterance.onend = () => {
@@ -978,10 +981,6 @@
                 audioQueueTimer = setTimeout(speakQueue, chunk.pauseAfter);
             };
             speechSynthesis.speak(utterance);
-            // Known Chrome bug: speechSynthesis clips the start of an utterance.
-            // Standard workaround: pause immediately then resume, which kicks the engine.
-            speechSynthesis.pause();
-            speechSynthesis.resume();
         }
 
         function playAudioText(btn) {
