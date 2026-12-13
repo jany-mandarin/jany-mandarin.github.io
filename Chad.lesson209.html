@@ -1146,24 +1146,18 @@
         // ====== Multiple-Choice Quiz ======
         function checkChoice(btn, choiceClass, ansId, correctVal) {
             let card = btn.closest('.quiz-card');
-            card.querySelectorAll('.' + choiceClass).forEach(b => { b.disabled = true; });
             if (btn.dataset.val === correctVal) {
+                card.querySelectorAll('.' + choiceClass).forEach(b => { b.disabled = true; });
                 btn.style.background = '#B7D7A8';
                 btn.style.borderColor = '#6B9A50';
                 btn.style.color = '#2E5C1A';
+                document.getElementById(ansId).style.display = 'block';
             } else {
+                btn.disabled = true;
                 btn.style.background = '#F4B6B6';
                 btn.style.borderColor = '#D98989';
                 btn.style.color = '#B54848';
-                card.querySelectorAll('.' + choiceClass).forEach(b => {
-                    if (b.dataset.val === correctVal) {
-                        b.style.background = '#B7D7A8';
-                        b.style.borderColor = '#6B9A50';
-                        b.style.color = '#2E5C1A';
-                    }
-                });
             }
-            document.getElementById(ansId).style.display = 'block';
         }
 
         // Toggle visibility
