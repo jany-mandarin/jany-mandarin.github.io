@@ -1009,9 +1009,9 @@
             let cleanText = "";
             if(chars.length > 0) {
                 chars.forEach(c => cleanText += c.innerText);
-                cleanText = zyDiv.innerText.replace(/[\u3105-\u312Cˊˇˋ˙]/g, '').replace(/\n/g,'').trim();
+                cleanText = zyDiv.innerText.replace(/得(?=\n˙\nㄉㄜ)/g, '的').replace(/[\u3105-\u312Cˊˇˋ˙]/g, '').replace(/\n/g,'').trim();
             } else {
-                cleanText = zyDiv.innerText.replace(/得(?=\(ㄉㄜ˙\))/g, '的').replace(/\(.*?\)/g, '');
+                cleanText = zyDiv.innerText.replace(/\(.*?\)/g, '');
             }
             
             cleanText = cleanText.replace(/\//g, ' ');

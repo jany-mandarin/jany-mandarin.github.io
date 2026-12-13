@@ -752,13 +752,25 @@
                 let clone = zyDiv.cloneNode(true);
                 clone.querySelectorAll('.zy-char-wrap').forEach(w => {
                     let charEl = w.querySelector('.zy-char');
+                    let symEl = w.querySelector('.zy-symbols');
+                    let toneEl = w.querySelector('.zy-tone');
+                    let neuEl = w.querySelector('.zy-neutral');
                     if (!charEl) { w.remove(); return; }
-                    w.replaceWith(document.createTextNode(charEl.innerText));
+
+                    let ch = charEl.innerText;
+                    let zy = (neuEl ? '˙' : '') + (symEl ? symEl.innerText : '') + (toneEl ? toneEl.innerText : '');
+
+                    if (ch === '得' && zy === '˙ㄉㄜ') {
+                        ch = '的';
+                    } else if (ch === '和' && zy === 'ㄏㄢˋ') {
+                        ch = '漢';
+                    }
+                    w.replaceWith(document.createTextNode(ch));
                 });
                 clone.querySelectorAll('br').forEach(br => br.replaceWith(document.createTextNode('。')));
                 cleanText = clone.textContent.replace(/\s+/g, '').replace(/。+/g, '。');
             } else {
-                cleanText = zyDiv.innerText.replace(/得(?=\(ㄉㄜ˙\))/g, '的').replace(/\(.*?\)/g, '');
+                cleanText = zyDiv.innerText.replace(/\(.*?\)/g, '');
             }
             
             cleanText = cleanText.replace(/^[A-Z0-9]+[：:]\s*/gi, '').replace(/\s+[A-Z0-9]+[：:]\s*/gi, ' ').replace(/[A-Z0-9]+[：:]/gi, '');

@@ -667,7 +667,7 @@
                     let val = node.nodeValue.trim();
                     if(val && !val.includes('(') && !val.includes(')')) fullTextWithPunc += val; 
                 }
-                cleanText = zyDiv.innerText.replace(/[\u3105-\u312Cˊˇˋ˙]/g, '').replace(/\n/g,'').trim();
+                cleanText = zyDiv.innerText.replace(/地(?=\nㄉㄧ\nˋ)/g, '弟').replace(/和(?=\nㄏㄢ\nˋ)/g, '漢').replace(/[\u3105-\u312Cˊˇˋ˙]/g, '').replace(/\n/g,'').trim();
             } else {
                 cleanText = zyDiv.innerText.replace(/\(.*?\)/g, '');
             }
