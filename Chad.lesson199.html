@@ -764,6 +764,8 @@
                         ch = '的';
                     } else if (ch === '和' && zy === 'ㄏㄢˋ') {
                         ch = '漢';
+                    } else if (ch === '少' && zy === 'ㄕㄠˋ') {
+                        ch = '哨';
                     }
                     w.replaceWith(document.createTextNode(ch));
                 });
