@@ -758,7 +758,7 @@
                 clone.querySelectorAll('br').forEach(br => br.replaceWith(document.createTextNode('。')));
                 cleanText = clone.textContent.replace(/\s+/g, '').replace(/。+/g, '。');
             } else {
-                cleanText = zyDiv.innerText.replace(/\(.*?\)/g, '');
+                cleanText = zyDiv.innerText.replace(/得(?=\(ㄉㄜ˙\))/g, '的').replace(/\(.*?\)/g, '');
             }
             
             cleanText = cleanText.replace(/^[A-Z0-9]+[：:]\s*/gi, '').replace(/\s+[A-Z0-9]+[：:]\s*/gi, ' ').replace(/[A-Z0-9]+[：:]/gi, '');

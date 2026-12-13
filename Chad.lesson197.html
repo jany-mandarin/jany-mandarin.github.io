@@ -1044,7 +1044,7 @@
                 chars.forEach(c => cleanText += c.innerText);
                 cleanText = zyDiv.innerText.replace(/[\u3105-\u312Cˊˇˋ˙]/g, '').replace(/\n/g,'').trim();
             } else {
-                cleanText = zyDiv.innerText.replace(/\(.*?\)/g, '');
+                cleanText = zyDiv.innerText.replace(/得(?=\(ㄉㄜ˙\))/g, '的').replace(/\(.*?\)/g, '');
             }
             
             // Remove speaker prefixes like A: B: A： B： Q: A: so they are not pronounced
