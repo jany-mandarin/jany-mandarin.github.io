@@ -918,6 +918,16 @@
         }
         document.addEventListener("DOMContentLoaded", parseZhuyinDOM);
 
+        // ====== Warm up speech engine so the first real click isn't clipped ======
+        document.addEventListener("DOMContentLoaded", () => {
+            try {
+                const warm = new SpeechSynthesisUtterance(' ');
+                warm.volume = 0;
+                warm.lang = 'zh-TW';
+                speechSynthesis.speak(warm);
+            } catch (e) {}
+        });
+
         // ====== Audio Reading ======
         let currentUtteranceText = "";
         let audioQueue = [];
