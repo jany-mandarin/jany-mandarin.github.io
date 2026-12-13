@@ -921,16 +921,6 @@
         }
         document.addEventListener("DOMContentLoaded", parseZhuyinDOM);
 
-        // ====== Warm up speech engine so the first real click isn't clipped ======
-        document.addEventListener("DOMContentLoaded", () => {
-            try {
-                const warm = new SpeechSynthesisUtterance(' ');
-                warm.volume = 0;
-                warm.lang = 'zh-TW';
-                speechSynthesis.speak(warm);
-            } catch (e) {}
-        });
-
         // ====== Mirror a scrollbar above wide tables, synced to the real one below ======
         window.addEventListener('load', () => {
             const top = document.getElementById('detTopScroll');
@@ -1078,8 +1068,7 @@
             currentUtteranceText = cleanText;
             audioQueue = splitIntoChunks(cleanText);
             audioQueueIndex = 0;
-            // Small delay after cancel() so the engine doesn't clip the start of the next utterance
-            audioQueueTimer = setTimeout(speakQueue, 80);
+            speakQueue();
         }
 
         // ====== Audio Recording ======
