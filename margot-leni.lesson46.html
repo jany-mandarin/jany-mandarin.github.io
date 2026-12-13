@@ -524,9 +524,18 @@
                         subId: "sub-2-8",
                         title: "超市 vs 市集 — Supermarket vs Market",
                         html: `
-                        <img src="https://cdn.phototourl.com/member/2026-12-13-0b179fb1-590a-4a57-814e-3fc581f73f4c.png" class="lesson-img" alt="超市 vs 市集">
-                        ${exampleRow({ zh: "我(wǒ)们(men)每(měi)年(nián)去(qù)圣(shèng)诞(dàn)市(shì)集(jí)买(mǎi)小(xiǎo)矮(ǎi)人(rén)。", fr: "Chaque année, nous allons au marché de Noël pour acheter des nains de jardin.", en: "Every year we go to the Christmas market to buy garden gnomes." })}
-                        ${exampleRow({ zh: "我(wǒ)去(qù)超(chāo)市(shì)买(mǎi)鸡(jī)蛋(dàn)。", fr: "Je vais au supermarché pour acheter des œufs.", en: "I go to the supermarket to buy eggs." })}
+                        <div class="table-scroll"><table class="custom-table">
+                            <thead><tr>
+                                <th><img src="https://cdn.phototourl.com/member/2026-12-13-b2331036-97c4-4f6d-bf33-60c389785602.png" class="th-img" alt="超市">${audioCell("超(chāo)市(shì)")}</th>
+                                <th><img src="https://cdn.phototourl.com/member/2026-12-13-0b179fb1-590a-4a57-814e-3fc581f73f4c.png" class="th-img" alt="市集">${audioCell("市(shì)集(jí)")}</th>
+                            </tr></thead>
+                            <tbody>
+                                <tr>
+                                    <td>${exampleRow({ zh: "我(wǒ)去(qù)超(chāo)市(shì)买(mǎi)鸡(jī)蛋(dàn)。", fr: "Je vais au supermarché pour acheter des œufs.", en: "I go to the supermarket to buy eggs." })}</td>
+                                    <td>${exampleRow({ zh: "我(wǒ)们(men)每(měi)年(nián)去(qù)圣(shèng)诞(dàn)市(shì)集(jí)买(mǎi)小(xiǎo)矮(ǎi)人(rén)。", fr: "Chaque année, nous allons au marché de Noël pour acheter des nains de jardin.", en: "Every year we go to the Christmas market to buy garden gnomes." })}</td>
+                                </tr>
+                            </tbody>
+                        </table></div>
                         `
                     }
                 ]
