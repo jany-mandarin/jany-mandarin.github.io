@@ -504,11 +504,14 @@
       if (!lesson || !lesson.video) {
         var status = document.createElement("div");
         status.className = "lesson-status";
+        var booking = overall === totalDone + 1 ? upcomingBooking(key) : null;
         status.textContent = (lesson && lesson.note)
           ? lesson.note
           : isDone
             ? "已上完，錄影連結待補"
-            : (overall === totalDone + 1 ? "下一堂，待預約" : "待預約");
+            : booking
+              ? "下一堂，已預約 " + booking.label + "（美國時間）"
+              : (overall === totalDone + 1 ? "下一堂，待預約" : "待預約");
         body.appendChild(status);
       }
 
@@ -539,20 +542,24 @@
     顯示的是他們的美國時間（比台灣慢 15 小時），
     例如台灣 2026/12/16（三）11:00 = 美國 2026/12/15（二）20:00。
     有新的預約就改這裡的 label（美國時間）和 endsAt（實際結束時刻，台灣時間 +08:00）；
-    課程時間一過，頁面最上面會自動改顯示「未預約」，不用手動刪。
+    課程時間一過，頁面最上面會自動改顯示「未預約」，下面下一堂也會變回「待預約」，不用手動刪。
   */
   var UPCOMING_BOOKINGS = {
     yu:  { label: "2026/12/15（二）20:00–20:30", endsAt: "2026-12-16T11:30:00+08:00" },
     yan: { label: "2026/12/15（二）20:30–21:00", endsAt: "2026-12-16T12:00:00+08:00" }
   };
 
+  function upcomingBooking(key) {
+    var booking = UPCOMING_BOOKINGS[key];
+    return booking && new Date() < new Date(booking.endsAt) ? booking : null;
+  }
+
   function renderUpcoming() {
     ["yu", "yan"].forEach(function (key) {
       var el = document.querySelector('[data-upcoming="' + key + '"]');
-      var booking = UPCOMING_BOOKINGS[key];
-      var stillUpcoming = booking && new Date() < new Date(booking.endsAt);
-      el.textContent = stillUpcoming ? booking.label : "未預約";
-      el.parentElement.classList.toggle("is-empty", !stillUpcoming);
+      var booking = upcomingBooking(key);
+      el.textContent = booking ? booking.label : "未預約";
+      el.parentElement.classList.toggle("is-empty", !booking);
     });
   }
 
