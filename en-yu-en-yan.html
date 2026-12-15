@@ -54,6 +54,30 @@
   }
   nav.pills a.book{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 
+  /* ---------- 最近預約 ---------- */
+  .upcoming{
+    display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;
+    background:var(--surface);border:1px solid var(--line);border-radius:18px;
+    padding:14px 18px;box-shadow:var(--shadow);
+  }
+  .upcoming-title{
+    margin:0;font-family:"Noto Serif TC",serif;font-weight:900;font-size:1.05rem;
+  }
+  .upcoming-list{display:flex;flex-wrap:wrap;gap:8px 10px}
+  .upcoming-item{
+    display:inline-flex;align-items:center;gap:8px;margin:0;
+    padding:6px 14px;border-radius:999px;font-weight:700;
+    font-variant-numeric:tabular-nums;white-space:nowrap;
+  }
+  .upcoming-item.yu{background:var(--yu-soft);color:var(--yu-ink)}
+  .upcoming-item.yan{background:var(--yan-soft);color:var(--yan-ink)}
+  .upcoming-item .upcoming-name{font-weight:900}
+  .upcoming-item.is-empty{background:var(--surface-2);color:var(--muted)}
+  @media (max-width:640px){
+    .upcoming{flex-direction:column;align-items:flex-start}
+    .upcoming-item{white-space:normal}
+  }
+
   /* ---------- summary cards ---------- */
   .summary{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:8px}
   @media (max-width:640px){ .summary{grid-template-columns:1fr} }
@@ -197,6 +221,15 @@
 </head>
 <body>
 <div class="wrap">
+
+  <!-- ===== 最近預約（時間過了會自動顯示未預約） ===== -->
+  <div class="upcoming" aria-label="最近預約">
+    <p class="upcoming-title">最近預約</p>
+    <div class="upcoming-list">
+      <p class="upcoming-item yu"><span class="upcoming-name">恩語</span><span data-upcoming="yu">2026/12/16（三）11:00–11:30</span></p>
+      <p class="upcoming-item yan"><span class="upcoming-name">恩言</span><span data-upcoming="yan">2026/12/16（三）11:30–12:00</span></p>
+    </div>
+  </div>
 
   <header>
     <p class="hello">Jany 老師的中文課</p>
@@ -501,6 +534,27 @@
     showRound(latestRound); /* 預設顯示最新一輪 */
   }
 
+  /*
+    最近預約：恩語 = Abigail、恩言 = Gabriel。
+    有新的預約就改這裡的 label 和 endsAt（台灣時間，+08:00）；
+    課程時間一過，頁面最上面會自動改顯示「未預約」，不用手動刪。
+  */
+  var UPCOMING_BOOKINGS = {
+    yu:  { label: "2026/12/16（三）11:00–11:30", endsAt: "2026-12-16T11:30:00+08:00" },
+    yan: { label: "2026/12/16（三）11:30–12:00", endsAt: "2026-12-16T12:00:00+08:00" }
+  };
+
+  function renderUpcoming() {
+    ["yu", "yan"].forEach(function (key) {
+      var el = document.querySelector('[data-upcoming="' + key + '"]');
+      var booking = UPCOMING_BOOKINGS[key];
+      var stillUpcoming = booking && new Date() < new Date(booking.endsAt);
+      el.textContent = stillUpcoming ? booking.label : "未預約";
+      el.parentElement.classList.toggle("is-empty", !stillUpcoming);
+    });
+  }
+
+  renderUpcoming();
   render("yu");
   render("yan");
 </script>
