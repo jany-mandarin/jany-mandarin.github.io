@@ -408,8 +408,17 @@
             <!-- 3. 走了一天 -->
             <div id="hw-3" class="grammar-box">
                 <h3><span class="zy-text">3. After walking all day, do you feel tired?</span></h3>
-                <div class="wrong-line">❌ 錯誤：從早上走到晚上以後，你覺得累不累？</div>
-                <button class="control-btn reveal-btn" onclick="toggleReveal('ans-hw3')">Show Answer</button>
+                <div class="item-content">
+                    <div class="btn-group">
+                        <button class="audio-btn" onclick="playAudioText(this)">🔊</button>
+                        <button class="rec-btn" onclick="toggleRecord(this)">🎤</button>
+                        <button class="play-rec-btn" disabled>▶️</button>
+                    </div>
+                    <div>
+                        <span class="zy-text">從(ㄘㄨㄥˊ)早(ㄗㄠˇ)上(ㄕㄤˋ)走(ㄗㄡˇ)到(ㄉㄠˋ)晚(ㄨㄢˇ)上(ㄕㄤˋ)以(ㄧˇ)後(ㄏㄡˋ)，你(ㄋㄧˇ)覺(ㄐㄩㄝˊ)得(ㄉㄜ˙)累(ㄌㄟˋ)不(ㄅㄨˊ)累(ㄌㄟˋ)？</span>
+                    </div>
+                </div>
+                <button class="control-btn reveal-btn" onclick="toggleReveal('ans-hw3')">Show Alternative</button>
                 <div id="ans-hw3" style="display:none; margin-top:10px;">
                     <div class="item-content">
                         <div class="btn-group">
@@ -418,10 +427,10 @@
                             <button class="play-rec-btn" disabled>▶️</button>
                         </div>
                         <div>
-                            <span class="zy-text">✅ 走(ㄗㄡˇ)了(ㄌㄜ˙)一(ㄧˋ)天(ㄊㄧㄢ)，你(ㄋㄧˇ)累(ㄌㄟˋ)不(ㄅㄨˊ)累(ㄌㄟˋ)？</span>
+                            <span class="zy-text">走(ㄗㄡˇ)了(ㄌㄜ˙)一(ㄧˋ)天(ㄊㄧㄢ)，你(ㄋㄧˇ)累(ㄌㄟˋ)不(ㄅㄨˊ)累(ㄌㄟˋ)？</span>
                         </div>
                     </div>
-                    <div class="note">Note: A much simpler, more natural way to say it — 走了一天 already carries the idea of "all day," no need for 從早上...到晚上.</div>
+                    <div class="note">Note: Both are correct! 走了一天 already carries the idea of "all day," so it's a shorter, more natural way to say the same thing.</div>
                 </div>
             </div>
 
