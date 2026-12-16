@@ -226,8 +226,8 @@
   <div class="upcoming" aria-label="最近預約（美國時間）">
     <p class="upcoming-title">最近預約（美國時間）</p>
     <div class="upcoming-list">
-      <p class="upcoming-item yu"><span class="upcoming-name">恩語</span><span data-upcoming="yu">2026/12/15（二）20:00–20:30</span></p>
-      <p class="upcoming-item yan"><span class="upcoming-name">恩言</span><span data-upcoming="yan">2026/12/15（二）20:30–21:00</span></p>
+      <p class="upcoming-item yu"><span class="upcoming-name">恩語</span><span data-upcoming="yu">2026/12/15（二）19:00–19:30</span></p>
+      <p class="upcoming-item yan"><span class="upcoming-name">恩言</span><span data-upcoming="yan">2026/12/15（二）19:30–20:00</span></p>
     </div>
   </div>
 
@@ -539,14 +539,14 @@
 
   /*
     最近預約：恩語 = Abigail、恩言 = Gabriel。
-    顯示的是他們的美國時間（比台灣慢 15 小時），
-    例如台灣 2026/12/16（三）11:00 = 美國 2026/12/15（二）20:00。
+    顯示的是他們的美國時間（比台灣慢 16 小時），
+    例如台灣 2026/12/16（三）11:00 = 美國 2026/12/15（二）19:00。
     有新的預約就改這裡的 label（美國時間）和 endsAt（實際結束時刻，台灣時間 +08:00）；
     課程時間一過，頁面最上面會自動改顯示「未預約」，下面下一堂也會變回「待預約」，不用手動刪。
   */
   var UPCOMING_BOOKINGS = {
-    yu:  { label: "2026/12/15（二）20:00–20:30", endsAt: "2026-12-16T11:30:00+08:00" },
-    yan: { label: "2026/12/15（二）20:30–21:00", endsAt: "2026-12-16T12:00:00+08:00" }
+    yu:  { label: "2026/12/15（二）19:00–19:30", endsAt: "2026-12-16T11:30:00+08:00" },
+    yan: { label: "2026/12/15（二）19:30–20:00", endsAt: "2026-12-16T12:00:00+08:00" }
   };
 
   function upcomingBooking(key) {
