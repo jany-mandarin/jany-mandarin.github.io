@@ -339,10 +339,10 @@
     例：19: { date: "2026/12/20", video: "https://www.youtube.com/watch?v=..." }
   */
   var PACK_SIZE = 10;
-  var TOTAL_DONE = { yu: 28, yan: 19 }; /* 恩語 27 支錄影 + 05/25 忘記上課（媽媽說也算）= 28 堂，第三輪；恩言 19 堂，第二輪 */
+  var TOTAL_DONE = { yu: 29, yan: 20 }; /* 恩語累計 29 堂，第三輪 9/10（第 29 堂 2026/12/16 已上，錄影連結待補）；恩言累計 20 堂，第二輪 10/10 已完成（第 20 堂 2026/12/16 已上，錄影連結待補） */
   var NAMES = { yu: "恩語", yan: "恩言" };
   var LESSON_DETAILS = {
-    yu: { /* 恩語累計 28 堂：第一輪第 1–10 堂（03/18–05/25，含忘記上課）、第二輪第 11–20 堂（05/27–09/09）、第三輪第 21–28 堂（09/20–12/08），還剩第 29、30 堂 */
+    yu: { /* 恩語累計 29 堂：第一輪第 1–10 堂（03/18–05/25，含忘記上課）、第二輪第 11–20 堂（05/27–09/09）、第三輪第 21–29 堂（09/20–12/16），還剩第 30 堂 */
       1: { date: "2026/3/18", video: "https://www.youtube.com/watch?v=U7JG9IH_4As" },
       2: { date: "2026/3/25", video: "https://www.youtube.com/watch?v=De8F89OOjWM" },
       3: { date: "2026/4/8", video: "https://www.youtube.com/watch?v=gxctmIqLuMY" },
@@ -370,9 +370,10 @@
       25: { date: "2026/11/11", video: "https://www.youtube.com/watch?v=-cdZJal9SQc" },
       26: { date: "2026/11/24", video: "https://www.youtube.com/watch?v=_GUfzgFIe-I" },
       27: { date: "2026/12/1", video: "https://www.youtube.com/watch?v=578de5gJbCQ" },
-      28: { date: "2026/12/8", video: "https://www.youtube.com/watch?v=HchPYgOZSK4" }
+      28: { date: "2026/12/8", video: "https://www.youtube.com/watch?v=HchPYgOZSK4" },
+      29: { date: "2026/12/16" } /* 已上完，YouTube 連結待補 */
     },
-    yan: { /* 恩言，依累計堂數：第 1–10 堂第一輪，第 11–19 堂第二輪 */
+    yan: { /* 恩言，依累計堂數：第 1–10 堂第一輪，第 11–20 堂第二輪（已完成） */
       1: { date: "2026/5/21", video: "https://www.youtube.com/watch?v=a0TQJ8GXU7k" },
       2: { date: "2026/6/5", video: "https://www.youtube.com/watch?v=qFouItLEUwk" },
       3: { date: "2026/6/15", video: "https://www.youtube.com/watch?v=ydFI3vAj1MM" },
@@ -391,7 +392,8 @@
       16: { date: "2026/11/11", video: "https://www.youtube.com/watch?v=v-7JsR-29pg" },
       17: { date: "2026/11/25", video: "https://www.youtube.com/watch?v=CcfzXdG505I" },
       18: { date: "2026/11/30", video: "https://www.youtube.com/watch?v=zo_KC9Z4jUk" },
-      19: { date: "2026/12/7", video: "https://www.youtube.com/watch?v=zYx5Wo6XW1A" }
+      19: { date: "2026/12/7", video: "https://www.youtube.com/watch?v=zYx5Wo6XW1A" },
+      20: { date: "2026/12/16" } /* 已上完，YouTube 連結待補 */
     }
   };
 
@@ -408,7 +410,7 @@
 
   function render(key) {
     var totalDone = TOTAL_DONE[key];
-    var latestRound = Math.floor(totalDone / PACK_SIZE) + 1; /* 最新一輪 */
+    var latestRound = Math.max(1, Math.ceil(totalDone / PACK_SIZE)); /* 最新一輪；剛好上滿一輪（例如累計 20 堂）先顯示該輪完成，下一堂才進新一輪 */
     var doneInLatest = doneIn(latestRound, totalDone);
     var remaining = PACK_SIZE - doneInLatest;
     var latestStart = (latestRound - 1) * PACK_SIZE + 1;
