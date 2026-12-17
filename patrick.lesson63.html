@@ -99,7 +99,7 @@
         <h3>📖 Outline <button style="background:none; border:none; color:#8C6239; font-weight:bold; cursor:pointer; font-size:16px;" onclick="toggleSidebar()">×</button></h3>
         <ol>
             <li>
-                <a href="#sec-1">一、单字 (Vocabulary)</a>
+                <a href="#sec-1">Vocabulary</a>
                 <ul class="sub-list">
                     <li><a href="#sub-1-1">1. 姐 / 接 / 介绍</a></li>
                     <li><a href="#sub-1-2">2. 没关系 / 不客气</a></li>
@@ -115,13 +115,13 @@
                 </ul>
             </li>
             <li>
-                <a href="#sec-2">二、句型 (Sentence Patterns)</a>
+                <a href="#sec-2">Sentence Patterns</a>
                 <ul class="sub-list">
                     <li><a href="#sub-2-1">1. 请 / 让 / 叫 + sb. + do + sth.</a></li>
                 </ul>
             </li>
             <li>
-                <a href="#sec-3">三、作业本的答案 (Workbook Answer Key)</a>
+                <a href="#sec-3">Workbook Answer Key</a>
                 <ul class="sub-list">
                     <li><a href="#hw-1">Q1</a></li>
                     <li><a href="#hw-2">Q2</a></li>
@@ -192,13 +192,31 @@
             return parsed;
         }
 
+        let counter = 0;
+
+        function hasPinyin(text) {
+            return /([一-龥a-zA-Z0-9，。？！、：""''])\((.*?)\)/.test(text);
+        }
+
+        function renderTableCell(cell) {
+            if (hasPinyin(cell)) {
+                let btnId = `play-btn-${counter}`;
+                counter++;
+                return `<div style="display:flex; align-items:flex-start; gap:6px;">
+                    <button class="icon-btn" id="${btnId}" onclick="togglePlayAudio('${cell.replace(/<br>/g, ' ')}', '${btnId}')" title="Listen Audio" style="width:30px; height:30px; flex-shrink:0;">🔊</button>
+                    <div>${parsePinyin(cell)}</div>
+                </div>`;
+            }
+            return parsePinyin(cell);
+        }
+
         function buildTable(headers, rows) {
             let h = `<table class="custom-table"><thead><tr>`;
-            headers.forEach(x => h += `<th>${parsePinyin(x)}</th>`);
+            headers.forEach(x => h += `<th>${renderTableCell(x)}</th>`);
             h += `</tr></thead><tbody>`;
             rows.forEach(r => {
                 h += `<tr>`;
-                r.forEach(cell => h += `<td>${parsePinyin(cell)}</td>`);
+                r.forEach(cell => h += `<td>${renderTableCell(cell)}</td>`);
                 h += `</tr>`;
             });
             h += `</tbody></table>`;
@@ -295,7 +313,7 @@
 
         const lessonData = [
             {
-                title: "一、单字 (Vocabulary)",
+                title: "Vocabulary",
                 items: [
                     {
                         type: "grammar",
@@ -339,7 +357,7 @@
                         type: "grammar",
                         subId: "sub-1-4",
                         title: "4. 来 (lái) / 到 (dào)",
-                        note: "<b>Explanation:</b> 来 is about the speaker's own position, the same as the <a href=\"https://jany-mandarin.github.io/patrick.lesson61.html#sub-2-3\" target=\"_blank\">来 / 去 we looked at last time</a>. 到 means to arrive at a destination.",
+                        note: "<b>Explanation:</b> 来(lái) is about the speaker's own position, the same as the <a href=\"https://jany-mandarin.github.io/patrick.lesson61.html#sub-2-3\" target=\"_blank\">来(lái) / 去(qù) we looked at last time</a>. 到(dào) means to arrive at a destination.",
                         examples: [
                             { zh: "欢(huān)迎(yíng)来(lái)新(xīn)西(xī)兰(lán)。", en: "Welcome to New Zealand." },
                             { zh: "我(wǒ)到(dào)机(jī)场(chǎng)了(le)。", en: "I've arrived at the airport." }
@@ -349,7 +367,7 @@
                         type: "grammar",
                         subId: "sub-1-5",
                         title: "5. 已经 (yǐjīng)",
-                        note: "<b>Explanation:</b> Chinese doesn't have tenses, so 已经 is used to show that something has already happened or been completed.",
+                        note: "<b>Explanation:</b> Chinese doesn't have tenses, so 已(yǐ)经(jīng) is used to show that something has already happened or been completed.",
                         examples: [
                             { zh: "我(wǒ)已(yǐ)经(jīng)到(dào)北(běi)京(jīng)了(le)。", en: "I've already arrived in Beijing." },
                             { zh: "我(wǒ)已(yǐ)经(jīng)下(xià)班(bān)了(le)。", en: "I've already finished work." }
@@ -359,7 +377,7 @@
                         type: "grammar",
                         subId: "sub-1-6",
                         title: "6. 事 (shì)",
-                        note: "<b>Explanation:</b> 事 is a very flexible word in Chinese. It can mean a matter, a thing to do, or an issue.",
+                        note: "<b>Explanation:</b> 事(shì) is a very flexible word in Chinese. It can mean a matter, a thing to do, or an issue.",
                         examples: [
                             { zh: "有(yǒu)事(shì)可(kě)以(yǐ)找(zhǎo)我(wǒ)。", en: "If there's anything, you can come find me." },
                             { zh: "我(wǒ)今(jīn)天(tiān)有(yǒu)很(hěn)多(duō)事(shì)要(yào)做(zuò)。", en: "I have a lot to do today." }
@@ -369,7 +387,7 @@
                         type: "grammar",
                         subId: "sub-1-7",
                         title: "7. 就 (jiù)",
-                        note: "<b>Explanation:</b> 就 emphasises the verb that comes right after it, giving a sense of immediacy.",
+                        note: "<b>Explanation:</b> 就(jiù) emphasises the verb that comes right after it, giving a sense of immediacy.",
                         examples: [
                             { zh: "我(wǒ)现(xiàn)在(zài)就(jiù)去(qù)找(zhǎo)你(nǐ)。", en: "I'll go find you right now." },
                             { zh: "有(yǒu)事(shì)就(jiù)找(zhǎo)我(wǒ)。", en: "If there's anything, just come find me straight away." }
@@ -379,7 +397,7 @@
                         type: "grammar",
                         subId: "sub-1-8",
                         title: "8. 帮忙 (bāngmáng)",
-                        note: "<b>Explanation:</b> 帮 is the verb (to help), and 忙 here is a noun, not \"busy\". Together, 帮忙 works like \"do someone a favour\" in English.",
+                        note: "<b>Explanation:</b> 帮(bāng) is the verb (to help), and 忙(máng) here is a noun, not \"busy\". Together, 帮(bāng)忙(máng) works like \"do someone a favour\" in English.",
                         examples: [
                             { zh: "我(wǒ)帮(bāng)了(le)他(tā)一(yí)个(ge)忙(máng)。", en: "I did him a favour." },
                             { zh: "你(nǐ)要(yào)帮(bāng)忙(máng)吗(ma)？我(wǒ)要(yào)，谢(xiè)谢(xie)。", en: "Do you need a hand? Yes please, thanks." }
@@ -389,17 +407,17 @@
                         type: "grammar",
                         subId: "sub-1-9",
                         title: "9. 认识 (rènshi) / 见到 (jiàndào)",
-                        note: "<b>Explanation:</b> These can't be translated directly from English. 认识 means to know a person (知道 is used for knowing facts or knowledge instead), so it's used the first time you meet someone, which is why Chinese speakers say they're happy to \"get to know\" that person. Once you've already met someone before, you wouldn't say 很高兴认识你 again, you'd say 很高兴见到你 (good to see you) instead.",
+                        note: "<b>Explanation:</b> These can't be translated directly from English. 认(rèn)识(shi) means to know a person (知(zhī)道(dào) is used for knowing facts or knowledge instead), so it's used the first time you meet someone, which is why Chinese speakers say they're happy to \"get to know\" that person. Once you've already met someone before, you wouldn't say 认(rèn)识(shi) again, you'd say 见(jiàn)到(dào) (good to see you) instead.",
                         examples: [
-                            { zh: "第(dì)一(yī)次(cì)见(jiàn)面(miàn)：很(hěn)高(gāo)兴(xìng)认(rèn)识(shi)你(nǐ)，请(qǐng)问(wèn)你(nǐ)叫(jiào)什(shén)么(me)名(míng)字(zì)？", en: "(First meeting) Nice to meet you, what's your name?" },
-                            { zh: "第(dì)二(èr)次(cì)见(jiàn)面(miàn)：（名(míng)字(zì)），很(hěn)高(gāo)兴(xìng)见(jiàn)到(dào)你(nǐ)。", en: "(Second meeting) (Name), good to see you." }
+                            { zh: "很(hěn)高(gāo)兴(xìng)认(rèn)识(shi)你(nǐ)。", en: "Nice to meet you. (said the first time you meet someone)" },
+                            { zh: "很(hěn)高(gāo)兴(xìng)见(jiàn)到(dào)你(nǐ)。", en: "Good to see you. (said once you've already met before)" }
                         ]
                     },
                     {
                         type: "grammar",
                         subId: "sub-1-10",
                         title: "10. 意思 (yìsi)",
-                        note: "<b>Explanation:</b> See the <a href=\"https://jany-mandarin.github.io/patrick.lesson62.html#sub-1-3\" target=\"_blank\">意思 / 有意思 explanation from Lesson 62</a>.",
+                        note: "<b>Explanation:</b> See the <a href=\"https://jany-mandarin.github.io/patrick.lesson62.html#sub-1-3\" target=\"_blank\">意(yì)思(si) / 有(yǒu)意(yì)思(si) explanation from Lesson 62</a>.",
                         examples: [
                             { zh: "我(wǒ)不(bù)懂(dǒng)他(tā)的(de)意(yì)思(si)。", en: "I don't understand what he means." },
                             { zh: "你(nǐ)知(zhī)道(dào)这(zhè)个(ge)字(zì)是(shì)什(shén)么(me)意(yì)思(si)吗(ma)？我(wǒ)不(bù)知(zhī)道(dào)，忘(wàng)了(le)。", en: "Do you know what this word means? I don't know, I've forgotten." }
@@ -409,7 +427,7 @@
                         type: "grammar",
                         subId: "sub-1-11",
                         title: "11. 踢 (tī) / 打 (dǎ)",
-                        note: "<b>Explanation:</b> This also can't be translated directly from English. 踢 specifically means to kick with your foot, so it's only used for foot-based sports. If a sport is played with your hands instead, 打 is used.",
+                        note: "<b>Explanation:</b> This also can't be translated directly from English. 踢(tī) specifically means to kick with your foot, so it's only used for foot-based sports. If a sport is played with your hands instead, 打(dǎ) is used.",
                         examples: [
                             { zh: "踢(tī)足(zú)球(qiú)", en: "to play football (kick)" },
                             { zh: "打(dǎ)篮(lán)球(qiú)", en: "to play basketball (hit/throw)" }
@@ -418,17 +436,16 @@
                 ]
             },
             {
-                title: "二、句型 (Sentence Patterns)",
+                title: "Sentence Patterns",
                 items: [
                     {
                         type: "grammar",
                         subId: "sub-2-1",
                         title: "1. 请 (qǐng) / 让 (ràng) / 叫 (jiào) + sb. + do + sth.",
-                        note: "<b>Explanation:</b> These three don't map onto a single English word, so the translation changes depending on context. 请 is used to politely ask someone for a favour, or to treat someone to something, like a meal. 让 means to allow or let someone do something. 叫 means to tell or get someone to do something, often when a boss assigns a task, or a doctor gives an instruction.",
                         customHtml: buildTable(["Chinese", "Meaning"], [
-                            ["请(qǐng)", "Polite — to ask someone to do you a favour, or to treat someone to something (like a meal)."],
+                            ["请(qǐng)", "Polite, to ask someone to do you a favour, or to treat someone to something (like a meal)."],
                             ["让(ràng)", "To allow or let someone do something."],
-                            ["叫(jiào)", "To tell or get someone to do something — often a boss assigning a task, or a doctor giving an instruction."]
+                            ["叫(jiào)", "To tell or get someone to do something, often a boss assigning a task, or a doctor giving an instruction."]
                         ])
                     },
                     {
@@ -445,7 +462,7 @@
                 ]
             },
             {
-                title: "三、作业本的答案 (Workbook Answer Key)",
+                title: "Workbook Answer Key",
                 items: [
                     {
                         type: "listenHW",
@@ -509,7 +526,7 @@
                         ],
                         reveal: {
                             answer: "C",
-                            note: "This is a business introduction scene, see <a href=\"#sub-1-9\">认识 / 见到 above</a>."
+                            note: "This is a business introduction scene, see <a href=\"#sub-1-9\">认(rèn)识(shi) / 见(jiàn)到(dào) above</a>."
                         }
                     },
                     {
@@ -584,7 +601,7 @@
                         ],
                         reveal: {
                             answer: "A",
-                            note: "See <a href=\"#sub-2-1\">请 / 让 / 叫 above</a>."
+                            note: "See <a href=\"#sub-2-1\">请(qǐng) / 让(ràng) / 叫(jiào) above</a>."
                         }
                     },
                     {
@@ -608,7 +625,6 @@
         ];
 
         const container = document.getElementById('content');
-        let counter = 0;
 
         lessonData.forEach((sec, sIdx) => {
             let html = `<div class="section" id="sec-${sIdx+1}"><h2>${sec.title}</h2>`;
@@ -619,7 +635,7 @@
                 if (item.type === "grammar") {
                     html += `<div class="grammar-box" ${anchorAttr}>
                         <div style="font-weight:bold; font-size:17px; color:#8C6239; margin-bottom:8px;">${item.title}</div>`;
-                    if(item.note) html += `<div class="note">${item.note}</div>`;
+                    if(item.note) html += `<div class="note">${parsePinyin(item.note)}</div>`;
                     if(item.image) html += `<img src="${item.image}" class="lesson-img" alt="Lesson Image">`;
                     if(item.customHtml) html += item.customHtml;
 
@@ -678,18 +694,16 @@
                     html += `<div class="practice-item" ${anchorAttr}>
                         <div style="font-weight:bold; font-size:17px; color:#8C6239; margin-bottom:8px;">Q${item.num}.</div>`;
                     if(item.image) html += `<img src="${item.image}" class="lesson-img" alt="Workbook question ${item.num}">`;
-                    if(item.options) html += `<div class="hw-options">${parsePinyin(item.options)}</div>`;
 
-                    item.lines.forEach(line => {
+                    item.lines.forEach((line, idx) => {
                         let btnId = `play-btn-${counter}`;
-                        let labelHtml = line.label ? `<b>${line.label}：</b>` : '';
+                        let recId = `rec-${counter}`;
                         html += `<div class="sentence-row" style="margin-bottom:8px;">
                             <div class="buttons-group">
+                                <span style="font-size:13px; color:#999; width:16px;">${idx+1}.</span>
                                 <button class="icon-btn" id="${btnId}" onclick="togglePlayAudio('${line.zh}', '${btnId}')" title="Listen Audio">🔊</button>
-                            </div>
-                            <div class="text-content">
-                                <div style="font-size:19px;">${labelHtml}${parsePinyin(line.zh)}</div>
-                                <div class="en-trans">${line.en}</div>
+                                <button class="icon-btn" onclick="toggleRecord(this, '${recId}')" title="Record Audio">🎤</button>
+                                <button class="icon-btn" id="play-rec-${recId}" title="Play Mine" disabled>▶️</button>
                             </div>
                         </div>`;
                         counter++;
@@ -697,8 +711,14 @@
 
                     let revealId = `reveal-${counter}`;
                     html += `<button class="control-btn reveal-btn" onclick="toggleReveal('${revealId}')">Show Answer</button>
-                        <div id="${revealId}" style="display:none; margin-top:12px;">
-                            <div class="note"><b>Answer: ${item.reveal.answer}</b></div>`;
+                        <div id="${revealId}" style="display:none; margin-top:12px;">`;
+                    if (item.options) html += `<div class="hw-options">${parsePinyin(item.options)}</div>`;
+                    item.lines.forEach(line => {
+                        let labelHtml = line.label ? `<b>${line.label}：</b>` : '';
+                        html += `<div style="font-size:19px; margin-top:6px;">${labelHtml}${parsePinyin(line.zh)}</div>
+                            <div class="en-trans">${line.en}</div>`;
+                    });
+                    html += `<div class="note" style="margin-top:10px;"><b>Answer: ${item.reveal.answer}</b></div>`;
                     if (item.reveal.captions) {
                         item.reveal.captions.forEach(c => {
                             let labelHtml = c.label ? `<b>${c.label}：</b>` : '';
@@ -706,7 +726,7 @@
                                 <div class="en-trans">${c.en}</div>`;
                         });
                     }
-                    if (item.reveal.note) html += `<div class="note" style="margin-top:10px;">${item.reveal.note}</div>`;
+                    if (item.reveal.note) html += `<div class="note" style="margin-top:10px;">${parsePinyin(item.reveal.note)}</div>`;
                     html += `</div></div>`;
                     counter++;
                 }
