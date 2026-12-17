@@ -293,13 +293,13 @@
         <div class="playlist">
           <h3 style="margin-bottom:12px">錄影播放清單</h3>
           <div class="playlist-frame">
-            <iframe title="恩語上課錄影播放清單"
-                    src="https://www.youtube-nocookie.com/embed/videoseries?list=PL_F6dHObOjXxkrB9zHEd0dTua2UaBqloM"
+            <iframe title="恩語上課錄影播放清單" data-playlist-frame="yu"
+                    src="https://www.youtube-nocookie.com/embed/IqRYrsUsdtg?list=PL_F6dHObOjXxkrB9zHEd0dTua2UaBqloM"
                     loading="lazy" allowfullscreen
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                     referrerpolicy="strict-origin-when-cross-origin"></iframe>
           </div>
-          <a class="playlist-link" href="https://www.youtube.com/watch?v=IqRYrsUsdtg&amp;list=PL_F6dHObOjXxkrB9zHEd0dTua2UaBqloM" target="_blank" rel="noopener"><span class="play" aria-hidden="true"></span>在 YouTube 開啟恩語播放清單</a>
+          <a class="playlist-link" data-playlist-link="yu" href="https://www.youtube.com/watch?v=IqRYrsUsdtg&amp;list=PL_F6dHObOjXxkrB9zHEd0dTua2UaBqloM" target="_blank" rel="noopener"><span class="play" aria-hidden="true"></span>在 YouTube 開啟恩語播放清單</a>
         </div>
         <div class="rounds">
           <div class="rounds-head"><h3>看哪一輪</h3></div>
@@ -313,13 +313,13 @@
         <div class="playlist">
           <h3 style="margin-bottom:12px">錄影播放清單</h3>
           <div class="playlist-frame">
-            <iframe title="恩言上課錄影播放清單"
-                    src="https://www.youtube-nocookie.com/embed/videoseries?list=PL_F6dHObOjXyyJkG97ILTZh-APtr68ght"
+            <iframe title="恩言上課錄影播放清單" data-playlist-frame="yan"
+                    src="https://www.youtube-nocookie.com/embed/qRkQtCsjFMA?list=PL_F6dHObOjXyyJkG97ILTZh-APtr68ght"
                     loading="lazy" allowfullscreen
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                     referrerpolicy="strict-origin-when-cross-origin"></iframe>
           </div>
-          <a class="playlist-link" href="https://www.youtube.com/watch?v=qRkQtCsjFMA&amp;list=PL_F6dHObOjXyyJkG97ILTZh-APtr68ght" target="_blank" rel="noopener"><span class="play" aria-hidden="true"></span>在 YouTube 開啟恩言播放清單</a>
+          <a class="playlist-link" data-playlist-link="yan" href="https://www.youtube.com/watch?v=qRkQtCsjFMA&amp;list=PL_F6dHObOjXyyJkG97ILTZh-APtr68ght" target="_blank" rel="noopener"><span class="play" aria-hidden="true"></span>在 YouTube 開啟恩言播放清單</a>
         </div>
         <div class="rounds">
           <div class="rounds-head"><h3>看哪一輪</h3></div>
@@ -355,6 +355,14 @@
   var PACK_SIZE = 10;
   var TOTAL_DONE = { yu: 29, yan: 20 }; /* 恩語累計 29 堂，第三輪 9/10（第 29 堂 2026/12/16，錄影連結已補）；恩言累計 20 堂，第二輪 10/10 已完成（第 20 堂 2026/12/16，錄影連結已補） */
   var NAMES = { yu: "恩語", yan: "恩言" };
+  var PLAYLISTS = {
+    yu: "PL_F6dHObOjXxkrB9zHEd0dTua2UaBqloM",
+    yan: "PL_F6dHObOjXyyJkG97ILTZh-APtr68ght"
+  };
+  function videoId(url) {
+    var match = String(url || "").match(/(?:[?&]v=|youtu\.be\/|\/embed\/)([\w-]{6,})/);
+    return match ? match[1] : null;
+  }
   var LESSON_DETAILS = {
     yu: { /* 恩語累計 29 堂：第一輪第 1–10 堂（03/18–05/25，含忘記上課）、第二輪第 11–20 堂（05/27–09/09）、第三輪第 21–29 堂（09/20–12/16），還剩第 30 堂 */
       1: { date: "2026/3/18", video: "https://www.youtube.com/watch?v=U7JG9IH_4As" },
@@ -438,8 +446,25 @@
       roundName(latestRound) + " · " + doneInLatest +
       " / " + PACK_SIZE + " 堂";
 
-    /* 頁面最底下的「最新一堂錄影」連結，跟著累計堂數自動更新 */
+    /* 上面的播放清單預覽直接指定最新一堂的影片，不靠播放清單的排序，
+       所以預覽一定是最新一堂；之後補新連結也會自己跟著換。
+       （只用 videoseries?list= 的話，預覽顯示的是清單排第一支，
+       清單排序或更新慢一點就會停在上一堂。） */
     var latestDetail = LESSON_DETAILS[key][totalDone];
+    var latestVideoId = latestDetail ? videoId(latestDetail.video) : null;
+    if (latestVideoId) {
+      var frame = document.querySelector('[data-playlist-frame="' + key + '"]');
+      var frameSrc = "https://www.youtube-nocookie.com/embed/" + latestVideoId +
+        "?list=" + PLAYLISTS[key];
+      if (frame && frame.src !== frameSrc) frame.src = frameSrc;
+      var playlistLink = document.querySelector('[data-playlist-link="' + key + '"]');
+      if (playlistLink) {
+        playlistLink.href = "https://www.youtube.com/watch?v=" + latestVideoId +
+          "&list=" + PLAYLISTS[key];
+      }
+    }
+
+    /* 頁面最底下的「最新一堂錄影」連結，跟著累計堂數自動更新 */
     var latestLink = document.querySelector('[data-latest-link="' + key + '"]');
     if (latestLink && latestDetail && latestDetail.video) {
       latestLink.href = latestDetail.video;
