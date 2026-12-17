@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patrick's Mandarin Lesson 63</title>
+    <style>
+        :root { --bg: #FDFBF7; --primary: #D4A373; --text: #4a4a4a; --white: #fff; --sidebar-width: 280px; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Helvetica Neue', Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; margin: 0; padding: 0; display: flex; transition: margin-left 0.3s ease; }
+
+        /* Top Navigation */
+        .top-nav { position: fixed; top: 0; left: 0; width: 100%; background: #FFF9F0; border-bottom: 1px solid #E6D5B8; padding: 10px 20px; box-sizing: border-box; text-align: right; z-index: 1200; display: flex; justify-content: flex-end; align-items: center; }
+        .top-nav a { color: var(--primary); font-weight: bold; text-decoration: none; margin-left: 20px; font-size: 15px; }
+        .top-nav a:hover { text-decoration: underline; color: #8C6239; }
+
+        /* Sidebar */
+        .sidebar { width: var(--sidebar-width); background: #FFF9F0; border-right: 1px solid #E6D5B8; height: 100vh; position: fixed; top: 0; left: 0; overflow-y: auto; padding: 60px 20px 20px 20px; box-sizing: border-box; transition: transform 0.3s ease; z-index: 1000; }
+        .sidebar.collapsed { transform: translateX(-100%); }
+        .sidebar h3 { margin-top: 0; color: #8C6239; font-size: 18px; border-bottom: 2px solid var(--primary); padding-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+        .sidebar ol { padding-left: 20px; margin: 10px 0; color: #555; list-style: none; }
+        .sidebar li { margin-bottom: 8px; font-size: 15px; font-weight: bold; color: #8C6239; }
+        .sidebar ul { padding-left: 15px; list-style-type: circle; margin-top: 5px; margin-bottom: 15px; font-weight: normal; }
+        .sidebar ul li { font-size: 13.5px; margin-bottom: 6px; color: #555; }
+        .sidebar a { color: #555; text-decoration: none; display: block; }
+        .sidebar a:hover { color: #D4A373; font-weight: bold; }
+
+        .sidebar-toggle { position: fixed; top: 50px; left: 15px; z-index: 1100; background: var(--primary); color: white; border: none; padding: 8px 12px; border-radius: 6px; cursor: pointer; font-size: 14px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+
+        /* Main Content */
+        .main-content { margin-top: 40px; margin-left: var(--sidebar-width); width: calc(100% - var(--sidebar-width)); padding: 20px 40px; box-sizing: border-box; }
+        .main-content > * { max-width: 900px; margin-left: auto; margin-right: auto; }
+        .main-content.expanded { margin-left: 0; width: 100%; }
+        .header { text-align: center; border-bottom: 2px solid var(--primary); padding-bottom: 10px; margin-bottom: 20px; margin-top: 20px; }
+
+        /* Controls */
+        .controls { position: sticky; top: 40px; background: rgba(253, 251, 247, 0.95); backdrop-filter: blur(5px); padding: 15px; text-align: center; border-bottom: 1px solid #ccc; z-index: 900; margin-bottom: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); border-radius: 8px; }
+        button.control-btn { background: var(--primary); color: white; border: none; padding: 10px 15px; margin: 5px; border-radius: 6px; cursor: pointer; font-size: 14px; font-weight: bold; box-shadow: 0 2px 4px rgba(0,0,0,0.08); }
+        button.control-btn:hover { background: #B5835A; }
+
+        /* Sentence Row & Audio Circle Buttons (Placed BEFORE sentence) */
+        .sentence-row { display: flex; align-items: center; gap: 15px; width: 100%; margin-bottom: 10px; }
+        .buttons-group { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+        .icon-btn { background: #EFEFEF; color: #4A4A4A; width: 40px; height: 40px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; border: none; cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,0.08); transition: transform 0.1s, background 0.2s; }
+        .icon-btn:hover { background: #E2E2E2; transform: scale(1.05); }
+        .icon-btn.recording { background: #ff4d4f; color: white; animation: pulse 1.5s infinite; }
+        .icon-btn.playing { background: #457b9d; color: white; }
+        .icon-btn:disabled { background: #F5F5F5; color: #CCC; cursor: not-allowed; box-shadow: none; transform: none; }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 77, 79, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(255, 77, 79, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 77, 79, 0); }
+        }
+
+        .text-content { display: flex; flex-direction: column; flex-grow: 1; }
+
+        /* Content Blocks */
+        h2 { color: #8C6239; border-left: 5px solid var(--primary); padding-left: 10px; margin-top: 30px; }
+        .section { margin-bottom: 30px; background: var(--white); padding: 25px; border-radius: 12px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); scroll-margin-top: 130px; }
+        .grammar-box { background: #FFF9F0; border: 1px solid #E6D5B8; border-radius: 8px; padding: 20px; margin: 20px 0; scroll-margin-top: 140px; }
+
+        .pinyin-group { display: inline-flex; flex-direction: column; align-items: center; margin-right: 2px; vertical-align: bottom; }
+        .py-text { font-size: 11px; color: #777; line-height: 1; margin-bottom: 2px; }
+        .hz-text { font-size: 24px; font-family: sans-serif; line-height: 1.2; }
+
+        .en-trans { color: #666; font-size: 15px; font-style: italic; margin-top: 4px; display: block; }
+        .note { font-size: 15px; color: #555; margin-bottom: 12px; line-height: 1.6; background: #fdfaf6; padding: 10px 14px; border-left: 3px solid #D4A373; border-radius: 4px; }
+
+        .custom-table { width: 100%; border-collapse: collapse; margin: 15px 0; background: white; border-radius: 8px; overflow: hidden; border: 1px solid #E6D5B8; }
+        .custom-table th { background: #F4E8D8; color: #8C6239; padding: 12px; font-size: 16px; text-align: left; border-bottom: 2px solid #E6D5B8; }
+        .custom-table td { padding: 12px; border-bottom: 1px solid #eee; vertical-align: middle; }
+        .custom-table tr:last-child td { border-bottom: none; }
+
+        .lesson-img { max-width: 100%; border-radius: 8px; margin: 10px 0; border: 1px solid #E6D5B8; display: block; }
+
+        .practice-item { margin: 16px 0; padding: 14px; background: #fdfaf6; border: 1px solid #E6D5B8; border-radius: 8px; }
+        .practice-item img.lesson-img { max-width: 420px; }
+        .reveal-btn { font-size: 13px; padding: 6px 12px; }
+        .hw-options { font-size: 16px; font-weight: bold; color: #8C6239; margin: 10px 0; }
+
+        @media (max-width: 900px) {
+            .sidebar { transform: translateX(-100%); }
+            .sidebar.active { transform: translateX(0); }
+            .main-content { margin-left: 0; width: 100%; padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-nav">
+        <a href="https://jany-mandarin.github.io/patrick.html">Index</a>
+        <a href="https://jany-mandarin.github.io/patrick.lesson62.html">Lesson 62</a>
+    </div>
+
+    <button class="sidebar-toggle" onclick="toggleSidebar()">☰ Outline</button>
+
+    <div class="sidebar" id="sidebar">
+        <h3>📖 Outline <button style="background:none; border:none; color:#8C6239; font-weight:bold; cursor:pointer; font-size:16px;" onclick="toggleSidebar()">×</button></h3>
+        <ol>
+            <li>
+                <a href="#sec-1">一、单字 (Vocabulary)</a>
+                <ul class="sub-list">
+                    <li><a href="#sub-1-1">1. 姐 / 接 / 介绍</a></li>
+                    <li><a href="#sub-1-2">2. 没关系 / 不客气</a></li>
+                    <li><a href="#sub-1-3">3. 上次 / 这次 / 下次 / 第X次</a></li>
+                    <li><a href="#sub-1-4">4. 来 / 到</a></li>
+                    <li><a href="#sub-1-5">5. 已经</a></li>
+                    <li><a href="#sub-1-6">6. 事</a></li>
+                    <li><a href="#sub-1-7">7. 就</a></li>
+                    <li><a href="#sub-1-8">8. 帮忙</a></li>
+                    <li><a href="#sub-1-9">9. 认识 / 见到</a></li>
+                    <li><a href="#sub-1-10">10. 意思</a></li>
+                    <li><a href="#sub-1-11">11. 踢 / 打</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="#sec-2">二、句型 (Sentence Patterns)</a>
+                <ul class="sub-list">
+                    <li><a href="#sub-2-1">1. 请 / 让 / 叫 + sb. + do + sth.</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="#sec-3">三、作业本的答案 (Workbook Answer Key)</a>
+                <ul class="sub-list">
+                    <li><a href="#hw-1">Q1</a></li>
+                    <li><a href="#hw-2">Q2</a></li>
+                    <li><a href="#hw-3">Q3</a></li>
+                    <li><a href="#hw-4">Q4</a></li>
+                    <li><a href="#hw-5">Q5</a></li>
+                    <li><a href="#hw-6">Q6</a></li>
+                    <li><a href="#hw-7">Q7</a></li>
+                    <li><a href="#hw-8">Q8</a></li>
+                    <li><a href="#hw-9">Q9</a></li>
+                    <li><a href="#hw-10">Q10</a></li>
+                </ul>
+            </li>
+        </ol>
+    </div>
+
+    <div class="main-content" id="mainContent">
+        <div class="header">
+            <h1>Patrick's Mandarin Lesson 63</h1>
+            <p>Date: 2026/12/17</p>
+        </div>
+
+        <div class="controls">
+            <button class="control-btn" onclick="togglePinyin()">Toggle Pinyin</button>
+            <button class="control-btn" onclick="toggleEnglish()">Toggle English</button>
+        </div>
+
+        <div id="content"></div>
+    </div>
+
+    <script>
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const mainContent = document.getElementById('mainContent');
+            if (window.innerWidth <= 900) {
+                sidebar.classList.toggle('active');
+                return;
+            }
+
+            let anchorEl = null, anchorTop = null;
+            document.querySelectorAll('.grammar-box[id], .section[id], .practice-item[id]').forEach(el => {
+                const top = el.getBoundingClientRect().top;
+                if (top <= 160) { anchorEl = el; anchorTop = top; }
+            });
+
+            sidebar.classList.toggle('collapsed');
+            mainContent.classList.toggle('expanded');
+
+            if (anchorEl) {
+                const delta = anchorEl.getBoundingClientRect().top - anchorTop;
+                const prevScrollBehavior = document.documentElement.style.scrollBehavior;
+                document.documentElement.style.scrollBehavior = 'auto';
+                window.scrollBy(0, delta);
+                document.documentElement.style.scrollBehavior = prevScrollBehavior;
+            }
+        }
+
+        function toggleReveal(id) {
+            const el = document.getElementById(id);
+            if (el) el.style.display = (el.style.display === 'none') ? 'block' : 'none';
+        }
+
+        function parsePinyin(text) {
+            const regex = /([一-龥a-zA-Z0-9，。？！、：""''])\((.*?)\)/g;
+            let parsed = text.replace(regex, (match, char, py) => {
+                return `<span class="pinyin-group"><span class="py-text">${py}</span><span class="hz-text">${char}</span></span>`;
+            });
+            return parsed;
+        }
+
+        function buildTable(headers, rows) {
+            let h = `<table class="custom-table"><thead><tr>`;
+            headers.forEach(x => h += `<th>${parsePinyin(x)}</th>`);
+            h += `</tr></thead><tbody>`;
+            rows.forEach(r => {
+                h += `<tr>`;
+                r.forEach(cell => h += `<td>${parsePinyin(cell)}</td>`);
+                h += `</tr>`;
+            });
+            h += `</tbody></table>`;
+            return h;
+        }
+
+        let currentUtterance = null;
+        let activePlayBtn = null;
+
+        function togglePlayAudio(text, btnId) {
+            const btn = document.getElementById(btnId);
+
+            if (speechSynthesis.speaking) {
+                if (speechSynthesis.paused) {
+                    speechSynthesis.resume();
+                    if(btn) btn.classList.add("playing");
+                    return;
+                } else {
+                    speechSynthesis.cancel();
+                    if(activePlayBtn) activePlayBtn.classList.remove("playing");
+                    if(activePlayBtn === btn) {
+                        activePlayBtn = null;
+                        return;
+                    }
+                }
+            }
+
+            let cleanText = text.replace(/<[^>]*>/g, '')
+                                .replace(/\(.*?\)/g, '')
+                                .replace(/^[a-zA-Z]:\s*/g, '')
+                                .replace(/^\d+\.\s*/, '');
+
+            const utterance = new SpeechSynthesisUtterance(cleanText);
+            utterance.lang = 'zh-CN';
+            utterance.rate = 0.85;
+
+            utterance.onstart = () => {
+                if(activePlayBtn) activePlayBtn.classList.remove("playing");
+                activePlayBtn = btn;
+                if(btn) btn.classList.add("playing");
+            };
+
+            utterance.onend = () => {
+                if(btn) btn.classList.remove("playing");
+                activePlayBtn = null;
+            };
+
+            utterance.onerror = () => {
+                if(btn) btn.classList.remove("playing");
+                activePlayBtn = null;
+            };
+
+            currentUtterance = utterance;
+            speechSynthesis.speak(utterance);
+        }
+
+        let mediaRecorders = {};
+        let audioUrls = {};
+
+        async function toggleRecord(btn, id) {
+            if (!mediaRecorders[id] || mediaRecorders[id].state === "inactive") {
+                try {
+                    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                    let chunks = [];
+                    let recorder = new MediaRecorder(stream);
+
+                    recorder.ondataavailable = e => chunks.push(e.data);
+                    recorder.onstop = () => {
+                        const blob = new Blob(chunks, { 'type': 'audio/webm' });
+                        audioUrls[id] = URL.createObjectURL(blob);
+                        let playRecBtn = document.getElementById(`play-rec-${id}`);
+                        if(playRecBtn) {
+                            playRecBtn.disabled = false;
+                            playRecBtn.onclick = () => {
+                                const audio = new Audio(audioUrls[id]);
+                                audio.play();
+                            };
+                        }
+                    };
+
+                    recorder.start();
+                    mediaRecorders[id] = recorder;
+                    btn.innerHTML = "⏹️";
+                    btn.classList.add("recording");
+                } catch (err) {
+                    alert("Microphone access denied or not supported.");
+                }
+            } else {
+                mediaRecorders[id].stop();
+                btn.innerHTML = "🎤";
+                btn.classList.remove("recording");
+            }
+        }
+
+        const lessonData = [
+            {
+                title: "一、单字 (Vocabulary)",
+                items: [
+                    {
+                        type: "grammar",
+                        subId: "sub-1-1",
+                        title: "1. 姐 (jiě) / 接 (jiē) / 介绍 (jièshào)",
+                        customHtml: buildTable(["Term", "Meaning"], [
+                            ["小(xiǎo)姐(jiě)", "Miss / Ms. (a polite way to address a woman)"],
+                            ["姐(jiě)姐(jie)", "older sister"],
+                            ["接(jiē) + person", "to pick someone up"],
+                            ["介(jiè)绍(shào)", "to introduce"]
+                        ]),
+                        examples: [
+                            { zh: "她(tā)是(shì)王(wáng)小(xiǎo)姐(jiě)。", en: "She is Miss Wang." },
+                            { zh: "这(zhè)是(shì)我(wǒ)姐(jiě)姐(jie)。", en: "This is my older sister." },
+                            { zh: "我(wǒ)去(qù)机(jī)场(chǎng)接(jiē)你(nǐ)。", en: "I'll go pick you up at the airport." },
+                            { zh: "和(hé)你(nǐ)介(jiè)绍(shào)一(yí)下(xià)，这(zhè)是(shì)我(wǒ)女(nǚ)友(yǒu)。", en: "Let me introduce you, this is my girlfriend." }
+                        ]
+                    },
+                    {
+                        type: "grammar",
+                        subId: "sub-1-2",
+                        title: "2. 没关系 (méi guānxi) / 不客气 (bú kèqi)",
+                        customHtml: buildTable(["Chinese", "English", "Example"], [
+                            ["没(méi)关(guān)系(xi)", "It's fine, no worries (said after someone apologises)", "A: 啊(a)！对(duì)不(bù)起(qǐ)！<br>B: 没(méi)关(guān)系(xi)。"],
+                            ["不(bú)客(kè)气(qi)", "You're welcome, no worries (said after someone thanks you)", "A: 谢(xiè)谢(xie)你(nǐ)。<br>B: 不(bú)客(kè)气(qi)。"]
+                        ])
+                    },
+                    {
+                        type: "grammar",
+                        subId: "sub-1-3",
+                        title: "3. 上次 (shàngcì) / 这次 (zhècì) / 下次 (xiàcì) / 第X次 (dì X cì)",
+                        customHtml: buildTable(["上(shàng)次(cì)", "这(zhè)次(cì)", "下(xià)次(cì)", "第(dì)一(yī)次(cì)", "第(dì)二(èr)次(cì)", "第(dì)三(sān)次(cì)"], [
+                            ["last time", "this time", "next time", "the first time", "the second time", "the third time"]
+                        ]),
+                        examples: [
+                            { zh: "这(zhè)是(shì)我(wǒ)第(dì)一(yī)次(cì)去(qù)北(běi)京(jīng)。", en: "This is the first time I've been to Beijing." },
+                            { zh: "这(zhè)是(shì)他(tā)第(dì)一(yī)次(cì)来(lái)我(wǒ)家(jiā)。", en: "This is the first time he's come to my place." }
+                        ]
+                    },
+                    {
+                        type: "grammar",
+                        subId: "sub-1-4",
+                        title: "4. 来 (lái) / 到 (dào)",
+                        note: "<b>Explanation:</b> 来 is about the speaker's own position, the same as the <a href=\"https://jany-mandarin.github.io/patrick.lesson61.html#sub-2-3\" target=\"_blank\">来 / 去 we looked at last time</a>. 到 means to arrive at a destination.",
+                        examples: [
+                            { zh: "欢(huān)迎(yíng)来(lái)新(xīn)西(xī)兰(lán)。", en: "Welcome to New Zealand." },
+                            { zh: "我(wǒ)到(dào)机(jī)场(chǎng)了(le)。", en: "I've arrived at the airport." }
+                        ]
+                    },
+                    {
+                        type: "grammar",
+                        subId: "sub-1-5",
+                        title: "5. 已经 (yǐjīng)",
+                        note: "<b>Explanation:</b> Chinese doesn't have tenses, so 已经 is used to show that something has already happened or been completed.",
+                        examples: [
+                            { zh: "我(wǒ)已(yǐ)经(jīng)到(dào)北(běi)京(jīng)了(le)。", en: "I've already arrived in Beijing." },
+                            { zh: "我(wǒ)已(yǐ)经(jīng)下(xià)班(bān)了(le)。", en: "I've already finished work." }
+                        ]
+                    },
+                    {
+                        type: "grammar",
+                        subId: "sub-1-6",
+                        title: "6. 事 (shì)",
+                        note: "<b>Explanation:</b> 事 is a very flexible word in Chinese. It can mean a matter, a thing to do, or an issue.",
+                        examples: [
+                            { zh: "有(yǒu)事(shì)可(kě)以(yǐ)找(zhǎo)我(wǒ)。", en: "If there's anything, you can come find me." },
+                            { zh: "我(wǒ)今(jīn)天(tiān)有(yǒu)很(hěn)多(duō)事(shì)要(yào)做(zuò)。", en: "I have a lot to do today." }
+                        ]
+                    },
+                    {
+                        type: "grammar",
+                        subId: "sub-1-7",
+                        title: "7. 就 (jiù)",
+                        note: "<b>Explanation:</b> 就 emphasises the verb that comes right after it, giving a sense of immediacy.",
+                        examples: [
+                            { zh: "我(wǒ)现(xiàn)在(zài)就(jiù)去(qù)找(zhǎo)你(nǐ)。", en: "I'll go find you right now." },
+                            { zh: "有(yǒu)事(shì)就(jiù)找(zhǎo)我(wǒ)。", en: "If there's anything, just come find me straight away." }
+                        ]
+                    },
+                    {
+                        type: "grammar",
+                        subId: "sub-1-8",
+                        title: "8. 帮忙 (bāngmáng)",
+                        note: "<b>Explanation:</b> 帮 is the verb (to help), and 忙 here is a noun, not \"busy\". Together, 帮忙 works like \"do someone a favour\" in English.",
+                        examples: [
+                            { zh: "我(wǒ)帮(bāng)了(le)他(tā)一(yí)个(ge)忙(máng)。", en: "I did him a favour." },
+                            { zh: "你(nǐ)要(yào)帮(bāng)忙(máng)吗(ma)？我(wǒ)要(yào)，谢(xiè)谢(xie)。", en: "Do you need a hand? Yes please, thanks." }
+                        ]
+                    },
+                    {
+                        type: "grammar",
+                        subId: "sub-1-9",
+                        title: "9. 认识 (rènshi) / 见到 (jiàndào)",
+                        note: "<b>Explanation:</b> These can't be translated directly from English. 认识 means to know a person (知道 is used for knowing facts or knowledge instead), so it's used the first time you meet someone, which is why Chinese speakers say they're happy to \"get to know\" that person. Once you've already met someone before, you wouldn't say 很高兴认识你 again, you'd say 很高兴见到你 (good to see you) instead.",
+                        examples: [
+                            { zh: "第(dì)一(yī)次(cì)见(jiàn)面(miàn)：很(hěn)高(gāo)兴(xìng)认(rèn)识(shi)你(nǐ)，请(qǐng)问(wèn)你(nǐ)叫(jiào)什(shén)么(me)名(míng)字(zì)？", en: "(First meeting) Nice to meet you, what's your name?" },
+                            { zh: "第(dì)二(èr)次(cì)见(jiàn)面(miàn)：(名(míng)字(zì))，很(hěn)高(gāo)兴(xìng)见(jiàn)到(dào)你(nǐ)。", en: "(Second meeting) (Name), good to see you." }
+                        ]
+                    },
+                    {
+                        type: "grammar",
+                        subId: "sub-1-10",
+                        title: "10. 意思 (yìsi)",
+                        note: "<b>Explanation:</b> See the <a href=\"https://jany-mandarin.github.io/patrick.lesson62.html#sub-1-3\" target=\"_blank\">意思 / 有意思 explanation from Lesson 62</a>.",
+                        examples: [
+                            { zh: "我(wǒ)不(bù)懂(dǒng)他(tā)的(de)意(yì)思(si)。", en: "I don't understand what he means." },
+                            { zh: "你(nǐ)知(zhī)道(dào)这(zhè)个(ge)字(zì)是(shì)什(shén)么(me)意(yì)思(si)吗(ma)？我(wǒ)不(bù)知(zhī)道(dào)，忘(wàng)了(le)。", en: "Do you know what this word means? I don't know, I've forgotten." }
+                        ]
+                    },
+                    {
+                        type: "grammar",
+                        subId: "sub-1-11",
+                        title: "11. 踢 (tī) / 打 (dǎ)",
+                        note: "<b>Explanation:</b> This also can't be translated directly from English. 踢 specifically means to kick with your foot, so it's only used for foot-based sports. If a sport is played with your hands instead, 打 is used.",
+                        examples: [
+                            { zh: "踢(tī)足(zú)球(qiú)", en: "to play football (kick)" },
+                            { zh: "打(dǎ)篮(lán)球(qiú)", en: "to play basketball (hit/throw)" }
+                        ]
+                    }
+                ]
+            },
+            {
+                title: "二、句型 (Sentence Patterns)",
+                items: [
+                    {
+                        type: "grammar",
+                        subId: "sub-2-1",
+                        title: "1. 请 (qǐng) / 让 (ràng) / 叫 (jiào) + sb. + do + sth.",
+                        note: "<b>Explanation:</b> These three don't map onto a single English word, so the translation changes depending on context. 请 is used to politely ask someone for a favour, or to treat someone to something, like a meal. 让 means to allow or let someone do something. 叫 means to tell or get someone to do something, often when a boss assigns a task, or a doctor gives an instruction.",
+                        customHtml: buildTable(["Chinese", "Meaning"], [
+                            ["请(qǐng)", "Polite — to ask someone to do you a favour, or to treat someone to something (like a meal)."],
+                            ["让(ràng)", "To allow or let someone do something."],
+                            ["叫(jiào)", "To tell or get someone to do something — often a boss assigning a task, or a doctor giving an instruction."]
+                        ])
+                    },
+                    {
+                        type: "practiceReveal",
+                        title: "Practice Sentences",
+                        items: [
+                            { en: "My girlfriend treated me to a meal.", zh: "我(wǒ)女(nǚ)友(yǒu)请(qǐng)我(wǒ)吃(chī)饭(fàn)。" },
+                            { en: "I'd like to ask you for a favour.", zh: "我(wǒ)想(xiǎng)请(qǐng)你(nǐ)帮(bāng)一(yí)个(ge)忙(máng)。" },
+                            { en: "Mum doesn't let me watch TV.", zh: "妈(mā)妈(ma)不(bú)让(ràng)我(wǒ)看(kàn)电(diàn)视(shì)。" },
+                            { en: "My boss told me to go to work.", zh: "老(lǎo)板(bǎn)叫(jiào)我(wǒ)去(qù)上(shàng)班(bān)。" },
+                            { en: "The doctor told him to drink more water.", zh: "医(yī)生(shēng)叫(jiào)他(tā)多(duō)喝(hē)水(shuǐ)。" }
+                        ]
+                    }
+                ]
+            },
+            {
+                title: "三、作业本的答案 (Workbook Answer Key)",
+                items: [
+                    {
+                        type: "listenHW",
+                        subId: "hw-1",
+                        num: 1,
+                        image: "https://cdn.phototourl.com/member/2026-12-17-fabc684b-0b4a-49a9-93c3-8b73ad9c5cad.png",
+                        lines: [
+                            { zh: "他(tā)是(shì)坐(zuò)火(huǒ)车(chē)来(lái)的(de)。", en: "He came by train." }
+                        ],
+                        reveal: {
+                            answer: "A",
+                            captions: [
+                                { label: "A ✅", zh: "他(tā)是(shì)坐(zuò)火(huǒ)车(chē)来(lái)的(de)。", en: "He came by train." },
+                                { label: "B", zh: "他(tā)是(shì)坐(zuò)出(chū)租(zū)车(chē)来(lái)的(de)。", en: "He came by taxi." },
+                                { label: "C", zh: "他(tā)是(shì)坐(zuò)公(gōng)交(jiāo)车(chē)来(lái)的(de)。", en: "He came by bus." }
+                            ]
+                        }
+                    },
+                    {
+                        type: "listenHW",
+                        subId: "hw-2",
+                        num: 2,
+                        image: "https://cdn.phototourl.com/member/2026-12-17-ca427ca9-0127-4bde-9c73-10988daf6480.png",
+                        lines: [
+                            { zh: "他(tā)们(men)是(shì)来(lái)帮(bāng)忙(máng)的(de)。", en: "They came to help." }
+                        ],
+                        reveal: {
+                            answer: "C",
+                            captions: [
+                                { label: "A", zh: "他(tā)们(men)在(zài)一(yì)起(qǐ)吃(chī)饭(fàn)。", en: "They are eating together." },
+                                { label: "B", zh: "他(tā)们(men)在(zài)庆(qìng)祝(zhù)生(shēng)日(rì)。", en: "They are celebrating a birthday." },
+                                { label: "C ✅", zh: "他(tā)们(men)是(shì)来(lái)帮(bāng)忙(máng)的(de)。", en: "They came to help." }
+                            ]
+                        }
+                    },
+                    {
+                        type: "listenHW",
+                        subId: "hw-3",
+                        num: 3,
+                        image: "https://cdn.phototourl.com/member/2026-12-17-b3a79386-757a-4628-a211-ff06eb5aeee2.png",
+                        lines: [
+                            { zh: "我(wǒ)今(jīn)天(tiān)请(qǐng)朋(péng)友(yǒu)们(men)来(lái)我(wǒ)家(jiā)玩(wán)。", en: "I'm inviting my friends to come over to my place today." }
+                        ],
+                        reveal: {
+                            answer: "B",
+                            captions: [
+                                { label: "A", zh: "他(tā)们(men)在(zài)骑(qí)自(zì)行(xíng)车(chē)。", en: "They are riding bicycles." },
+                                { label: "B ✅", zh: "我(wǒ)今(jīn)天(tiān)请(qǐng)朋(péng)友(yǒu)们(men)来(lái)我(wǒ)家(jiā)玩(wán)。", en: "I'm inviting my friends to come over to my place today." },
+                                { label: "C", zh: "他(tā)们(men)在(zài)外(wài)面(miàn)玩(wán)。", en: "They are playing outside." }
+                            ]
+                        }
+                    },
+                    {
+                        type: "listenHW",
+                        subId: "hw-4",
+                        num: 4,
+                        image: "https://cdn.phototourl.com/member/2026-12-17-8af71b78-996d-4c36-ae11-24072c49641a.png",
+                        lines: [
+                            { label: "男生", zh: "我(wǒ)介(jiè)绍(shào)一(yí)下(xià)，这(zhè)是(shì)李(lǐ)月(yuè)。", en: "Let me introduce you, this is Li Yue." },
+                            { label: "女生", zh: "认(rèn)识(shi)你(nǐ)很(hěn)高(gāo)兴(xìng)。", en: "Nice to meet you." }
+                        ],
+                        reveal: {
+                            answer: "C",
+                            note: "This is a business introduction scene, see <a href=\"#sub-1-9\">认识 / 见到 above</a>."
+                        }
+                    },
+                    {
+                        type: "listenHW",
+                        subId: "hw-5",
+                        num: 5,
+                        image: "https://cdn.phototourl.com/member/2026-12-17-8af71b78-996d-4c36-ae11-24072c49641a.png",
+                        lines: [
+                            { label: "男生1", zh: "你(nǐ)好(hǎo)，请(qǐng)给(gěi)我(wǒ)一(yì)杯(bēi)牛(niú)奶(nǎi)。", en: "Hi, could I get a glass of milk please?" },
+                            { label: "男生2", zh: "对(duì)不(bù)起(qǐ)，先(xiān)生(sheng)，我(wǒ)们(men)店(diàn)里(lǐ)没(méi)有(yǒu)牛(niú)奶(nǎi)。", en: "Sorry sir, we don't have any milk in the shop." }
+                        ],
+                        reveal: {
+                            answer: "A"
+                        }
+                    },
+                    {
+                        type: "listenHW",
+                        subId: "hw-6",
+                        num: 6,
+                        image: "https://cdn.phototourl.com/member/2026-12-17-8af71b78-996d-4c36-ae11-24072c49641a.png",
+                        lines: [
+                            { label: "女生", zh: "王(wáng)老(lǎo)师(shī)，我(wǒ)想(xiǎng)请(qǐng)您(nín)帮(bāng)个(gè)忙(máng)。", en: "Teacher Wang, I'd like to ask you for a favour." },
+                            { label: "男生", zh: "真(zhēn)不(bù)好(hǎo)意(yì)思(si)，我(wǒ)不(bú)在(zài)北(běi)京(jīng)，已(yǐ)经(jīng)到(dào)上(shàng)海(hǎi)了(le)。", en: "I'm really sorry, I'm not in Beijing, I've already arrived in Shanghai." }
+                        ],
+                        reveal: {
+                            answer: "B",
+                            captions: [
+                                { label: "", zh: "他(tā)已(yǐ)经(jīng)到(dào)上(shàng)海(hǎi)了(le)，人(rén)不(bú)在(zài)北(běi)京(jīng)。", en: "He has already arrived in Shanghai, he's not in Beijing." }
+                            ]
+                        }
+                    },
+                    {
+                        type: "listenHW",
+                        subId: "hw-7",
+                        num: 7,
+                        options: "A: 饭(fàn)店(diàn)　　B: 超(chāo)市(shì)　　C: 学(xué)校(xiào)",
+                        lines: [
+                            { label: "女", zh: "你(nǐ)好(hǎo)，你(nǐ)知(zhī)道(dào)果(guǒ)果(guǒ)饭(fàn)店(diàn)在(zài)哪(nǎ)儿(r)吗(ma)？", en: "Hi, do you know where Guoguo Restaurant is?" },
+                            { label: "男", zh: "不(bù)好(hǎo)意(yì)思(si)，我(wǒ)也(yě)是(shì)来(lái)旅(lǚ)游(yóu)的(de)，你(nǐ)去(qù)那(nà)家(jiā)商(shāng)店(diàn)问(wèn)一(yí)下(xià)吧(ba)。", en: "Sorry, I'm also just travelling here, go ask at that shop over there." },
+                            { label: "问", zh: "女(nǚ)的(de)要(yào)去(qù)哪(nǎ)儿(r)？", en: "Question: Where does the woman want to go?" }
+                        ],
+                        reveal: {
+                            answer: "A",
+                            note: "In mainland China, 饭(fàn)店(diàn) means \"restaurant\", not \"hotel\" like it does in Taiwan."
+                        }
+                    },
+                    {
+                        type: "listenHW",
+                        subId: "hw-8",
+                        num: 8,
+                        options: "A: 北(běi)京(jīng)　　B: 上(shàng)海(hǎi)　　C: 西(xī)安(ān)",
+                        lines: [
+                            { label: "男生", zh: "你(nǐ)们(men)这(zhè)次(cì)旅(lǚ)游(yóu)都(dōu)去(qù)了(le)哪(nǎ)里(lǐ)？", en: "Where all did you go on this trip?" },
+                            { label: "女生", zh: "去(qù)了(le)西(xī)安(ān)和(hé)北(běi)京(jīng)，明(míng)年(nián)还(hái)想(xiǎng)去(qù)上(shàng)海(hǎi)玩(wán)。", en: "We went to Xi'an and Beijing. Next year we also want to go to Shanghai." },
+                            { label: "问", zh: "他(tā)们(men)明(míng)年(nián)想(xiǎng)去(qù)哪(nǎ)儿(r)？", en: "Question: Where do they want to go next year?" }
+                        ],
+                        reveal: {
+                            answer: "B"
+                        }
+                    },
+                    {
+                        type: "listenHW",
+                        subId: "hw-9",
+                        num: 9,
+                        options: "A: 学(xué)习(xí)　　B: 下(xià)班(bān)　　C: 买(mǎi)菜(cài)",
+                        lines: [
+                            { label: "女", zh: "爸(bà)，你(nǐ)下(xià)班(bān)了(le)。", en: "Dad, you're home from work." },
+                            { label: "男", zh: "是(shì)，你(nǐ)要(yào)去(qù)哪(nǎ)儿(r)啊(a)？", en: "Yes, where are you off to?" },
+                            { label: "女", zh: "超(chāo)市(shì)，我(wǒ)妈(mā)让(ràng)我(wǒ)去(qù)买(mǎi)点(diǎn)菜(cài)。", en: "The supermarket, mum told me to go buy some vegetables." },
+                            { label: "男", zh: "我(wǒ)已(yǐ)经(jīng)买(mǎi)了(le)，你(nǐ)回(huí)房(fáng)间(jiān)学(xué)习(xí)吧(ba)。", en: "I've already bought them, go back to your room and study." },
+                            { label: "问", zh: "男(nán)的(de)让(ràng)女(nǚ)的(de)做(zuò)什(shén)么(me)？", en: "Question: What does dad tell the daughter to do?" }
+                        ],
+                        reveal: {
+                            answer: "A",
+                            note: "See <a href=\"#sub-2-1\">请 / 让 / 叫 above</a>."
+                        }
+                    },
+                    {
+                        type: "listenHW",
+                        subId: "hw-10",
+                        num: 10,
+                        options: "A: 今(jīn)天(tiān)　　B: 明(míng)天(tiān)　　C: 星(xīng)期(qī)天(tiān)",
+                        lines: [
+                            { label: "女生", zh: "今(jīn)天(tiān)小(xiǎo)王(wáng)给(gěi)我(wǒ)介(jiè)绍(shào)了(le)一(yí)个(ge)电(diàn)影(yǐng)，你(nǐ)想(xiǎng)去(qù)看(kàn)吗(ma)？", en: "Xiao Wang recommended a movie to me today, do you want to go watch it?" },
+                            { label: "男生", zh: "什(shén)么(me)时(shí)候(hou)去(qù)？明(míng)天(tiān)怎(zěn)么(me)样(yàng)？我(wǒ)明(míng)天(tiān)能(néng)早(zǎo)点(diǎn)下(xià)班(bān)。", en: "When shall we go? How about tomorrow? I can finish work early tomorrow." },
+                            { label: "女生", zh: "我(wǒ)这(zhè)几(jǐ)天(tiān)太(tài)忙(máng)了(le)，星(xīng)期(qī)天(tiān)去(qù)吧(ba)。", en: "I've been too busy these past few days, let's go on Sunday." },
+                            { label: "问", zh: "女(nǚ)的(de)想(xiǎng)什(shén)么(me)时(shí)候(hou)去(qù)看(kàn)电(diàn)影(yǐng)？", en: "Question: When does the woman want to go watch the movie?" }
+                        ],
+                        reveal: {
+                            answer: "C",
+                            note: "星(xīng)期(qī)天(tiān) = 星(xīng)期(qī)日(rì) (Sunday). Just like how 今(jīn)天(tiān) has 天 (day) in it, you can think of Sunday as literally \"week-day\"."
+                        }
+                    }
+                ]
+            }
+        ];
+
+        const container = document.getElementById('content');
+        let counter = 0;
+
+        lessonData.forEach((sec, sIdx) => {
+            let html = `<div class="section" id="sec-${sIdx+1}"><h2>${sec.title}</h2>`;
+
+            sec.items.forEach(item => {
+                let anchorAttr = item.subId ? `id="${item.subId}"` : '';
+
+                if (item.type === "grammar") {
+                    html += `<div class="grammar-box" ${anchorAttr}>
+                        <div style="font-weight:bold; font-size:17px; color:#8C6239; margin-bottom:8px;">${item.title}</div>`;
+                    if(item.note) html += `<div class="note">${item.note}</div>`;
+                    if(item.image) html += `<img src="${item.image}" class="lesson-img" alt="Lesson Image">`;
+                    if(item.customHtml) html += item.customHtml;
+
+                    if (item.examples) {
+                        item.examples.forEach(ex => {
+                            let btnId = `play-btn-${counter}`;
+                            let recId = `rec-${counter}`;
+                            if (ex.note) html += `<div class="note">${ex.note}</div>`;
+                            html += `
+                            <div class="item">
+                                <div class="sentence-row">
+                                    <div class="buttons-group">
+                                        <button class="icon-btn" id="${btnId}" onclick="togglePlayAudio('${ex.zh}', '${btnId}')" title="Listen Audio">🔊</button>
+                                        <button class="icon-btn" onclick="toggleRecord(this, '${recId}')" title="Record Audio">🎤</button>
+                                        <button class="icon-btn" id="play-rec-${recId}" title="Play Mine" disabled>▶️</button>
+                                    </div>
+                                    <div class="text-content">
+                                        <div style="font-size:24px; margin-bottom:4px;">${parsePinyin(ex.zh)}</div>
+                                        <div class="en-trans">${ex.en}</div>
+                                    </div>
+                                </div>
+                            </div>`;
+                            counter++;
+                        });
+                    }
+                    html += `</div>`;
+                } else if (item.type === "practiceReveal") {
+                    html += `<div class="grammar-box" ${anchorAttr}>
+                        <div style="font-weight:bold; font-size:17px; color:#8C6239; margin-bottom:8px;">${item.title}</div>`;
+                    if(item.note) html += `<div class="note">${item.note}</div>`;
+                    item.items.forEach(p => {
+                        let revealId = `reveal-${counter}`;
+                        let btnId = `play-btn-${counter}`;
+                        let recId = `rec-${counter}`;
+                        html += `<div class="practice-item">`;
+                        if(p.img) html += `<img src="${p.img}" class="lesson-img" alt="">`;
+                        html += `<div style="font-size:16px; margin-bottom:8px;">${p.en}</div>
+                            <button class="control-btn reveal-btn" onclick="toggleReveal('${revealId}')">Show Answer</button>
+                            <div id="${revealId}" style="display:none; margin-top:10px;">
+                                <div class="sentence-row">
+                                    <div class="buttons-group">
+                                        <button class="icon-btn" id="${btnId}" onclick="togglePlayAudio('${p.zh}', '${btnId}')" title="Listen Audio">🔊</button>
+                                        <button class="icon-btn" onclick="toggleRecord(this, '${recId}')" title="Record Audio">🎤</button>
+                                        <button class="icon-btn" id="play-rec-${recId}" title="Play Mine" disabled>▶️</button>
+                                    </div>
+                                    <div class="text-content">
+                                        <div style="font-size:22px;">${parsePinyin(p.zh)}</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>`;
+                        counter++;
+                    });
+                    html += `</div>`;
+                } else if (item.type === "listenHW") {
+                    html += `<div class="practice-item" ${anchorAttr}>
+                        <div style="font-weight:bold; font-size:17px; color:#8C6239; margin-bottom:8px;">Q${item.num}.</div>`;
+                    if(item.image) html += `<img src="${item.image}" class="lesson-img" alt="Workbook question ${item.num}">`;
+                    if(item.options) html += `<div class="hw-options">${parsePinyin(item.options)}</div>`;
+
+                    item.lines.forEach(line => {
+                        let btnId = `play-btn-${counter}`;
+                        let labelHtml = line.label ? `<b>${line.label}：</b>` : '';
+                        html += `<div class="sentence-row" style="margin-bottom:8px;">
+                            <div class="buttons-group">
+                                <button class="icon-btn" id="${btnId}" onclick="togglePlayAudio('${line.zh}', '${btnId}')" title="Listen Audio">🔊</button>
+                            </div>
+                            <div class="text-content">
+                                <div style="font-size:19px;">${labelHtml}${parsePinyin(line.zh)}</div>
+                                <div class="en-trans">${line.en}</div>
+                            </div>
+                        </div>`;
+                        counter++;
+                    });
+
+                    let revealId = `reveal-${counter}`;
+                    html += `<button class="control-btn reveal-btn" onclick="toggleReveal('${revealId}')">Show Answer</button>
+                        <div id="${revealId}" style="display:none; margin-top:12px;">
+                            <div class="note"><b>Answer: ${item.reveal.answer}</b></div>`;
+                    if (item.reveal.captions) {
+                        item.reveal.captions.forEach(c => {
+                            let labelHtml = c.label ? `<b>${c.label}：</b>` : '';
+                            html += `<div style="font-size:18px; margin-top:8px;">${labelHtml}${parsePinyin(c.zh)}</div>
+                                <div class="en-trans">${c.en}</div>`;
+                        });
+                    }
+                    if (item.reveal.note) html += `<div class="note" style="margin-top:10px;">${item.reveal.note}</div>`;
+                    html += `</div></div>`;
+                    counter++;
+                }
+            });
+            html += `</div>`;
+            container.innerHTML += html;
+        });
+
+        let pinyinVisible = true;
+        let enVisible = true;
+
+        function togglePinyin() {
+            pinyinVisible = !pinyinVisible;
+            document.querySelectorAll('.py-text').forEach(el => {
+                el.style.display = pinyinVisible ? 'block' : 'none';
+            });
+        }
+
+        function toggleEnglish() {
+            enVisible = !enVisible;
+            document.querySelectorAll('.en-trans').forEach(el => {
+                el.style.display = enVisible ? 'block' : 'none';
+            });
+        }
+    </script>
+</body>
+</html>
