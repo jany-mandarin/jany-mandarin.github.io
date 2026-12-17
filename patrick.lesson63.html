@@ -724,8 +724,20 @@
                     if (item.reveal.captions) {
                         item.reveal.captions.forEach(c => {
                             let labelHtml = c.label ? `<b>${c.label}：</b>` : '';
-                            html += `<div style="font-size:18px; margin-top:8px;">${labelHtml}${parsePinyin(c.zh)}</div>
-                                <div class="en-trans">${c.en}</div>`;
+                            let btnId = `play-btn-${counter}`;
+                            let recId = `rec-${counter}`;
+                            html += `<div class="sentence-row" style="margin-top:8px;">
+                                <div class="buttons-group">
+                                    <button class="icon-btn" id="${btnId}" onclick="togglePlayAudio('${c.zh}', '${btnId}')" title="Listen Audio">🔊</button>
+                                    <button class="icon-btn" onclick="toggleRecord(this, '${recId}')" title="Record Audio">🎤</button>
+                                    <button class="icon-btn" id="play-rec-${recId}" title="Play Mine" disabled>▶️</button>
+                                </div>
+                                <div class="text-content">
+                                    <div style="font-size:18px;">${labelHtml}${parsePinyin(c.zh)}</div>
+                                    <div class="en-trans">${c.en}</div>
+                                </div>
+                            </div>`;
+                            counter++;
                         });
                     }
                     if (item.reveal.note) html += `<div class="note" style="margin-top:10px;">${parsePinyin(item.reveal.note)}</div>`;
