@@ -247,7 +247,8 @@
             let cleanText = text.replace(/<[^>]*>/g, '')
                                 .replace(/\(.*?\)/g, '')
                                 .replace(/^[a-zA-Z]:\s*/g, '')
-                                .replace(/^\d+\.\s*/, '');
+                                .replace(/^\d+\.\s*/, '')
+                                .replace(/[a-zA-Z0-9\s+]+$/, '');
 
             const utterance = new SpeechSynthesisUtterance(cleanText);
             utterance.lang = 'zh-CN';
