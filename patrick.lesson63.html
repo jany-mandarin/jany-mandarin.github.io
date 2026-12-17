@@ -246,7 +246,7 @@
 
             let cleanText = text.replace(/<[^>]*>/g, '')
                                 .replace(/\(.*?\)/g, '')
-                                .replace(/^[a-zA-Z]:\s*/g, '')
+                                .replace(/\b[a-zA-Z]:\s*/g, '')
                                 .replace(/^\d+\.\s*/, '')
                                 .replace(/[a-zA-Z0-9\s+]+$/, '');
 
