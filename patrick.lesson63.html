@@ -696,6 +696,7 @@
                     html += `<div class="practice-item" ${anchorAttr}>
                         <div style="font-weight:bold; font-size:17px; color:#8C6239; margin-bottom:8px;">Q${item.num}.</div>`;
                     if(item.image) html += `<img src="${item.image}" class="lesson-img" alt="Workbook question ${item.num}">`;
+                    if(item.options) html += `<div class="hw-options">${parsePinyin(item.options)}</div>`;
 
                     item.lines.forEach((line, idx) => {
                         let btnId = `play-btn-${counter}`;
@@ -714,7 +715,6 @@
                     let revealId = `reveal-${counter}`;
                     html += `<button class="control-btn reveal-btn" onclick="toggleReveal('${revealId}')">Show Answer</button>
                         <div id="${revealId}" style="display:none; margin-top:12px;">`;
-                    if (item.options) html += `<div class="hw-options">${parsePinyin(item.options)}</div>`;
                     item.lines.forEach(line => {
                         let labelHtml = line.label ? `<b>${line.label}：</b>` : '';
                         html += `<div style="font-size:19px; margin-top:6px;">${labelHtml}${parsePinyin(line.zh)}</div>
