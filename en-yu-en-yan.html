@@ -217,15 +217,6 @@
 
   footer{margin-top:42px;color:var(--muted);font-size:.92rem;text-align:center}
   footer p{margin:4px 0}
-  .latest-title{font-weight:900;color:var(--ink);font-size:1rem}
-  .latest-links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:12px 0 18px}
-  .latest-link{
-    display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 20px;
-    border-radius:999px;color:#fff;text-decoration:none;font-weight:900;
-    font-variant-numeric:tabular-nums;
-  }
-  .latest-link.yu{background:var(--yu)} .latest-link.yan{background:var(--yan)}
-  .latest-link:hover{filter:brightness(1.05)}
 </style>
 </head>
 <body>
@@ -332,11 +323,6 @@
   </section>
 
   <footer>
-    <p class="latest-title">最新一堂錄影</p>
-    <div class="latest-links">
-      <a class="latest-link yu" data-latest-link="yu" href="https://www.youtube.com/watch?v=IqRYrsUsdtg" target="_blank" rel="noopener"><span class="play" aria-hidden="true"></span>恩語 第 29 堂錄影（2026/12/16）</a>
-      <a class="latest-link yan" data-latest-link="yan" href="https://youtu.be/qRkQtCsjFMA" target="_blank" rel="noopener"><span class="play" aria-hidden="true"></span>恩言 第 20 堂錄影（2026/12/16）</a>
-    </div>
     <p>有問題歡迎直接訊息 Jany 老師。</p>
   </footer>
 </div>
@@ -464,19 +450,6 @@
       }
     }
 
-    /* 頁面最底下的「最新一堂錄影」連結，跟著累計堂數自動更新 */
-    var latestLink = document.querySelector('[data-latest-link="' + key + '"]');
-    if (latestLink && latestDetail && latestDetail.video) {
-      latestLink.href = latestDetail.video;
-      latestLink.textContent = "";
-      var latestPlay = document.createElement("span");
-      latestPlay.className = "play";
-      latestPlay.setAttribute("aria-hidden", "true");
-      latestLink.appendChild(latestPlay);
-      latestLink.appendChild(document.createTextNode(
-        NAMES[key] + " 第 " + totalDone + " 堂錄影" +
-        (latestDetail.date ? "（" + latestDetail.date + "）" : "")));
-    }
 
     var dots = document.querySelector('[data-dots="' + key + '"]');
     dots.setAttribute("aria-label",
