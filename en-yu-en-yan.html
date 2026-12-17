@@ -246,13 +246,13 @@
     <article class="card yu">
       <div class="who"><span class="name">恩語</span><span class="pack" data-pack="yu"></span></div>
       <div class="count"><span class="big" data-done-count="yu">0</span><span class="of">/ 10 堂</span><span class="label">本輪已上</span></div>
-      <div class="dots" data-dots="yu" aria-label="恩語最新一輪 10 堂進度"></div>
+      <div class="dots" data-dots="yu" aria-label="恩語目前一輪 10 堂進度"></div>
       <p class="note" data-remaining="yu"></p>
     </article>
     <article class="card yan">
       <div class="who"><span class="name">恩言</span><span class="pack" data-pack="yan"></span></div>
       <div class="count"><span class="big" data-done-count="yan">0</span><span class="of">/ 10 堂</span><span class="label">本輪已上</span></div>
-      <div class="dots" data-dots="yan" aria-label="恩言最新一輪 10 堂進度"></div>
+      <div class="dots" data-dots="yan" aria-label="恩言目前一輪 10 堂進度"></div>
       <p class="note" data-remaining="yan"></p>
     </article>
   </div>
@@ -329,17 +329,20 @@
 
 <script>
   /*
-    上課紀錄資料：每一輪 10 堂，頁面預設顯示最新一輪，
-    家長可以點第一輪、第二輪……切換回頭看舊的每一輪。
+    上課紀錄資料：每一輪 10 堂，頁面預設顯示目前這一輪，
+    家長可以點第一輪、第二輪……切換回頭看舊的每一輪，
+    已付但還沒開始的下一輪也會先出現，點得到。
     上完一堂課，只要把 TOTAL_DONE 對應孩子的累計堂數加 1，
-    本輪進度、還剩幾堂、下一堂編號都會自己算；
-    跨到新一輪（例如累計 21 堂進入第三輪）會自動多出新一輪的按鈕，
-    並預設顯示新一輪，舊的每一輪都還點得到。
+    本輪進度、還剩幾堂、下一堂編號都會自己算。
+    媽媽匯款加下一輪時，把 PAID_TOTAL 對應孩子加 10 就好
+    （例如恩語 40 = 已付到第四輪、恩言 30 = 已付到第三輪）；
+    上滿目前這一輪後，頁面會自己進到下一輪。
     要補某一堂的日期和 YouTube 錄影連結，依「累計堂數」加進 LESSON_DETAILS，
     例：19: { date: "2026/12/20", video: "https://www.youtube.com/watch?v=..." }
   */
   var PACK_SIZE = 10;
   var TOTAL_DONE = { yu: 29, yan: 20 }; /* 恩語累計 29 堂，第三輪 9/10（第 29 堂 2026/12/16，錄影連結已補）；恩言累計 20 堂，第二輪 10/10 已完成（第 20 堂 2026/12/16，錄影連結已補） */
+  var PAID_TOTAL = { yu: 40, yan: 30 }; /* 媽媽已匯款加下一輪（2026/12/18）：恩語已付到第四輪（累計 40 堂），目前第三輪還剩第 30 堂；恩言已付到第三輪（累計 30 堂），第二輪已上滿，直接進第三輪 0/10 */
   var NAMES = { yu: "恩語", yan: "恩言" };
   var PLAYLISTS = {
     yu: "PL_F6dHObOjXxkrB9zHEd0dTua2UaBqloM",
@@ -350,7 +353,7 @@
     return match ? match[1] : null;
   }
   var LESSON_DETAILS = {
-    yu: { /* 恩語累計 29 堂：第一輪第 1–10 堂（03/18–05/25，含忘記上課）、第二輪第 11–20 堂（05/27–09/09）、第三輪第 21–29 堂（09/20–12/16），還剩第 30 堂 */
+    yu: { /* 恩語累計 29 堂：第一輪第 1–10 堂（03/18–05/25，含忘記上課）、第二輪第 11–20 堂（05/27–09/09）、第三輪第 21–29 堂（09/20–12/16），還剩第 30 堂，第四輪第 31–40 堂媽媽已匯款加好 */
       1: { date: "2026/3/18", video: "https://www.youtube.com/watch?v=U7JG9IH_4As" },
       2: { date: "2026/3/25", video: "https://www.youtube.com/watch?v=De8F89OOjWM" },
       3: { date: "2026/4/8", video: "https://www.youtube.com/watch?v=gxctmIqLuMY" },
@@ -381,7 +384,7 @@
       28: { date: "2026/12/8", video: "https://www.youtube.com/watch?v=HchPYgOZSK4" },
       29: { date: "2026/12/16", video: "https://www.youtube.com/watch?v=IqRYrsUsdtg" }
     },
-    yan: { /* 恩言，依累計堂數：第 1–10 堂第一輪，第 11–20 堂第二輪（已完成） */
+    yan: { /* 恩言，依累計堂數：第 1–10 堂第一輪，第 11–20 堂第二輪（已完成），第三輪第 21–30 堂媽媽已匯款加好 */
       1: { date: "2026/5/21", video: "https://www.youtube.com/watch?v=a0TQJ8GXU7k" },
       2: { date: "2026/6/5", video: "https://www.youtube.com/watch?v=qFouItLEUwk" },
       3: { date: "2026/6/15", video: "https://www.youtube.com/watch?v=ydFI3vAj1MM" },
@@ -418,7 +421,8 @@
 
   function render(key) {
     var totalDone = TOTAL_DONE[key];
-    var latestRound = Math.max(1, Math.ceil(totalDone / PACK_SIZE)); /* 最新一輪；剛好上滿一輪（例如累計 20 堂）先顯示該輪完成，下一堂才進新一輪 */
+    var paidRounds = Math.max(1, Math.round(PAID_TOTAL[key] / PACK_SIZE)); /* 已付到第幾輪 */
+    var latestRound = Math.min(paidRounds, Math.floor(totalDone / PACK_SIZE) + 1); /* 目前這一輪：上滿一輪且下一輪已付（例如恩言累計 20 堂）就直接進新一輪 0/10；還沒付下一輪時停在剛上滿的那一輪 */
     var doneInLatest = doneIn(latestRound, totalDone);
     var remaining = PACK_SIZE - doneInLatest;
     var latestStart = (latestRound - 1) * PACK_SIZE + 1;
@@ -427,7 +431,8 @@
       roundName(latestRound) + " · 10 堂課";
     document.querySelector('[data-done-count="' + key + '"]').textContent = doneInLatest;
     document.querySelector('[data-remaining="' + key + '"]').textContent =
-      "累計 " + totalDone + " 堂 · 還剩 " + remaining + " 堂";
+      "累計 " + totalDone + " 堂 · 本輪還剩 " + remaining + " 堂" +
+      (paidRounds > latestRound ? " · 下一輪已加好" : "");
     document.querySelector('[data-prog="' + key + '"]').textContent =
       roundName(latestRound) + " · " + doneInLatest +
       " / " + PACK_SIZE + " 堂";
@@ -463,11 +468,11 @@
       dots.appendChild(d);
     }
 
-    /* 每一輪一個按鈕：第一輪、第二輪……最新一輪排最後，預設選它。
-       進入第三輪時，這裡會自動多出「第三輪」按鈕。 */
+    /* 每一輪一個按鈕：第一輪、第二輪……到已付的最後一輪，
+       預設選目前這一輪；已付但還沒開始的下一輪也點得到。 */
     var tabs = document.querySelector('[data-round-tabs="' + key + '"]');
     var tabButtons = [];
-    for (var r = 1; r <= latestRound; r++) {
+    for (var r = 1; r <= paidRounds; r++) {
       (function (round) {
         var btn = document.createElement("button");
         btn.type = "button";
@@ -477,7 +482,7 @@
         var done = doneIn(round, totalDone);
         var name = document.createElement("span");
         name.className = "tab-name";
-        name.textContent = roundName(round) + (round === latestRound ? " · 最新" : "");
+        name.textContent = roundName(round) + (round === latestRound ? " · 目前" : round > latestRound ? " · 下一輪" : "");
         var meta = document.createElement("span");
         meta.className = "tab-meta";
         meta.textContent = roundRange(round) + " · " + done + " / " + PACK_SIZE + " 堂";
@@ -563,7 +568,7 @@
       }
     }
 
-    showRound(latestRound); /* 預設顯示最新一輪 */
+    showRound(latestRound); /* 預設顯示目前這一輪 */
   }
 
   /*
