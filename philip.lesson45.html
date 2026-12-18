@@ -247,16 +247,36 @@
             </div>`;
         }
 
+        let tableCounter = 0;
+
+        function termCell(term, id) {
+            let plain = term.replace(/\(.*?\)/g, '');
+            return `<div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                <div>${parsePinyin(term)}</div>
+                <button class="icon-btn" onclick="playAudio('${plain}')" title="朗读" style="width:30px; height:30px; flex-shrink:0;">🔊</button>
+                <button class="icon-btn rec-btn" onclick="toggleRecord(this, '${id}')" title="录音" style="width:30px; height:30px; flex-shrink:0;">🎤</button>
+                <button class="icon-btn play-rec-btn" id="play-rec-${id}" onclick="playRecording('${id}')" disabled title="播放自己" style="width:30px; height:30px; flex-shrink:0;">▶</button>
+            </div>
+            <div class="audio-player-container" id="audio-container-${id}"></div>`;
+        }
+
         function buildTable(headers, rows) {
             let h = `<table class="custom-table"><thead><tr>`;
             headers.forEach(x => h += `<th>${x}</th>`);
             h += `</tr></thead><tbody>`;
-            rows.forEach(r => {
+            rows.forEach((r, rIdx) => {
                 h += `<tr>`;
-                r.forEach(cell => h += `<td>${parsePinyin(cell)}</td>`);
+                r.forEach((cell, cIdx) => {
+                    if (cIdx === 0 && cell) {
+                        h += `<td>${termCell(cell, `rec-tbl-${tableCounter}-${rIdx}`)}</td>`;
+                    } else {
+                        h += `<td>${parsePinyin(cell)}</td>`;
+                    }
+                });
                 h += `</tr>`;
             });
             h += `</tbody></table>`;
+            tableCounter++;
             return h;
         }
 
@@ -393,7 +413,7 @@
                         content: `<div class="grammar-box" id="item-2-2">
                             <div style="font-weight:bold; font-size:20px; color:#8C6239; margin-bottom:5px;">2. 湿(shī) / 潮(cháo)湿(shī) / 湿(shī)润(rùn)</div>
                             <table class="custom-table">
-                                <thead><tr><th>${parsePinyin("湿(shī)")}</th><th>${parsePinyin("潮(cháo)湿(shī)")}</th><th>${parsePinyin("湿(shī)润(rùn)")}</th></tr></thead>
+                                <thead><tr><th>${termCell("湿(shī)", "rec-shi-term-1")}</th><th>${termCell("潮(cháo)湿(shī)", "rec-shi-term-2")}</th><th>${termCell("湿(shī)润(rùn)", "rec-shi-term-3")}</th></tr></thead>
                                 <tbody>
                                     <tr>
                                         <td>${parsePinyin("中(zhōng)性(xìng)的(de)词(cí)，用(yòng)在(zài)一(yí)个(gè)东(dōng)西(xi)碰(pèng)到(dào)水(shuǐ)：衣(yī)服(fu)、头(tóu)发(fa)、地(dì)面(miàn)、纸(zhǐ)、眼(yǎn)睛(jing)")}</td>
