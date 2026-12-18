@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>菲利普的第45堂中文课</title>
+    <style>
+        :root { --bg: #FDFBF7; --primary: #D4A373; --text: #4a4a4a; --white: #fff; --sidebar-width: 280px; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Helvetica Neue', Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; margin: 0; padding: 0; display: flex; transition: margin-left 0.3s ease; }
+
+        /* 左侧收合大纲导览列 */
+        .sidebar { width: var(--sidebar-width); background: #FFF9F0; border-right: 1px solid #E6D5B8; height: 100vh; position: fixed; top: 0; left: 0; overflow-y: auto; padding: 20px; box-sizing: border-box; transition: transform 0.3s ease; z-index: 1000; }
+        .sidebar.collapsed { transform: translateX(-100%); }
+        .sidebar h3 { margin-top: 0; color: #8C6239; font-size: 18px; border-bottom: 2px solid var(--primary); padding-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+        .sidebar ul { padding-left: 15px; margin: 5px 0 15px 0; list-style-type: disc; }
+        .sidebar li { margin-bottom: 6px; font-size: 13px; }
+        .sidebar .main-menu-item { font-weight: bold; margin-bottom: 4px; font-size: 14px; list-style-type: none; margin-left: -15px; }
+        .sidebar a { color: #555; text-decoration: none; display: block; }
+        .sidebar a:hover { color: #8C6239; font-weight: bold; }
+
+        /* 切换按钮 */
+        .sidebar-toggle { position: fixed; top: 15px; left: 15px; z-index: 1100; background: var(--primary); color: white; border: none; padding: 8px 12px; border-radius: 6px; cursor: pointer; font-size: 14px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+
+        /* 主内容区 */
+        .main-content { margin-left: var(--sidebar-width); width: calc(100% - var(--sidebar-width)); padding: 20px 40px; box-sizing: border-box; }
+        .main-content > * { max-width: 1050px; margin-left: auto; margin-right: auto; }
+        .main-content.expanded { margin-left: 0; width: 100%; }
+
+        /* 右上角固定导览列 */
+        .top-nav { position: fixed; top: 15px; right: 25px; z-index: 1050; display: flex; gap: 15px; font-size: 15px; font-weight: bold; }
+        .top-nav a { color: var(--primary); text-decoration: none; }
+        .top-nav a:hover { text-decoration: underline; color: #B5835A; }
+
+        .header { text-align: center; border-bottom: 2px solid var(--primary); padding-bottom: 10px; margin-bottom: 20px; margin-top: 20px; }
+
+        .controls { position: sticky; top: 0; background: var(--bg); padding: 15px; text-align: center; border-bottom: 1px solid #ccc; z-index: 100; margin-bottom: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); display: flex; justify-content: center; gap: 10px; }
+        button.control-btn { background: var(--primary); color: white; border: none; padding: 10px 15px; border-radius: 6px; cursor: pointer; font-size: 14px; font-weight: bold; }
+        button.control-btn:hover { background: #B5835A; }
+
+        /* 图示化按钮 */
+        .icon-btn { background: #f8f9fa; border: 1px solid #ddd; border-radius: 50%; width: 38px; height: 38px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; font-size: 16px; margin-right: 5px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); transition: background 0.2s; }
+        .icon-btn:hover { background: #e9ecef; }
+        .rec-btn.recording { background: #ff4d4f; color: white; animation: pulse 1.5s infinite; border-color: #ff4d4f; }
+        .play-rec-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+
+        h2 { color: #8C6239; border-left: 5px solid var(--primary); padding-left: 10px; margin-top: 30px; }
+        .section { margin-bottom: 30px; background: var(--white); padding: 20px; border-radius: 12px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .item { margin-bottom: 20px; display: flex; flex-direction: column; border-bottom: 1px dashed #eee; padding-bottom: 15px; }
+        .item-content { display: flex; align-items: center; flex-wrap: wrap; margin-bottom: 5px; gap: 5px; }
+
+        .grammar-box { background: #FFF9F0; border: 1px solid #E6D5B8; border-radius: 8px; padding: 15px; margin: 15px 0; scroll-margin-top: 80px; }
+        .note { font-size: 20px; color: #555; margin-top: 10px; margin-bottom: 10px; line-height: 1.6; background: #fdfaf6; padding: 8px 14px; border-left: 3px solid #D4A373; border-radius: 4px; }
+
+        /* 表格样式统一强制设定 */
+        .custom-table { width: 100%; border-collapse: collapse; margin: 12px 0; background: #fff; border-radius: 6px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.05); table-layout: fixed; }
+        .custom-table th, .custom-table td { border: 1px solid #E6D5B8; padding: 12px; text-align: left; vertical-align: top; font-size: 15px; color: #4a4a4a; line-height: 1.6; font-family: 'Helvetica Neue', Arial, sans-serif; word-wrap: break-word; }
+        .custom-table th { background: #F4EAD3; color: #8C6239; font-weight: bold; text-align: center; font-size: 16px; }
+
+        .vocab-table th:nth-child(1), .vocab-table td:nth-child(1) { width: 40%; font-weight: bold; background: #FAF3E0; }
+        .vocab-table th:nth-child(2), .vocab-table td:nth-child(2) { width: 60%; }
+
+        /* 内嵌图片样式 */
+        .inline-img { max-width: 100%; height: auto; max-height: 220px; border-radius: 8px; border: 1px solid #E6D5B8; box-shadow: 0 2px 5px rgba(0,0,0,0.05); display: block; margin: 10px auto; }
+
+        /* 录音播放器独立换行区块 */
+        .audio-player-container { width: 100%; margin-top: 8px; }
+        .audio-player-container audio { width: 100%; height: 36px; }
+
+        /* 上排拼音与汉字排版 */
+        .pinyin-group { display: inline-flex; flex-direction: column; align-items: center; margin-right: 3px; vertical-align: bottom; }
+        .py-text { font-size: 11px; color: #777; line-height: 1; margin-bottom: 2px; display: block; text-align: center; white-space: nowrap; }
+        .hz-text { font-size: 24px; font-family: 'Helvetica Neue', Arial, sans-serif; line-height: 1.2; font-weight: normal; text-align: center; }
+
+        .en-trans { color: #666; font-size: 15px; font-style: italic; margin-top: 5px; display: block; }
+
+        /* 隐藏拼音与英文的控制类 */
+        body.hide-pinyin .py-text { display: none !important; }
+        body.hide-english .en-trans { display: none !important; }
+
+        @media (max-width: 900px) {
+            .sidebar { transform: translateX(-100%); }
+            .sidebar.active { transform: translateX(0); }
+            .main-content { margin-left: 0; width: 100%; padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <button class="sidebar-toggle" onclick="toggleSidebar()">☰ 目录</button>
+
+    <div class="sidebar" id="sidebar">
+        <h3>📖 目录 (Outline) <button style="background:none; border:none; color:#8C6239; font-weight:bold; cursor:pointer; font-size:16px;" onclick="toggleSidebar()">×</button></h3>
+        <ul style="padding-left: 0; list-style: none;">
+            <li class="main-menu-item"><a href="#sec-0">一、气象相关</a></li>
+            <ul>
+                <li><a href="#item-0-0">气候带</a></li>
+                <li><a href="#item-0-1">1. 赤</a></li>
+                <li><a href="#item-0-2">2. 寒</a></li>
+            </ul>
+            <li class="main-menu-item" style="margin-top:10px;"><a href="#sec-1">二、上次作业</a></li>
+            <ul>
+                <li><a href="#item-1-0">1. 篡</a></li>
+                <li><a href="#item-1-1">2. 人气 / 人潮</a></li>
+            </ul>
+            <li class="main-menu-item" style="margin-top:10px;"><a href="#sec-2">三、新闻</a></li>
+            <ul>
+                <li><a href="#item-2-1">1. 主观 / 客观</a></li>
+                <li><a href="#item-2-2">2. 湿 / 潮湿 / 湿润</a></li>
+                <li><a href="#item-2-3">3. 惬意</a></li>
+                <li><a href="#item-2-4">4. 司空见惯</a></li>
+                <li><a href="#item-2-5">5. 勃</a></li>
+            </ul>
+        </ul>
+    </div>
+
+    <!-- 右上角固定导览列 -->
+    <div class="top-nav">
+        <a href="https://jany-mandarin.github.io/philip.html">Index</a>
+        <a href="https://jany-mandarin.github.io/philip.lesson44.html">第44堂</a>
+    </div>
+
+    <div class="main-content" id="mainContent">
+        <div class="header">
+            <h1>菲利普的第45堂中文课</h1>
+            <p>日期：2026/12/18</p>
+        </div>
+
+        <div class="controls">
+            <button class="control-btn" onclick="togglePinyin()">隐藏/显示拼音</button>
+            <button class="control-btn" onclick="toggleEnglish()">隐藏/显示英文</button>
+        </div>
+
+        <div id="content"></div>
+    </div>
+
+    <script>
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const mainContent = document.getElementById('mainContent');
+            if (window.innerWidth <= 900) {
+                sidebar.classList.toggle('active');
+                return;
+            }
+
+            let anchorEl = null, anchorTop = null;
+            document.querySelectorAll('.grammar-box[id], .section[id]').forEach(el => {
+                const top = el.getBoundingClientRect().top;
+                if (top <= 160) { anchorEl = el; anchorTop = top; }
+            });
+
+            sidebar.classList.toggle('collapsed');
+            mainContent.classList.toggle('expanded');
+
+            if (anchorEl) {
+                const delta = anchorEl.getBoundingClientRect().top - anchorTop;
+                const prevScrollBehavior = document.documentElement.style.scrollBehavior;
+                document.documentElement.style.scrollBehavior = 'auto';
+                window.scrollBy(0, delta);
+                document.documentElement.style.scrollBehavior = prevScrollBehavior;
+            }
+        }
+
+        function parsePinyin(text) {
+            const regex = /([一-龥a-zA-Z0-9，。？！、：“”‘’()./])\((.*?)\)/g;
+            let parsed = text.replace(regex, (match, char, py) => {
+                return `<span class="pinyin-group"><span class="py-text">${py}</span><span class="hz-text">${char}</span></span>`;
+            });
+            return parsed;
+        }
+
+        let currentUtterance = null;
+        function playAudio(text) {
+            let cleanText = text.replace(/\(.*?\)/g, '');
+            if (speechSynthesis.speaking) {
+                speechSynthesis.cancel();
+                if (currentUtterance === cleanText) {
+                    currentUtterance = null;
+                    return;
+                }
+            }
+            const utterance = new SpeechSynthesisUtterance(cleanText);
+            utterance.lang = 'zh-CN';
+            utterance.rate = 0.85;
+            utterance.onend = () => { currentUtterance = null; };
+            currentUtterance = cleanText;
+            speechSynthesis.speak(utterance);
+        }
+
+        let mediaRecorders = {};
+        let audioUrls = {};
+
+        async function toggleRecord(btn, id) {
+            if (!mediaRecorders[id] || mediaRecorders[id].state === "inactive") {
+                try {
+                    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                    let chunks = [];
+                    let recorder = new MediaRecorder(stream);
+
+                    recorder.ondataavailable = e => chunks.push(e.data);
+                    recorder.onstop = () => {
+                        const blob = new Blob(chunks, { 'type': 'audio/ogg; codecs=opus' });
+                        audioUrls[id] = URL.createObjectURL(blob);
+                        const playerContainer = document.getElementById(`audio-container-${id}`);
+                        playerContainer.innerHTML = `<audio controls src="${audioUrls[id]}"></audio>`;
+                    };
+
+                    recorder.start();
+                    mediaRecorders[id] = recorder;
+                    btn.innerHTML = "⏹️";
+                    btn.classList.add("recording");
+                } catch (err) {
+                    alert("麦克风权限被拒绝或不支持。");
+                }
+            } else {
+                mediaRecorders[id].stop();
+                btn.innerHTML = "🎤";
+                btn.classList.remove("recording");
+            }
+        }
+
+        function audioCell(plainText, id) {
+            return `<div class="item-content" style="margin-top:8px;">
+                <button class="icon-btn" onclick="playAudio('${plainText}')" title="朗读">🔊</button>
+                <button class="icon-btn rec-btn" onclick="toggleRecord(this, '${id}')" title="录音">🎤</button>
+                <button class="icon-btn play-rec-btn" id="play-rec-${id}" onclick="playRecording('${id}')" disabled title="播放自己">▶</button>
+            </div>
+            <div class="audio-player-container" id="audio-container-${id}"></div>`;
+        }
+
+        function exampleBlock(zh, en, id, note) {
+            return `<div class="item" style="border:none; margin-top:10px; padding-bottom:0;">
+                ${note ? `<div class="note">${parsePinyin(note)}</div>` : ''}
+                <div class="item-content">
+                    <button class="icon-btn" onclick="playAudio('${zh}')" title="朗读">🔊</button>
+                    <button class="icon-btn rec-btn" onclick="toggleRecord(this, '${id}')" title="录音">🎤</button>
+                    <button class="icon-btn play-rec-btn" id="play-rec-${id}" onclick="playRecording('${id}')" disabled title="播放自己">▶</button>
+                </div>
+                <div class="audio-player-container" id="audio-container-${id}"></div>
+                <div style="margin-top:5px;">${parsePinyin(zh)}</div>
+                <div class="en-trans">${en}</div>
+            </div>`;
+        }
+
+        function buildTable(headers, rows) {
+            let h = `<table class="custom-table"><thead><tr>`;
+            headers.forEach(x => h += `<th>${x}</th>`);
+            h += `</tr></thead><tbody>`;
+            rows.forEach(r => {
+                h += `<tr>`;
+                r.forEach(cell => h += `<td>${parsePinyin(cell)}</td>`);
+                h += `</tr>`;
+            });
+            h += `</tbody></table>`;
+            return h;
+        }
+
+        const climateRows = [
+            { zh: "赤(chì)道(dào)", plain: "赤道", en: "equator" },
+            { zh: "热(rè)带(dài)", plain: "热带", en: "tropical zone" },
+            { zh: "温(wēn)带(dài)", plain: "温带", en: "temperate zone" },
+            { zh: "寒(hán)带(dài)", plain: "寒带", en: "polar / frigid zone" }
+        ];
+        const climateRowsHtml = climateRows.map((r, idx) =>
+            `<tr><td>${parsePinyin(r.zh)}${audioCell(r.plain, 'rec-climate-' + idx)}</td><td>${r.en}</td></tr>`
+        ).join('');
+
+        const chiRows = [
+            ["赤(chì)红(hóng)色(sè)", "", "bright red, crimson"],
+            ["面(miàn)红(hóng)耳(ěr)赤(chì)", "表(biǎo)示(shì)很(hěn)丢(diū)脸(liǎn)，脸(liǎn)和(hé)耳(ěr)朵(duo)都(dōu)变(biàn)成(chéng)红(hóng)色(sè)了(le)", "to blush deeply from embarrassment (face and ears turn red)"],
+            ["赤(chì)字(zì)", "花(huā)的(de)钱(qián)比(bǐ)赚(zhuàn)的(de)钱(qián)多(duō)，红(hóng)色(sè)的(de)字(zì)", "financial deficit (lit. \"red numbers\")"],
+            ["赤(chì)脚(jiǎo)", "没(méi)有(yǒu)穿(chuān)鞋(xié)子(zi)", "barefoot"],
+            ["赤(chì)道(dào)", "", "equator"]
+        ];
+
+        const hanRows = [
+            ["寒(hán)冷(lěng)", "很(hěn)冷(lěng)的(de)意(yì)思(si)", "cold, freezing"],
+            ["寒(hán)风(fēng)", "很(hěn)冷(lěng)的(de)风(fēng)", "cold wind"],
+            ["寒(hán)舍(shè)", "客(kè)气(qi)地(de)说(shuō)自(zì)己(jǐ)的(de)家(jiā)很(hěn)旧(jiù)", "humble home (a polite way to refer to one's own house)"],
+            ["寒(hán)假(jià)", "小(xiǎo)孩(hái)子(zi)冬(dōng)天(tiān)的(de)假(jià)期(qī)", "winter vacation (for students)"],
+            ["心(xīn)寒(hán)", "心(xīn)里(lǐ)很(hěn)冷(lěng)，对(duì)一(yí)个(gè)人(rén)或(huò)一(yí)件(jiàn)事(shì)没(méi)有(yǒu)期(qī)待(dài)了(le)", "to feel disheartened, to lose faith in someone or something"]
+        ];
+
+        const cuanRows = [
+            ["算(suàn)", "计(jì)算(suàn)的(de)意(yì)思(si)", "to calculate"],
+            ["篡(cuàn)", "跟(gēn)「算(suàn)」发(fā)音(yīn)相(xiāng)似(sì)，是(shì)没(méi)有(yǒu)经(jīng)过(guò)同(tóng)意(yì)的(de)意(yì)思(si)", "without consent / authorization (root meaning)"],
+            ["篡(cuàn)位(wèi)", "没(méi)有(yǒu)经(jīng)过(guò)同(tóng)意(yì)就(jiù)把(bǎ)别(bié)人(rén)的(de)位(wèi)置(zhi)抢(qiǎng)走(zǒu)了(le)，可(kě)以(yǐ)用(yòng)在(zài)王(wáng)位(wèi)、工(gōng)作(zuò)、或(huò)是(shì)自(zì)己(jǐ)的(de)座(zuò)位(wèi)", "to usurp someone's position (a throne, a job, even one's own seat)"],
+            ["篡(cuàn)改(gǎi)", "没(méi)有(yǒu)经(jīng)过(guò)同(tóng)意(yì)就(jiù)乱(luàn)改(gǎi)", "to tamper with, to falsify without authorization"]
+        ];
+
+        const lessonData = [
+            {
+                title: "一、气象相关",
+                items: [
+                    {
+                        type: "html",
+                        content: `<div class="grammar-box" id="item-0-0">
+                            <div style="font-weight:bold; font-size:20px; color:#8C6239; margin-bottom:5px;">气候带</div>
+                            <img src="https://cdn.phototourl.com/member/2026-12-18-6ab0dd6a-d0ea-4b53-8c9d-b059909694cc.png" class="inline-img">
+                            <table class="custom-table"><thead><tr><th style="width:50%;">中文</th><th style="width:50%;">英文</th></tr></thead><tbody>${climateRowsHtml}</tbody></table>
+                            </div>`
+                    },
+                    {
+                        type: "html",
+                        content: `<div class="grammar-box" id="item-0-1">
+                            <div style="font-weight:bold; font-size:20px; color:#8C6239; margin-bottom:5px;">1. 赤(chì)</div>
+                            <div class="note">${parsePinyin("解释：在(zài)中(zhōng)国(guó)古(gǔ)代(dài)，赤(chì)这(zhè)个(gè)字(zì)就(jiù)是(shì)红(hóng)色(sè)，因(yīn)为(wèi)小(xiǎo)孩(hái)子(zi)一(yì)出(chū)生(shēng)全(quán)身(shēn)都(dōu)红(hóng)红(hóng)的(de)，所(suǒ)以(yǐ)赤(chì)是(shì)亮(liàng)红(hóng)色(sè)的(de)意(yì)思(si)，后(hòu)来(lái)也(yě)变(biàn)成(chéng)没(méi)有(yǒu)穿(chuān)鞋(xié)子(zi)的(de)意(yì)思(si)。")}</div>
+                            <img src="https://cdn.phototourl.com/member/2026-12-18-ee88095e-b8e0-475d-86b6-113f87bbf299.png" class="inline-img">
+                            ${buildTable(["字 / 词", "中文解释", "英文"], chiRows)}
+                            ${exampleBlock("太(tài)阳(yáng)下(xià)山(shān)的(de)时(shí)候(hòu)，整(zhěng)个(gè)天(tiān)空(kōng)都(dōu)变(biàn)成(chéng)赤(chì)红(hóng)色(sè)，好(hǎo)美(měi)。", "When the sun sets, the whole sky turns a deep crimson. It's so beautiful.", "rec-chi-1")}
+                            ${exampleBlock("新(xīn)西(xī)兰(lán)人(rén)喜(xǐ)欢(huān)打(dǎ)赤(chì)脚(jiǎo)在(zài)地(dì)上(shàng)走(zǒu)来(lái)走(zǒu)去(qù)。", "Kiwis like walking around barefoot on the ground.", "rec-chi-2")}
+                            ${exampleBlock("赤(chì)道(dào)附(fù)近(jìn)的(de)国(guó)家(jiā)都(dōu)很(hěn)热(rè)，一(yì)整(zhěng)天(tiān)都(dōu)像(xiàng)是(shì)夏(xià)天(tiān)。", "Countries near the equator are all hot, every day feels like summer.", "rec-chi-3")}
+                            ${exampleBlock("他(tā)的(de)薪(xīn)水(shuǐ)不(bù)高(gāo)，生(shēng)活(huó)费(fèi)又(yòu)很(hěn)高(gāo)，每(měi)个(gè)月(yuè)都(dōu)是(shì)赤(chì)字(zì)。", "His salary isn't high and his living costs are high, so he runs a deficit every month.", "rec-chi-4")}
+                            <img src="https://cdn.phototourl.com/member/2026-12-18-56010959-577c-4a4a-aa53-f046ac1af094.png" class="inline-img">
+                            </div>`
+                    },
+                    {
+                        type: "html",
+                        content: `<div class="grammar-box" id="item-0-2">
+                            <div style="font-weight:bold; font-size:20px; color:#8C6239; margin-bottom:5px;">2. 寒(hán)</div>
+                            <div class="note">${parsePinyin("解释：寒(hán)就(jiù)是(shì)冷(lěng)的(de)意(yì)思(si)，后(hòu)来(lái)也(yě)变(biàn)成(chéng)很(hěn)穷(qióng)的(de)意(yì)思(si)。")}</div>
+                            <img src="https://cdn.phototourl.com/member/2026-12-18-bd817f07-1694-4743-ab19-6f8fbabecb4d.png" class="inline-img">
+                            ${buildTable(["字 / 词", "中文解释", "英文"], hanRows)}
+                            ${exampleBlock("寒(hán)冷(lěng)的(de)天(tiān)气(qì)都(dōu)会(huì)想(xiǎng)让(ràng)人(rén)躲(duǒ)在(zài)棉(mián)被(bèi)里(lǐ)面(miàn)，不(bù)想(xiǎng)出(chū)门(mén)。", "Cold weather always makes you want to hide under the blankets and not go outside.", "rec-han-1")}
+                            ${exampleBlock("外(wài)面(miàn)寒(hán)风(fēng)呼(hū)呼(hū)吹(chuī)，要(yào)记(jì)得(de)穿(chuān)外(wài)套(tào)。", "The cold wind is blowing outside, remember to wear a jacket.", "rec-han-2")}
+                            ${exampleBlock("欢(huān)迎(yíng)光(guāng)临(lín)寒(hán)舍(shè)，没(méi)什(shén)么(me)好(hǎo)招(zhāo)待(dài)的(de)。", "Welcome to my humble home, I don't have much to offer.", "rec-han-3", "注(zhù)：中(zhōng)国(guó)人(rén)都(dōu)是(shì)很(hěn)谦(qiān)虚(xū)的(de)，总(zǒng)是(shì)很(hěn)客(kè)气(qi)说(shuō)我(wǒ)家(jiā)很(hěn)旧(jiù)，但(dàn)不(bù)一(yí)定(dìng)是(shì)真(zhēn)的(de)，只(zhǐ)是(shì)客(kè)气(qi)的(de)说(shuō)法(fǎ)。")}
+                            ${exampleBlock("今(jīn)年(nián)的(de)寒(hán)假(jià)很(hěn)短(duǎn)，只(zhǐ)有(yǒu)三(sān)周(zhōu)。", "This year's winter break is really short, only three weeks.", "rec-han-4")}
+                            ${exampleBlock("他(tā)已(yǐ)经(jīng)对(duì)政(zhèng)治(zhì)心(xīn)寒(hán)了(le)，因(yīn)为(wèi)每(měi)一(yì)年(nián)都(dōu)没(méi)什(shén)么(me)改(gǎi)变(biàn)。", "He's already lost faith in politics, because nothing changes year after year.", "rec-han-5")}
+                            </div>`
+                    }
+                ]
+            },
+            {
+                title: "二、上次作业",
+                items: [
+                    {
+                        type: "html",
+                        content: `<div class="grammar-box" id="item-1-0">
+                            <div style="font-weight:bold; font-size:20px; color:#8C6239; margin-bottom:5px;">1. 篡(cuàn)</div>
+                            <div class="note">${parsePinyin("解释：意(yì)思(si)就(jiù)是(shì)没(méi)有(yǒu)同(tóng)意(yì)，这(zhè)个(gè)字(zì)是(shì)从(cóng)算(suàn)来(lái)的(de)，所(suǒ)以(yǐ)发(fā)音(yīn)很(hěn)像(xiàng)。")}</div>
+                            ${buildTable(["字 / 词", "中文解释", "英文"], cuanRows)}
+                            ${exampleBlock("那(nà)份(fèn)合(hé)同(tong)被(bèi)别(bié)人(rén)篡(cuàn)改(gǎi)过(guò)，还(hái)好(hǎo)有(yǒu)发(fā)现(xiàn)。", "That contract had been tampered with by someone, but thankfully it was discovered.", "rec-cuan-1")}
+                            ${exampleBlock("他(tā)篡(cuàn)改(gǎi)了(le)公(gōng)司(sī)资(zī)料(liào)，最(zuì)后(hòu)被(bèi)主(zhǔ)管(guǎn)发(fā)现(xiàn)给(gěi)开(kāi)除(chú)了(le)。", "He falsified the company's records, and in the end his manager found out and fired him.", "rec-cuan-2")}
+                            ${exampleBlock("他(tā)私(sī)下(xià)联(lián)合(hé)大(dà)老(lǎo)板(bǎn)，把(bǎ)主(zhǔ)管(guǎn)的(de)位(wèi)置(zhi)给(gěi)篡(cuàn)位(wèi)了(le)。", "He secretly teamed up with the big boss and usurped the manager's position.", "rec-cuan-3")}
+                            </div>`
+                    },
+                    {
+                        type: "html",
+                        content: `<div class="grammar-box" id="item-1-1">
+                            <div style="font-weight:bold; font-size:20px; color:#8C6239; margin-bottom:5px;">2. 人(rén)气(qì) / 人(rén)潮(cháo)</div>
+                            <div style="display:flex; flex-wrap:wrap; gap:20px; margin-top:10px;">
+                                <div style="flex:1; min-width:220px;">
+                                    <div class="note" style="font-size:17px;">${parsePinyin("人(rén)气(qì)：这(zhè)个(gè)人(rén)或(huò)地(dì)点(diǎn)很(hěn)有(yǒu)名(míng)，大(dà)家(jiā)都(dōu)知(zhī)道(dào)")}</div>
+                                    <img src="https://cdn.phototourl.com/member/2026-12-18-75410043-b2c1-46c2-9bae-524e43b6e6eb.png" class="inline-img">
+                                    <div class="en-trans">popularity, fame (a person or place that's well-known)</div>
+                                </div>
+                                <div style="flex:1; min-width:220px;">
+                                    <div class="note" style="font-size:17px;">${parsePinyin("人(rén)潮(cháo)：很(hěn)多(duō)真(zhēn)的(de)人(rén)聚(jù)在(zài)这(zhè)里(lǐ)")}</div>
+                                    <img src="https://cdn.phototourl.com/member/2026-12-18-2884dd64-53de-411c-b126-fee20c0641f5.png" class="inline-img">
+                                    <div class="en-trans">crowds of people (literally many people physically gathered)</div>
+                                </div>
+                            </div>
+                            ${exampleBlock("那(nà)家(jiā)店(diàn)开(kāi)了(le)五(wǔ)十(shí)年(nián)，到(dào)现(xiàn)在(zài)还(hái)是(shì)很(hěn)有(yǒu)人(rén)气(qì)，每(měi)天(tiān)都(dōu)有(yǒu)人(rén)在(zài)排(pái)队(duì)。", "That shop has been open for fifty years, and it's still really popular today. There are people lining up every day.", "rec-renqi-1")}
+                            ${exampleBlock("今(jīn)天(tiān)是(shì)黑(hēi)五(wǔ)，每(měi)家(jiā)店(diàn)都(dōu)人(rén)潮(cháo)满(mǎn)满(mǎn)，大(dà)家(jiā)都(dōu)去(qù)抢(qiǎng)特(tè)价(jià)品(pǐn)。", "Today is Black Friday, every shop is overflowing with crowds, and everyone's rushing to grab the deals.", "rec-renqi-2")}
+                            </div>`
+                    }
+                ]
+            },
+            {
+                title: "三、新闻",
+                items: [
+                    {
+                        type: "html",
+                        content: `<div style="margin:0 0 15px 0; font-size:15px; color:#8C6239;">📰 <a href="https://www.rnz.co.nz/news/chinese/3267213" target="_blank">今天的新闻连结</a></div>`
+                    },
+                    {
+                        type: "grammar",
+                        title: "1. 主(zhǔ)观(guān) / 客(kè)观(guān)",
+                        notes: ["解释：主(zhǔ)观(guān)就(jiù)是(shì)自(zì)己(jǐ)的(de)想(xiǎng)法(fǎ)，客(kè)观(guān)就(jiù)是(shì)没(méi)有(yǒu)站(zhàn)在(zài)谁(shéi)的(de)角(jiǎo)度(dù)去(qù)想(xiǎng)事(shì)情(qíng)。"],
+                        examples: [
+                            { zh: "这(zhè)只(zhǐ)是(shì)我(wǒ)自(zì)己(jǐ)的(de)主(zhǔ)观(guān)感(gǎn)觉(jué)，不(bù)一(yí)定(dìng)大(dà)家(jiā)都(dōu)这(zhè)样(yàng)想(xiǎng)。", en: "This is just my own subjective feeling, not everyone necessarily thinks this way." },
+                            { zh: "他(tā)们(men)两(liǎng)个(gè)在(zài)吵(chǎo)架(jià)，以(yǐ)客(kè)观(guān)来(lái)看(kàn)，我(wǒ)觉(jué)得(de)两(liǎng)个(gè)都(dōu)有(yǒu)错(cuò)。", en: "The two of them are fighting, and objectively speaking, I think they're both at fault." },
+                            { zh: "客(kè)观(guān)来(lái)分(fēn)析(xī)，这(zhè)两(liǎng)个(gè)政(zhèng)党(dǎng)都(dōu)有(yǒu)好(hǎo)有(yǒu)坏(huài)。", en: "Analyzing it objectively, both of these political parties have strengths and weaknesses." }
+                        ]
+                    },
+                    {
+                        type: "html",
+                        content: `<div class="grammar-box" id="item-2-2">
+                            <div style="font-weight:bold; font-size:20px; color:#8C6239; margin-bottom:5px;">2. 湿(shī) / 潮(cháo)湿(shī) / 湿(shī)润(rùn)</div>
+                            <table class="custom-table">
+                                <thead><tr><th>${parsePinyin("湿(shī)")}</th><th>${parsePinyin("潮(cháo)湿(shī)")}</th><th>${parsePinyin("湿(shī)润(rùn)")}</th></tr></thead>
+                                <tbody>
+                                    <tr>
+                                        <td>${parsePinyin("中(zhōng)性(xìng)的(de)词(cí)，用(yòng)在(zài)一(yí)个(gè)东(dōng)西(xi)碰(pèng)到(dào)水(shuǐ)：衣(yī)服(fu)、头(tóu)发(fa)、地(dì)面(miàn)、纸(zhǐ)、眼(yǎn)睛(jing)")}</td>
+                                        <td>${parsePinyin("负(fù)面(miàn)的(de)词(cí)，干(gān)燥(zào)的(de)相(xiāng)反(fǎn)，用(yòng)来(lái)说(shuō)空(kōng)气(qì)的(de)水(shuǐ)气(qì)太(tài)重(zhòng)：天(tiān)气(qì)、房(fáng)间(jiān)、墙(qiáng)壁(bì)、衣(yī)柜(guì)、地(dì)下(xià)室(shì)")}</td>
+                                        <td>${parsePinyin("正(zhèng)面(miàn)的(de)词(cí)（夸(kuā)奖(jiǎng)），用(yòng)在(zài)一(yí)个(gè)东(dōng)西(xi)有(yǒu)水(shuǐ)、不(bú)会(huì)太(tài)干(gān)：皮(pí)肤(fū)、空(kōng)气(qì)、土(tǔ)壤(rǎng)、眼(yǎn)睛(jing)、蛋(dàn)糕(gāo)的(de)口(kǒu)感(gǎn)")}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>wet (neutral, something has come into contact with water: clothes, hair, ground, paper, eyes)</td>
+                                        <td>damp, humid (negative, opposite of dry, air has too much moisture: weather, rooms, walls, closets, basements)</td>
+                                        <td>moist (positive / a compliment, something has just the right amount of water, not too dry: skin, air, soil, eyes, cake texture)</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            ${exampleBlock("今(jīn)天(tiān)外(wài)面(miàn)有(yǒu)下(xià)雨(yǔ)，地(dì)上(shàng)湿(shī)湿(shī)的(de)。", "It rained outside today, the ground is wet.", "rec-shi-1")}
+                            ${exampleBlock("热(rè)带(dài)国(guó)家(jiā)都(dōu)很(hěn)潮(cháo)湿(shī)，东(dōng)西(xi)都(dōu)很(hěn)容(róng)易(yì)发(fā)霉(méi)。", "Tropical countries are all humid, things mold easily.", "rec-shi-2")}
+                            ${exampleBlock("这(zhè)个(gè)蛋(dàn)糕(gāo)烤(kǎo)得(de)很(hěn)成(chéng)功(gōng)，口(kǒu)感(gǎn)很(hěn)湿(shī)润(rùn)，不(bú)会(huì)太(tài)干(gān)。", "This cake turned out really well. The texture is moist, not too dry.", "rec-shi-3")}
+                            ${exampleBlock("洗(xǐ)完(wán)澡(zǎo)我(wǒ)都(dōu)会(huì)擦(cā)乳(rǔ)液(yè)，让(ràng)我(wǒ)的(de)皮(pí)肤(fū)保(bǎo)持(chí)湿(shī)润(rùn)。", "After I shower I always put on lotion, to keep my skin moist.", "rec-shi-4")}
+                            </div>`
+                    },
+                    {
+                        type: "grammar",
+                        title: "3. 惬(qiè)意(yì)",
+                        notes: ["解释：表(biǎo)示(shì)非(fēi)常(cháng)放(fàng)松(sōng)的(de)心(xīn)情(qíng)。"],
+                        examples: [
+                            { zh: "今(jīn)天(tiān)下(xià)午(wǔ)我(wǒ)没(méi)有(yǒu)工(gōng)作(zuò)，很(hěn)惬(qiè)意(yì)地(de)在(zài)沙(shā)发(fā)上(shàng)休(xiū)息(xi)。", en: "I didn't have work this afternoon, so I relaxed really contentedly on the couch." },
+                            { zh: "周(zhōu)末(mò)下(xià)午(wǔ)在(zài)阳(yáng)台(tái)喝(hē)茶(chá)看(kàn)书(shū)，太(tài)惬(qiè)意(yì)了(le)。", en: "Having tea and reading a book on the balcony on a weekend afternoon, it's so delightfully relaxing." }
+                        ]
+                    },
+                    {
+                        type: "grammar",
+                        title: "4. 司(sī)空(kōng)见(jiàn)惯(guàn)",
+                        notes: ["解释：经(jīng)常(cháng)看(kàn)到(dào)，都(dōu)已(yǐ)经(jīng)非(fēi)常(cháng)习(xí)惯(guàn)了(le)。"],
+                        examples: [
+                            { zh: "公(gōng)司(sī)每(měi)年(nián)都(dōu)改(gǎi)规(guī)定(dìng)，大(dà)家(jiā)都(dōu)已(yǐ)经(jīng)司(sī)空(kōng)见(jiàn)惯(guàn)了(le)，没(méi)有(yǒu)什(shén)么(me)好(hǎo)奇(qí)怪(guài)的(de)。", en: "The company changes its rules every year. Everyone's already completely used to it, nothing strange about it." },
+                            { zh: "现(xiàn)在(zài)大(dà)家(jiā)出(chū)门(mén)都(dōu)很(hěn)常(cháng)看(kàn)手(shǒu)机(jī)，根(gēn)本(běn)就(jiù)是(shì)司(sī)空(kōng)见(jiàn)惯(guàn)。", en: "Nowadays everyone looks at their phone all the time when they're out. It's become completely commonplace." }
+                        ]
+                    },
+                    {
+                        type: "html",
+                        content: `<div class="grammar-box" id="item-2-5">
+                            <div style="font-weight:bold; font-size:20px; color:#8C6239; margin-bottom:5px;">5. 勃(bó)</div>
+                            <div class="note">${parsePinyin("解释：右(yòu)边(biān)是(shì)力(lì)量(liàng)的(de)力(lì)，左(zuǒ)边(biān)是(shì)小(xiǎo)孩(hái)子(zi)和(hé)上(shàng)面(miàn)有(yǒu)植(zhí)物(wù)，表(biǎo)示(shì)很(hěn)有(yǒu)活(huó)力(lì)、很(hěn)有(yǒu)精(jīng)神(shén)，也(yě)有(yǒu)突(tū)然(rán)的(de)意(yì)思(si)，因(yīn)为(wèi)小(xiǎo)孩(hái)子(zi)的(de)心(xīn)情(qíng)很(hěn)常(cháng)突(tū)然(rán)改(gǎi)变(biàn)。")}</div>
+                            <img src="https://cdn.phototourl.com/member/2026-12-18-4376c973-faf1-4a04-ba4e-ae79dd017a93.png" class="inline-img">
+                            ${buildTable(["字 / 词", "英文"], [
+                                ["勃(bó)起(qǐ)", "an erection (a man's genitals rising)"],
+                                ["勃(bó)然(rán)大(dà)怒(nù)", "to suddenly fly into a rage"],
+                                ["蓬(péng)勃(bó)发(fā)展(zhǎn)", "to flourish, to thrive (business getting better and better)"],
+                                ["生(shēng)气(qì)勃(bó)勃(bó) / 生(shēng)机(jī)勃(bó)勃(bó)", "full of life and vitality (a person, a space, or plants)"],
+                                ["兴(xìng)致(zhì)勃(bó)勃(bó)", "to suddenly become very enthusiastic / keen about something"]
+                            ])}
+                            ${exampleBlock("大(dà)部(bù)分(fèn)的(de)男(nán)生(shēng)早(zǎo)上(shàng)都(dōu)会(huì)勃(bó)起(qǐ)。", "Most men get an erection in the morning.", "rec-bo-1")}
+                            ${exampleBlock("他(tā)突(tū)然(rán)勃(bó)然(rán)大(dà)怒(nù)，大(dà)家(jiā)都(dōu)不(bù)知(zhī)道(dào)为(wèi)什(shén)么(me)。", "He suddenly flew into a rage, and nobody knew why.", "rec-bo-2")}
+                            ${exampleBlock("这(zhè)几(jǐ)年(nián)AI蓬(péng)勃(bó)发(fā)展(zhǎn)，每(měi)天(tiān)都(dōu)有(yǒu)学(xué)不(bu)完(wán)的(de)AI软(ruǎn)件(jiàn)。", "AI has been thriving these past few years. There's new AI software to learn every single day.", "rec-bo-3")}
+                            ${exampleBlock("圣(shèng)诞(dàn)节(jié)快(kuài)到(dào)了(le)，到(dào)处(chù)都(dōu)挂(guà)满(mǎn)了(le)灯(dēng)和(hé)圣(shèng)诞(dàn)树(shù)，整(zhěng)个(gè)城(chéng)市(shì)都(dōu)是(shì)生(shēng)气(qì)勃(bó)勃(bó)的(de)样(yàng)子(zi)。", "Christmas is coming soon. Everywhere is hung with lights and Christmas trees, and the whole city looks so full of life.", "rec-bo-4")}
+                            ${exampleBlock("原(yuán)本(běn)空(kōng)空(kōng)的(de)广(guǎng)场(chǎng)，放(fàng)上(shàng)圣(shèng)诞(dàn)树(shù)之(zhī)后(hòu)，变(biàn)得(de)生(shēng)气(qì)勃(bó)勃(bó)。", "The once-empty square became full of life after a Christmas tree was put up.", "rec-bo-5")}
+                            ${exampleBlock("他(tā)是(shì)绿(lǜ)手(shǒu)指(zhǐ)，阳(yáng)台(tái)的(de)植(zhí)物(wù)都(dōu)被(bèi)他(tā)照(zhào)顾(gù)的(de)生(shēng)气(qì)勃(bó)勃(bó)。", "He has a green thumb. The plants on his balcony are all thriving under his care.", "rec-bo-6")}
+                            ${exampleBlock("看(kàn)到(dào)新(xīn)的(de)玩(wán)具(jù)，小(xiǎo)孩(hái)兴(xìng)致(zhì)勃(bó)勃(bó)地(de)玩(wán)了(le)起(qǐ)来(lái)。", "Seeing the new toy, the child started playing with great enthusiasm.", "rec-bo-7")}
+                            ${exampleBlock("刚(gāng)在(zài)外(wài)面(miàn)发(fā)生(shēng)了(le)一(yí)件(jiàn)有(yǒu)趣(qù)的(de)事(shì)，他(tā)一(yì)回(huí)到(dào)家(jiā)，就(jiù)马(mǎ)上(shàng)兴(xìng)致(zhì)勃(bó)勃(bó)地(de)跟(gēn)家(jiā)人(rén)分(fēn)享(xiǎng)。", "Something interesting had just happened outside, and the moment he got home, he eagerly shared it with his family.", "rec-bo-8")}
+                            </div>`
+                    }
+                ]
+            }
+        ];
+
+        const container = document.getElementById('content');
+        let counter = 0;
+
+        lessonData.forEach((sec, sIdx) => {
+            let html = `<div class="section" id="sec-${sIdx}">`;
+            if (sec.title) html += `<h2>${sec.title}</h2>`;
+
+            sec.items.forEach((item, iIdx) => {
+                if (item.type === "html") {
+                    html += `<div style="margin: 15px 0;">${item.content}</div>`;
+                } else if (item.type === "grammar") {
+                    html += `<div class="grammar-box" id="item-${sIdx}-${iIdx}">`;
+                    if(item.title) {
+                        html += `<div style="font-weight:bold; font-size:20px; color:#8C6239; margin-bottom:5px;">${parsePinyin(item.title)}</div>`;
+                    }
+                    if(item.notes) {
+                        item.notes.forEach(note => {
+                            html += `<div class="note">${parsePinyin(note)}</div>`;
+                        });
+                    }
+
+                    if (item.examples) {
+                        item.examples.forEach(ex => {
+                            if (ex.note) html += `<div class="note">${parsePinyin(ex.note)}</div>`;
+                            html += `
+                            <div class="item" style="border:none; margin-top:10px; padding-bottom:0;">
+                                <div class="item-content">
+                                    <button class="icon-btn" onclick="playAudio('${ex.zh}')" title="朗读">🔊</button>
+                                    <button class="icon-btn rec-btn" onclick="toggleRecord(this, 'rec-${counter}')" title="录音">🎤</button>
+                                    <button class="icon-btn play-rec-btn" id="play-rec-rec-${counter}" onclick="playRecording('rec-${counter}')" disabled title="播放自己">▶</button>
+                                </div>
+                                <div class="audio-player-container" id="audio-container-rec-${counter}"></div>
+                                <div style="margin-top:5px;">${parsePinyin(ex.zh)}</div>
+                                <div class="en-trans">${ex.en}</div>
+                            </div>`;
+                            counter++;
+                        });
+                    }
+                    html += `</div>`;
+                }
+            });
+            html += `</div>`;
+            container.innerHTML += html;
+        });
+
+        function playRecording(id) {
+            if (audioUrls[id]) {
+                const audio = new Audio(audioUrls[id]);
+                audio.play();
+            }
+        }
+
+        function togglePinyin() {
+            document.body.classList.toggle('hide-pinyin');
+        }
+
+        function toggleEnglish() {
+            document.body.classList.toggle('hide-english');
+        }
+    </script>
+</body>
+</html>
