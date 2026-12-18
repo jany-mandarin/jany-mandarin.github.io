@@ -313,11 +313,6 @@
             ["篡(cuàn)改(gǎi)", "没(méi)有(yǒu)经(jīng)过(guò)同(tóng)意(yì)就(jiù)乱(luàn)改(gǎi)", "to tamper with, to falsify without authorization"]
         ];
 
-        const renqiRows = [
-            ["人(rén)气(qì)", "这(zhè)个(gè)人(rén)或(huò)地(dì)点(diǎn)很(hěn)有(yǒu)名(míng)，大(dà)家(jiā)都(dōu)知(zhī)道(dào)", "popularity, fame (a person or place that's well-known)"],
-            ["人(rén)潮(cháo)", "很(hěn)多(duō)真(zhēn)的(de)人(rén)聚(jù)在(zài)这(zhè)里(lǐ)", "crowds of people (literally many people physically gathered)"]
-        ];
-
         const lessonData = [
             {
                 title: "一、气象相关",
@@ -378,11 +373,26 @@
                         type: "html",
                         content: `<div class="grammar-box" id="item-1-1">
                             <div style="font-weight:bold; font-size:20px; color:#8C6239; margin-bottom:5px;">${parsePinyin("2. 人(rén)气(qì) / 人(rén)潮(cháo)")}</div>
-                            ${buildTable(["字 / 词", "中文解释", "英文"], renqiRows)}
-                            <div style="display:flex; flex-wrap:wrap; gap:20px; margin-top:10px;">
-                                <img src="https://cdn.phototourl.com/member/2026-12-18-75410043-b2c1-46c2-9bae-524e43b6e6eb.png" class="inline-img" style="flex:1; min-width:220px;">
-                                <img src="https://cdn.phototourl.com/member/2026-12-18-2884dd64-53de-411c-b126-fee20c0641f5.png" class="inline-img" style="flex:1; min-width:220px;">
-                            </div>
+                            <table class="custom-table">
+                                <thead><tr><th></th><th>${termCell("人(rén)气(qì)", "rec-renqi-term-1")}</th><th>${termCell("人(rén)潮(cháo)", "rec-renqi-term-2")}</th></tr></thead>
+                                <tbody>
+                                    <tr>
+                                        <td><b>中文解释</b></td>
+                                        <td>${parsePinyin("这(zhè)个(gè)人(rén)或(huò)地(dì)点(diǎn)很(hěn)有(yǒu)名(míng)，大(dà)家(jiā)都(dōu)知(zhī)道(dào)")}</td>
+                                        <td>${parsePinyin("很(hěn)多(duō)真(zhēn)的(de)人(rén)聚(jù)在(zài)这(zhè)里(lǐ)")}</td>
+                                    </tr>
+                                    <tr>
+                                        <td><b>图片</b></td>
+                                        <td><img src="https://cdn.phototourl.com/member/2026-12-18-75410043-b2c1-46c2-9bae-524e43b6e6eb.png" class="inline-img"></td>
+                                        <td><img src="https://cdn.phototourl.com/member/2026-12-18-2884dd64-53de-411c-b126-fee20c0641f5.png" class="inline-img"></td>
+                                    </tr>
+                                    <tr>
+                                        <td><b>英文</b></td>
+                                        <td>popularity, fame (a person or place that's well-known)</td>
+                                        <td>crowds of people (literally many people physically gathered)</td>
+                                    </tr>
+                                </tbody>
+                            </table>
                             ${exampleBlock("那(nà)家(jiā)店(diàn)开(kāi)了(le)五(wǔ)十(shí)年(nián)，到(dào)现(xiàn)在(zài)还(hái)是(shì)很(hěn)有(yǒu)人(rén)气(qì)，每(měi)天(tiān)都(dōu)有(yǒu)人(rén)在(zài)排(pái)队(duì)。", "That shop has been open for fifty years, and it's still really popular today. There are people lining up every day.", "rec-renqi-1")}
                             ${exampleBlock("今(jīn)天(tiān)是(shì)黑(hēi)五(wǔ)，每(měi)家(jiā)店(diàn)都(dōu)人(rén)潮(cháo)满(mǎn)满(mǎn)，大(dà)家(jiā)都(dōu)去(qù)抢(qiǎng)特(tè)价(jià)品(pǐn)。", "Today is Black Friday, every shop is overflowing with crowds, and everyone's rushing to grab the deals.", "rec-renqi-2")}
                             </div>`
