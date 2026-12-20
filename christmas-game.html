@@ -1250,10 +1250,10 @@ var ADVENT = [
   a:"眼睛是 eyes，眼镜是 glasses。",
   aen:"眼睛 means “eyes”, 眼镜 means “glasses”.",
   afr:"眼睛 veut dire « yeux », 眼镜 veut dire « lunettes »."},
- {word:"蛋糕", q:"圣诞节你们想吃什么？", qen:"What do you want to eat at Christmas?", qfr:"Que voulez-vous manger à Noël ?",
-  a:"圣诞节我们想吃蛋糕。",
-  aen:"At Christmas, we want to eat cake.",
-  afr:"À Noël, nous voulons manger du gâteau."},
+ {word:"蛋糕卷", q:"圣诞节你要做什么好吃的？", qen:"What yummy thing will you make at Christmas?", qfr:"Qu'est-ce que tu vas préparer de bon à Noël ?",
+  a:"我要做好吃的蛋糕卷。",
+  aen:"I'm going to make a yummy cake roll.",
+  afr:"Je vais faire un délicieux gâteau roulé."},
  {word:"茉莉花茶", q:"你喜欢喝什么茶？", qen:"What tea do you like to drink?", qfr:"Quel thé aimes-tu boire ?",
   a:"我喜欢喝茉莉花茶。",
   aen:"I like drinking jasmine tea.",
@@ -1264,10 +1264,10 @@ var ADVENT = [
   a:"我今天穿蓝色毛衣和咖啡色裤子。",
   aen:"Today I am wearing a blue sweater and brown trousers.",
   afr:"Aujourd'hui, je porte un pull bleu et un pantalon marron."},
- {word:"猫", q:"你喜欢猫还是狗？", qen:"Do you like cats or dogs?", qfr:"Tu aimes les chats ou les chiens ?",
-  a:"我喜欢猫。/ 我喜欢狗。",
-  aen:"I like cats. / I like dogs.",
-  afr:"J'aime les chats. / J'aime les chiens."},
+ {word:"公司", q:"你们的新家离公司远吗？", qen:"Is your new home far from your company?", qfr:"Votre nouvelle maison est-elle loin de l'entreprise ?",
+  a:"有一点远。/ 有一点近。",
+  aen:"A little far. / A little close.",
+  afr:"Un peu loin. / Assez près."},
  {word:"麻将", q:"麻将有东、南、西、北，还有什么牌？", qen:"Mahjong has east, south, west and north. What other tiles are there?", qfr:"Au mahjong, il y a l'est, le sud, l'ouest et le nord. Quelles autres tuiles y a-t-il ?",
   a:"还有红中、发、白板、花牌。",
   aen:"There are also the red dragon （红中）, the green dragon （发）, the white dragon （白板） and the flower tiles.",
@@ -2211,11 +2211,12 @@ Object.assign(PHRASE_PINYIN, {
  "马赛":"mǎ sài","红中":"hóng zhōng","花牌":"huā pái","游戏说明":"yóu xì shuō míng",
  "选一格":"xuǎn yí gé","一格":"yí gé","不知道":"bù zhī dào","中文":"zhōng wén",
  "苹果汁":"píng guǒ zhī","苹果":"píng guǒ","高兴":"gāo xìng","回家":"huí jiā",
- "最喜欢":"zuì xǐ huan","都喜欢":"dōu xǐ huan","不喜欢":"bù xǐ huan"
+ "最喜欢":"zuì xǐ huan","都喜欢":"dōu xǐ huan","不喜欢":"bù xǐ huan",
+ "公司":"gōng sī","离公司":"lí gōng sī","有一点":"yǒu yì diǎn","蛋糕卷":"dàn gāo juǎn"
 });
 var CHAR_OVERRIDE = {"绩":"jì","重":"chóng","算":"suàn","牌":"pái","巴":"bā","加":"jiā","旁":"páng","发":"fā","白":"bái","板":"bǎn","间":"jiān","房":"fáng","菜":"cài","水":"shuǐ","茶":"chá","果":"guǒ","喝":"hē","穿":"chuān","谁":"shuí","岁":"suì","钱":"qián","们":"men","么":"me","吗":"ma","呢":"ne","吧":"ba","啊":"a","的":"de",
  "了":"le","著":"zhe","子":"zi","还":"hái","干":"gān","得":"de","里":"lǐ","几":"jǐ","切":"qiē","马":"mǎ","苏":"sū","莱":"lái","尼":"ní","次":"cì","图":"tú","片":"piàn","看":"kàn",
- "婆":"pó","卖":"mài","赛":"sài","咖":"kā","啡":"fēi","但":"dàn","明":"míng","苹":"píng","兴":"xìng"};
+ "婆":"pó","卖":"mài","赛":"sài","咖":"kā","啡":"fēi","但":"dàn","明":"míng","苹":"píng","兴":"xìng","离":"lí","远":"yuǎn"};
 var HAN_RE=/[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]/;
 function rubyFor(text){
   var frag=document.createDocumentFragment(), buf="", i=0;
