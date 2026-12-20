@@ -660,6 +660,68 @@ body[data-tab="race"] .toprow .controls{flex:1;margin:0}
   .orn-picker .op-answer .a-zh{font-size:22px}
   .orn-picker .op-answer .a-mean{font-size:15px;margin-left:8px}
 }
+
+/* ---------- flashcards one screen: no scrolling up and down ----------
+   Was a tall stack (controls, filter, card, mark, prev/next row,
+   progress, note). Now: hero hidden like game 2, one toolbar row,
+   prev/next arrows beside the card, count + progress between the
+   我不会 / 我会了 buttons, and the card height follows the screen. */
+body[data-tab="bank"] .toprow .hero{display:none}
+body[data-tab="bank"] .toprow{margin:6px 0}
+body[data-tab="bank"] .toprow .controls{flex:1;margin:0}
+#panel-bank .card{padding:12px 14px}
+.flash-toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin-bottom:10px}
+.flash-toolbar .flash-filter{margin:0}
+.flash-filter button{padding:5px 14px;font-size:16px}
+.flash-lang button{padding:6px 14px;font-size:15px;min-height:36px}
+.flash-shuffle{padding:5px 14px;font-size:15px}
+.flash-toolbar .search{flex:1 1 150px;max-width:260px;width:auto;margin:0;padding:9px 14px;font-size:15px;border-radius:999px}
+.flash-main{display:grid;grid-template-columns:58px minmax(0,1fr) 58px;gap:10px;align-items:stretch;max-width:820px;margin:0 auto}
+.flash-arrow{border:2px solid var(--line);background:#fff;border-radius:20px;font-size:46px;font-weight:900;color:var(--gold-d);line-height:1;display:flex;align-items:center;justify-content:center;transition:.15s;-webkit-tap-highlight-color:transparent}
+.flash-arrow:hover{border-color:var(--gold-d);background:var(--cream2)}
+.flash-arrow:active{transform:scale(.96)}
+.flash-arrow[disabled]{opacity:.4;cursor:not-allowed}
+.flash-stage{max-width:none;margin:0;min-width:0}
+.flash-card{height:clamp(235px,42dvh,355px)}
+.flash-face{padding:18px 22px}
+.fc-word{font-size:clamp(30px,5.6vw,50px);margin-top:12px}
+.fc-hint{margin-top:12px;font-size:15px}
+.fc-zh{font-size:clamp(46px,9vw,76px);margin-top:4px;line-height:1.35}
+.fc-py{font-size:clamp(19px,3.2vw,25px)}
+.fc-mean{margin-top:4px;font-size:16px}
+.fc-listen{margin-top:12px;padding:7px 20px;font-size:16px}
+.flash-mark{max-width:820px;margin:10px auto 0;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center}
+.flash-mark .btn{padding:12px 8px;font-size:clamp(19px,3vw,24px)}
+.flash-mid{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:104px}
+.flash-count{min-width:0;font-size:16px;line-height:1.2}
+.flash-progress{width:100%;max-width:none;margin:0;height:8px}
+#bankCount{display:none}
+@media (max-width:640px){
+  body[data-tab="bank"] .controls{flex-wrap:nowrap;gap:4px}
+  body[data-tab="bank"] .controls .spacer{display:none}
+  body[data-tab="bank"] .pill{padding:4px 6px;font-size:12.5px;white-space:nowrap}
+  body[data-tab="bank"] .tabs{flex-wrap:nowrap;gap:5px}
+  body[data-tab="bank"] .tab{flex:1 1 0;padding:5px 2px;min-width:0}
+  body[data-tab="bank"] .tab:last-child{flex:1.7 1 0}
+  body[data-tab="bank"] .tab .t-zh{font-size:14px;white-space:nowrap}
+  #panel-bank .card{padding:10px}
+  .flash-toolbar{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"lang filter" "shuffle search";gap:6px;margin-bottom:8px}
+  .flash-lang{grid-area:lang}
+  .flash-lang button{padding:5px 8px;font-size:13.5px}
+  .flash-toolbar .flash-filter{grid-area:filter;display:flex;gap:5px;min-width:0}
+  .flash-filter button{flex:1;padding:4px 3px;font-size:14.5px;white-space:nowrap;min-width:0}
+  .flash-filter button .f-count{margin-left:3px;font-size:13px}
+  .flash-filter button[data-flash-filter="all"] .f-count{display:none}
+  .flash-shuffle{grid-area:shuffle;padding:4px 10px;font-size:14px;white-space:nowrap}
+  .flash-toolbar .search{grid-area:search;max-width:none;min-width:0;padding:8px 12px;font-size:14px}
+  .flash-main{grid-template-columns:42px minmax(0,1fr) 42px;gap:7px}
+  .flash-arrow{font-size:34px;border-radius:16px}
+  .flash-card{height:clamp(225px,40dvh,320px)}
+  .flash-face{padding:16px 14px}
+  .flash-mark{gap:7px;margin-top:8px}
+  .flash-mid{min-width:76px}
+  .flash-count{font-size:14.5px}
+}
 </style>
 </head>
 <body data-tab="advent">
@@ -864,58 +926,59 @@ body[data-tab="race"] .toprow .controls{flex:1;margin:0}
     </div>
   </section>
 
-  <!-- ============ FLASHCARDS ============ -->
+  <!-- ============ FLASHCARDS: one screen, arrows beside the card ============ -->
   <section class="panel" id="panel-bank">
     <div class="card">
       <h2 class="zh">今年学过的字</h2>
-      <div class="flash-controls">
+      <div class="flash-toolbar">
         <div class="flash-lang" role="group" aria-label="正面语言 front language">
-          <button type="button" id="flashEn">English</button>
-          <button type="button" id="flashFr">Français</button>
+          <button type="button" id="flashEn" aria-label="English">EN</button>
+          <button type="button" id="flashFr" aria-label="Français">FR</button>
+        </div>
+        <div class="flash-filter" role="group" aria-label="看哪些字">
+          <button type="button" data-flash-filter="all">全部<span class="f-count" id="filterCountAll"></span></button>
+          <button type="button" data-flash-filter="dont">我不会<span class="f-count" id="filterCountDont"></span></button>
+          <button type="button" data-flash-filter="know">我会了<span class="f-count" id="filterCountKnow"></span></button>
         </div>
         <button class="flash-shuffle" id="flashShuffle" type="button">洗牌 Shuffle</button>
         <input class="search" id="bankSearch" type="search" placeholder="Search: mango / mangguo / mangue…" aria-label="Search words">
       </div>
-      <div class="flash-filter" role="group" aria-label="看哪些字">
-        <button type="button" data-flash-filter="all">全部<span class="f-count" id="filterCountAll"></span></button>
-        <button type="button" data-flash-filter="dont">我不会<span class="f-count" id="filterCountDont"></span></button>
-        <button type="button" data-flash-filter="know">我会了<span class="f-count" id="filterCountKnow"></span></button>
-      </div>
 
-      <div class="flash-stage">
-        <div class="flash-card" id="flashCard" role="button" tabindex="0" aria-label="点一下，看中文 flashcard, tap to flip">
-          <div class="flash-inner" id="flashInner">
-            <div class="flash-face front">
-              <span class="fc-corner tl" aria-hidden="true">★</span>
-              <span class="fc-lang" id="fcLang">English</span>
-              <div class="fc-word" id="fcWord"></div>
-              <div class="fc-hint"><span class="flip-ico" aria-hidden="true">↻</span> 点一下，看中文<br><span id="fcHintSub">Tap to flip</span></div>
-              <span class="fc-corner br" aria-hidden="true">❄</span>
-            </div>
-            <div class="flash-face back">
-              <span class="fc-corner tl" aria-hidden="true">❄</span>
-              <span class="fc-lang">中文</span>
-              <div class="fc-zh zh no-ruby" id="fcZh"></div>
-              <div class="fc-py" id="fcPy"></div>
-              <div class="fc-mean" id="fcMean"></div>
-              <button class="fc-listen" id="fcListen" type="button">♪ 听一听</button>
-              <span class="fc-corner br" aria-hidden="true">★</span>
+      <div class="flash-main">
+        <button class="flash-arrow" id="flashPrev" type="button" aria-label="上一张 previous card">‹</button>
+        <div class="flash-stage">
+          <div class="flash-card" id="flashCard" role="button" tabindex="0" aria-label="点一下，看中文 flashcard, tap to flip">
+            <div class="flash-inner" id="flashInner">
+              <div class="flash-face front">
+                <span class="fc-corner tl" aria-hidden="true">★</span>
+                <span class="fc-lang" id="fcLang">English</span>
+                <div class="fc-word" id="fcWord"></div>
+                <div class="fc-hint"><span class="flip-ico" aria-hidden="true">↻</span> 点一下，看中文<br><span id="fcHintSub">Tap to flip</span></div>
+                <span class="fc-corner br" aria-hidden="true">❄</span>
+              </div>
+              <div class="flash-face back">
+                <span class="fc-corner tl" aria-hidden="true">❄</span>
+                <span class="fc-lang">中文</span>
+                <div class="fc-zh zh no-ruby" id="fcZh"></div>
+                <div class="fc-py" id="fcPy"></div>
+                <div class="fc-mean" id="fcMean"></div>
+                <button class="fc-listen" id="fcListen" type="button">♪ 听一听</button>
+                <span class="fc-corner br" aria-hidden="true">★</span>
+              </div>
             </div>
           </div>
         </div>
+        <button class="flash-arrow" id="flashNext" type="button" aria-label="下一张 next card">›</button>
       </div>
 
       <div class="flash-mark">
         <button class="btn btn-dont" id="flashDont" type="button">我不会！</button>
+        <div class="flash-mid">
+          <span class="flash-count" id="flashCount"></span>
+          <div class="flash-progress" aria-hidden="true"><i id="flashBar" style="width:0%"></i></div>
+        </div>
         <button class="btn btn-know" id="flashKnow" type="button">我会了！</button>
       </div>
-
-      <div class="flash-nav">
-        <button class="btn btn-ghost" id="flashPrev" type="button">← 上一张</button>
-        <span class="flash-count" id="flashCount"></span>
-        <button class="btn btn-gold" id="flashNext" type="button">下一张 →</button>
-      </div>
-      <div class="flash-progress" aria-hidden="true"><i id="flashBar" style="width:0%"></i></div>
       <p class="progress-line" id="bankCount"></p>
     </div>
   </section>
@@ -2022,7 +2085,22 @@ function flipFlash(){
   flashFlipped=!flashFlipped;
   $("flashInner").classList.toggle("flipped",flashFlipped);
 }
-$("flashCard").addEventListener("click",flipFlash);
+$("flashCard").addEventListener("click",function(){ if(!flashSwiped) flipFlash(); });
+/* swipe left / right on the card = next / previous, like the arrows */
+var flashTouchX=null, flashSwiped=false;
+$("flashCard").addEventListener("touchstart",function(ev){
+  flashTouchX=ev.changedTouches[0].clientX;
+},{passive:true});
+$("flashCard").addEventListener("touchend",function(ev){
+  if(flashTouchX===null) return;
+  var dx=ev.changedTouches[0].clientX-flashTouchX;
+  flashTouchX=null;
+  if(Math.abs(dx)>52){
+    flashSwiped=true;
+    gotoFlash(dx<0?1:-1);
+    setTimeout(function(){ flashSwiped=false; },350);
+  }
+},{passive:true});
 $("flashCard").addEventListener("keydown",function(ev){
   if(ev.key==="Enter"||ev.key===" "){ ev.preventDefault(); flipFlash(); }
 });
