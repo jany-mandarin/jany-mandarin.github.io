@@ -1071,7 +1071,9 @@ var WORD_RAW = [
 "加拿大|Jiānádà|Canada|Canada",
 "巴黎|Bālí|Paris|Paris",
 "旁边|pángbiān|à côté|beside, next to",
-"牌|pái|tuile (mahjong)|mahjong tile"
+"牌|pái|tuile (mahjong)|mahjong tile",
+"准备|zhǔnbèi|préparer ; prêt|to prepare ; ready",
+"二手|èrshǒu|d'occasion|second-hand"
 ];
 var WORDS = WORD_RAW.map(function(s){
   var p = s.split("|");
@@ -1080,6 +1082,33 @@ var WORDS = WORD_RAW.map(function(s){
 var BY_ZH = {};
 WORDS.forEach(function(w){ BY_ZH[w.zh] = w; });
 function W(zh){ return BY_ZH[zh]; }
+
+/* 今年学过的字 flashcards: exactly the list Jany trimmed on
+   2026-12-20 (189 words, in her order). The dictionary above keeps
+   a few extra words the three games still use （麻将、巴黎铁塔、最近…),
+   but they no longer appear as flashcards. */
+var FLASH_ZH = [
+ "乌龙茶","葡萄","茄子","公斤","荔枝","茶壶","比较","柠檬","木瓜","酪梨",
+ "凤梨","芒果","香蕉","客厅","厨房","书房","浴室","窗户","柜子","衣柜",
+ "洗衣机","洗碗机","电脑","冰箱","烤箱","阳台","上面","下面","左边","右边",
+ "前面","后面","灯","耳环","树","雪","太阳","云","脚","鼻子",
+ "眼睛","眼镜","头","耳朵","嘴巴","手指","腿","外带","内用","好久不见",
+ "老","胖","瘦","毛衣","外套","衬衫","裙子","梳子","手表","时钟",
+ "纸巾","大","小","高","矮","年轻","健康","聪明","苹果汁","甜",
+ "辣","先生","太太","小姐","恭喜","我赢了","我输了","平手","放","口袋",
+ "袋子","肚子","耳机","开胃菜","腊肠","豆子","去年","火腿","一起","什么时候",
+ "多久","怎么样","起司","地铁","超市","小笼包","臭豆腐","蓝起司","可丽饼","胡萝卜",
+ "卤肉饭","鸡排","牛排","春卷","香菜","葱","姜","蒜","酱油","床",
+ "沙滩","海边","爬山","威士忌","同事","希望","电梯","楼梯","星星","月亮",
+ "伯爵红茶","蛋黄","筷子","叉子","刀子","汤匙","娃娃","优格","感冒","派对",
+ "游戏","跳舞","礼物","家人","烟火","啤酒","中药","蓝莓","潜水","铁塔",
+ "警察","政府","政治","吵架","小鸟","万圣节","薯条","爆米花","坚果","博物馆",
+ "罗浮宫","偷","动物","项链","明信片","护照","医生","电影","卡通","主角",
+ "下雪","听音乐","故事","圣诞节","圣诞树","香槟","地毯","小矮人","市集","搬家",
+ "围巾","帽子","手套","袜子","草莓","雪人","橘子","老先生","老太太","站",
+ "坐","拿","笑","房间","打算","旁边","牌","准备","二手"
+];
+var FLASH_WORDS = FLASH_ZH.map(function(zh){ return W(zh); }).filter(Boolean);
 
 /* ================= advent: 24 curated boxes =================
    q = question (Chinese, with pinyin) · a = answer sentence
@@ -1750,14 +1779,14 @@ function saveFlashMarks(){
 }
 function flashCounts(){
   var know=0,dont=0;
-  WORDS.forEach(function(w){
+  FLASH_WORDS.forEach(function(w){
     if(flashMarks[w.zh]==="know") know++;
     else if(flashMarks[w.zh]==="dont") dont++;
   });
   return {know:know,dont:dont};
 }
 /* coming back with words still to learn: start on 我不会 */
-var flashDeck=WORDS.slice(), flashIdx=0, flashFlipped=false, flashQuery="";
+var flashDeck=FLASH_WORDS.slice(), flashIdx=0, flashFlipped=false, flashQuery="";
 var flashFilter=flashCounts().dont>0 ? "dont" : "all";
 var flashMoving=false;
 function flashWord(){ return flashDeck[flashIdx]||null; }
@@ -1770,7 +1799,7 @@ function renderFlash(){
   document.querySelectorAll("[data-flash-filter]").forEach(function(b){
     b.classList.toggle("on",b.dataset.flashFilter===flashFilter);
   });
-  $("filterCountAll").textContent=WORDS.length;
+  $("filterCountAll").textContent=FLASH_WORDS.length;
   $("filterCountDont").textContent=counts.dont;
   $("filterCountKnow").textContent=counts.know;
   var mark=w?flashMarks[w.zh]:null;
@@ -1818,7 +1847,7 @@ function renderFlash(){
 }
 function buildFlashDeck(){
   var q=flashQuery;
-  flashDeck=WORDS.filter(function(w){
+  flashDeck=FLASH_WORDS.filter(function(w){
     if(flashFilter==="know" && flashMarks[w.zh]!=="know") return false;
     if(flashFilter==="dont" && flashMarks[w.zh]!=="dont") return false;
     if(!q) return true;
@@ -2064,7 +2093,7 @@ Object.assign(PHRASE_PINYIN, {
  "瓜子":"guā zi","橘子":"jú zi","先生":"xiān sheng","太太":"tài tai","小姐":"xiǎo jiě",
  "巴黎铁塔":"bā lí tiě tǎ","政治":"zhèng zhì","老先生":"lǎo xiān sheng",
  "老太太":"lǎo tài tai","学生":"xué sheng","哥哥":"gē ge","姐姐":"jiě jie","妹妹":"mèi mei","弟弟":"dì di","因为":"yīn wèi","说得好":"shuō de hǎo","音乐":"yīn yuè","听音乐":"tīng yīn yuè",
- "中国菜":"zhōng guó cài","房间":"fáng jiān","打算":"dǎ suàn","水果":"shuǐ guǒ","加拿大":"jiā ná dà",
+ "二手":"èr shǒu","中国菜":"zhōng guó cài","房间":"fáng jiān","打算":"dǎ suàn","水果":"shuǐ guǒ","加拿大":"jiā ná dà",
  "巴黎":"bā lí","旁边":"páng biān","东南西北":"dōng nán xī běi","什么牌":"shén me pái","好吃的":"hǎo chī de",
  "不一样":"bù yí yàng","以下":"yǐ xià","不用钱":"bú yòng qián","看电影":"kàn diàn yǐng","下雪了吗":"xià xuě le ma",
  "真的":"zhēn de","假的":"jiǎ de","在哪里":"zài nǎ lǐ","去哪里":"qù nǎ lǐ","做什么工作":"zuò shén me gōng zuò",
