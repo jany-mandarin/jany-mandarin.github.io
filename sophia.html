@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="en" data-season="christmas">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Sophia Lesson Record</title>
+<script>
+  /* Seasonal theme, chosen from the visitor's date:
+     Dec 1-26 Christmas, Dec 27-Feb winter, Mar-May spring,
+     Jun-Aug summer, Sep-Nov autumn. */
+  (function () {
+    var now = new Date(), m = now.getMonth() + 1, d = now.getDate(), s;
+    if (m === 12 && d <= 26) s = "christmas";
+    else if (m === 12 || m <= 2) s = "winter";
+    else if (m <= 5) s = "spring";
+    else if (m <= 8) s = "summer";
+    else s = "autumn";
+    document.documentElement.setAttribute("data-season", s);
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,600;0,6..72,700;1,6..72,600&family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#edf3ec; --surface:#ffffff; --surface-2:#f2f7f1;
+    --ink:#22312a; --muted:#5c6f63; --line:#d3e0d2;
+    --coral:#c0392f; --coral-soft:#fbeae7; --coral-ink:#a62f26;
+    --teal:#1e6b52; --teal-soft:#e0efe4; --teal-ink:#17573f;
+    --gold:#d9a441; --shadow:0 10px 30px rgba(34,49,42,.09);
+    --foliage:#256b52; --foliage-deep:#1b513d; --ground:#ffffff;
+    --orn1:#c0392f; --orn2:#e0aa3e; --orn3:#e58aa5;
+    --bulb1:#d64541; --bulb2:#e9b44c; --bulb3:#3d9970; --bulb4:#e58aa5;
+  }
+  html[data-season="spring"]{
+    --bg:#f7f1f3; --surface-2:#faf4f6; --ink:#33272c; --muted:#75626b; --line:#e6d5dc;
+    --coral:#c65d7b; --coral-soft:#f9e8ee; --coral-ink:#a8435f;
+    --teal:#3d7a4a; --teal-soft:#e4f0e2; --teal-ink:#2f6239;
+    --foliage:#e3a4bc; --foliage-deep:#d68aa9; --ground:#f3e3ea;
+    --orn1:#ffffff; --orn2:#c65d7b; --orn3:#e9b44c;
+    --bulb1:#e58aa5; --bulb2:#f2c9d4; --bulb3:#7fb069; --bulb4:#e9b44c;
+  }
+  html[data-season="summer"]{
+    --bg:#ecf4f5; --surface-2:#f0f7f7; --ink:#20313a; --muted:#5b7078; --line:#cfe0e2;
+    --coral:#d96c3d; --coral-soft:#fcebe1; --coral-ink:#b0521f;
+    --teal:#17708a; --teal-soft:#dff0f4; --teal-ink:#115a6e;
+    --foliage:#4d9464; --foliage-deep:#3a7a50; --ground:#e6f0e4;
+    --orn1:#f2c94c; --orn2:#d95f4b; --orn3:#ffffff;
+    --bulb1:#f2c94c; --bulb2:#ef8354; --bulb3:#4fb3bf; --bulb4:#7fb069;
+  }
+  html[data-season="autumn"]{
+    --bg:#f5f0e8; --surface-2:#f8f3ec; --ink:#352b20; --muted:#776855; --line:#e2d5c2;
+    --coral:#b3541e; --coral-soft:#f7e8da; --coral-ink:#96450f;
+    --teal:#5f7031; --teal-soft:#ebefdb; --teal-ink:#4b5a24;
+    --foliage:#d98a3d; --foliage-deep:#bd6f2a; --ground:#efe2cf;
+    --orn1:#e0aa3e; --orn2:#a64b2a; --orn3:#f3e3cf;
+    --bulb1:#d98a3d; --bulb2:#b3541e; --bulb3:#e0aa3e; --bulb4:#8a9a5b;
+  }
+  html[data-season="winter"]{
+    --bg:#edf1f6; --surface-2:#f1f5f9; --ink:#24303e; --muted:#5f7182; --line:#d2dce8;
+    --coral:#a63d50; --coral-soft:#f7e7ea; --coral-ink:#8c3043;
+    --teal:#2f6272; --teal-soft:#e0edf1; --teal-ink:#244e5c;
+    --foliage:#2f6257; --foliage-deep:#234c44; --ground:#ffffff;
+    --orn1:#dbe7f2; --orn2:#7fb0d6; --orn3:#b0526b;
+    --bulb1:#7fb0d6; --bulb2:#dbe7f2; --bulb3:#b0526b; --bulb4:#e9b44c;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0e1a15; --surface:#17251e; --surface-2:#1d2f26;
+      --ink:#eef5f0; --muted:#a9bfae; --line:#2c4236;
+      --coral:#ff9a8a; --coral-soft:#3a2422; --coral-ink:#ffb3a8;
+      --teal:#57c7a5; --teal-soft:#17332a; --teal-ink:#93ddc2;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+      --foliage:#2e7d5f; --foliage-deep:#22604a; --ground:#2c4236;
+    }
+    html[data-season="spring"]{
+      --bg:#1d1418; --surface:#2a1d23; --surface-2:#33242c; --ink:#f7eef2; --muted:#c4a9b4; --line:#453039;
+      --coral:#ef9db6; --coral-soft:#3d2530; --coral-ink:#f7bccf;
+      --teal:#8fce9b; --teal-soft:#22392a; --teal-ink:#b5e3c0;
+      --foliage:#c97e9c; --foliage-deep:#b06384; --ground:#3d2c35;
+    }
+    html[data-season="summer"]{
+      --bg:#0f1c20; --surface:#182a2f; --surface-2:#1e343a; --ink:#eef6f7; --muted:#a5bfc4; --line:#2c454c;
+      --coral:#f2a173; --coral-soft:#3d2a1e; --coral-ink:#f8c09c;
+      --teal:#5fc3d6; --teal-soft:#17333c; --teal-ink:#9adcea;
+      --foliage:#3f8260; --foliage-deep:#30684b; --ground:#2c454c;
+    }
+    html[data-season="autumn"]{
+      --bg:#1e1710; --surface:#2c2117; --surface-2:#362a1e; --ink:#f7f0e6; --muted:#c9b49c; --line:#4a3a29;
+      --coral:#ef9d5f; --coral-soft:#3d2a1a; --coral-ink:#f8bf8f;
+      --teal:#b3c47e; --teal-soft:#2e351f; --teal-ink:#d2e0a6;
+      --foliage:#c67c34; --foliage-deep:#a86428; --ground:#453723;
+    }
+    html[data-season="winter"]{
+      --bg:#111927; --surface:#1b2637; --surface-2:#223044; --ink:#eef3f9; --muted:#a9bccd; --line:#31445c;
+      --coral:#ef9db0; --coral-soft:#3a2530; --coral-ink:#f7bcc9;
+      --teal:#7fc4d6; --teal-soft:#1c3442; --teal-ink:#a9dcea;
+      --foliage:#35705f; --foliage-deep:#28594c; --ground:#31445c;
+    }
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;
+    line-height:1.6; position:relative; overflow-x:hidden;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  .wrap{max-width:780px;margin:0 auto;padding:78px 18px 56px;position:relative;z-index:1}
+  @media (max-width:620px){ .wrap{padding-top:62px} }
+
+  /* ---------- seasonal decorations ---------- */
+  .garland{
+    position:absolute;top:0;left:0;right:0;height:82px;
+    overflow:hidden;pointer-events:none;z-index:2;
+  }
+  .garland svg{width:100%;height:100%;display:block}
+  .garland .wire{fill:none;stroke:var(--foliage-deep);stroke-width:2.5;stroke-linecap:round;opacity:.75}
+  .garland .socket{stroke:var(--foliage-deep);stroke-width:2;opacity:.75}
+  .garland .bulb{fill:currentColor;filter:drop-shadow(0 0 7px currentColor);animation:twinkle 2.6s ease-in-out infinite}
+  .garland .b1{color:var(--bulb1)} .garland .b2{color:var(--bulb2)}
+  .garland .b3{color:var(--bulb3)} .garland .b4{color:var(--bulb4)}
+  @keyframes twinkle{0%,100%{opacity:1}50%{opacity:.45}}
+  #seasonFx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+  @media (prefers-reduced-motion: reduce){
+    .garland .bulb{animation:none}
+  }
+
+  header{padding:6px 2px 22px;display:flex;align-items:center;gap:18px}
+  .header-text{flex:1 1 auto;min-width:0}
+  .greeting{
+    display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;
+    background:var(--coral-soft);color:var(--coral-ink);
+    border:1px solid var(--line);border-radius:999px;padding:5px 14px 5px 11px;
+    font-family:"Newsreader",Georgia,serif;font-style:italic;font-weight:600;font-size:1.02rem;
+    white-space:nowrap;
+  }
+  @media (max-width:620px){ .greeting{font-size:.94rem;padding:4px 12px 4px 10px} }
+  .greeting .g-dot{
+    width:10px;height:10px;border-radius:50%;flex:0 0 auto;
+    background:var(--coral);box-shadow:0 0 0 3px var(--surface),0 0 8px var(--coral);
+  }
+  .hello{margin:0 0 4px;color:var(--muted);font-weight:600}
+  h1{
+    font-family:"Newsreader",Georgia,serif;font-weight:700;
+    font-size:clamp(2rem,6.5vw,3.1rem);line-height:1.15;margin:0;
+  }
+  h1 .name{color:var(--coral-ink)}
+  .sub{margin:10px 0 0;color:var(--muted);max-width:34em;font-size:1.05rem}
+  .wish{margin:6px 0 0;color:var(--teal-ink);font-weight:600}
+
+  .tree{flex:0 0 auto;width:clamp(104px,26vw,196px)}
+  .tree svg{width:100%;height:auto;display:block}
+  .tree .foliage{fill:var(--foliage)}
+  .tree .foliage.deep{fill:var(--foliage-deep)}
+  .tree .trunk{fill:#8a5a3b}
+  .tree .ground{fill:var(--ground)}
+  .tree .orn1{fill:var(--orn1)} .tree .orn2{fill:var(--orn2)} .tree .orn3{fill:var(--orn3)}
+  .tree .orn-shine{fill:#ffffff;opacity:.75}
+  .tree .star{fill:var(--gold)}
+  .tree .tree-garland{fill:none;stroke:var(--gold);stroke-width:3;stroke-linecap:round;stroke-dasharray:.1 9;opacity:.95}
+  .tree .snow-cap{fill:#ffffff;opacity:.9}
+  .tree .gift-a{fill:var(--coral)} .tree .gift-b{fill:var(--teal)}
+  .tree .ribbon{fill:var(--gold)}
+  html:not([data-season="christmas"]) .tree .star,
+  html:not([data-season="christmas"]) .tree .gift,
+  html:not([data-season="christmas"]) .tree .tree-garland{display:none}
+  html[data-season="spring"] .tree .snow-cap,
+  html[data-season="summer"] .tree .snow-cap,
+  html[data-season="autumn"] .tree .snow-cap{display:none}
+
+  /* ---------- summary ---------- */
+  .summary{display:grid;grid-template-columns:1.25fr 1fr;gap:16px}
+  @media (max-width:620px){ .summary{grid-template-columns:1fr} }
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:22px;
+    padding:22px;box-shadow:var(--shadow);
+  }
+  .card .label{margin:0;color:var(--muted);font-weight:700;font-size:.95rem}
+  .big-row{display:flex;align-items:baseline;gap:10px;margin:6px 0 2px;flex-wrap:wrap}
+  .big{font-family:"Newsreader",Georgia,serif;font-size:4.2rem;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+  .card.total .big{color:var(--coral-ink)}
+  .card.left .big{color:var(--teal-ink)}
+  .big-unit{font-size:1.15rem;font-weight:700}
+  .card p.note{margin:8px 0 0;color:var(--muted)}
+
+  .split{margin-top:16px}
+  .split-bar{display:flex;height:14px;border-radius:999px;overflow:hidden;background:var(--surface-2)}
+  .split-bar .preply{width:66.7%;background:var(--coral)}
+  .split-bar .after{width:33.3%;background:var(--teal)}
+  .split-legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:.95rem;font-weight:600}
+  .split-legend span{display:inline-flex;align-items:center;gap:7px}
+  .swatch{width:12px;height:12px;border-radius:4px;flex:0 0 auto}
+  .swatch.coral{background:var(--coral)} .swatch.teal{background:var(--teal)}
+
+  .dots{display:flex;gap:8px;margin:14px 0 4px;flex-wrap:wrap}
+  .dot{
+    width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
+    font-size:.85rem;font-weight:800;font-variant-numeric:tabular-nums;
+    border:2px dashed var(--line);color:var(--muted);background:var(--surface-2);
+  }
+  .dot.done{border-style:solid;border-color:var(--teal);background:var(--teal);color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.45)}
+
+  .math{
+    margin-top:16px;background:var(--surface);border:1px solid var(--line);
+    border-radius:18px;padding:14px 20px;box-shadow:var(--shadow);
+    display:flex;flex-wrap:wrap;gap:6px 26px;font-weight:600;
+  }
+  .math span{white-space:nowrap}
+  .math strong{font-variant-numeric:tabular-nums}
+
+  /* ---------- booking ---------- */
+  .booking{
+    background:var(--surface);border:1px solid var(--line);border-radius:22px;
+    box-shadow:var(--shadow);overflow:hidden;
+  }
+  .booking .calendly-inline-widget{width:100%;min-width:0;height:700px}
+  .booking-fallback{margin:12px 2px 0;color:var(--muted)}
+  .booking-fallback a{color:var(--teal-ink);font-weight:700}
+
+  /* ---------- history ---------- */
+  section{margin-top:40px}
+  h2{
+    font-family:"Newsreader",Georgia,serif;font-size:clamp(1.5rem,4.5vw,1.9rem);
+    font-weight:700;margin:0 0 6px;line-height:1.25;
+  }
+  .sec-sub{margin:0 0 18px;color:var(--muted);max-width:38em}
+
+  .pack{
+    background:var(--surface);border:1px solid var(--line);border-radius:22px;
+    box-shadow:var(--shadow);overflow:hidden;margin-bottom:16px;
+  }
+  .pack-head{
+    display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;
+    padding:16px 22px 13px;background:var(--surface-2);border-bottom:1px solid var(--line);
+  }
+  .pack.current .pack-head{background:var(--teal-soft)}
+  .pack-head h3{margin:0;font-size:1.15rem;font-weight:800}
+  .pack.current .pack-head h3{color:var(--teal-ink)}
+  .pack-head .paid{color:var(--muted);font-weight:600;font-size:.95rem}
+  .pack-head .status{margin-left:auto;font-weight:800;font-size:.92rem;color:var(--muted);white-space:nowrap}
+  .pack.current .pack-head .status{color:var(--teal-ink)}
+  @media (max-width:520px){ .pack-head .status{margin-left:0} }
+
+  ol.lessons{list-style:none;margin:0;padding:6px 14px 10px}
+  ol.lessons li{
+    display:flex;gap:13px;align-items:center;
+    padding:10px 8px;border-bottom:1px solid var(--line);
+  }
+  ol.lessons li:last-child{border-bottom:none}
+  .no{
+    flex:0 0 auto;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
+    font-weight:800;font-size:.88rem;font-variant-numeric:tabular-nums;
+    border:2px dashed var(--line);color:var(--muted);background:var(--surface-2);
+  }
+  li.done .no{border-style:solid;border-color:var(--coral);background:var(--coral);color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.4)}
+  .pack.current li.done .no{border-color:var(--teal);background:var(--teal)}
+  .lesson-main{min-width:0}
+  .lesson-title{font-weight:800}
+  .lesson-date{color:var(--muted);font-variant-numeric:tabular-nums}
+  .lesson-note{color:var(--muted);font-size:.94rem;line-height:1.5}
+  li.todo .lesson-title{color:var(--muted)}
+
+  footer{margin-top:42px;color:var(--muted);text-align:center}
+  footer p{margin:4px 0}
+</style>
+</head>
+<body>
+
+<div class="garland" aria-hidden="true">
+  <svg id="garlandSvg" viewBox="0 0 1200 82" preserveAspectRatio="xMidYMin slice">
+    <path class="wire" d="M-10 6 Q 195 78 400 6 Q 600 78 800 6 Q 1005 78 1210 6"></path>
+  </svg>
+</div>
+<canvas id="seasonFx" aria-hidden="true"></canvas>
+
+<div class="wrap">
+
+  <!--
+    Sophia 的上課紀錄（英文版，沒有錄影）
+    Preply 42 堂 + 後來 21 堂 = 總共 63 堂。
+    後來付了五輪、每輪 5 堂（共 25 堂），已用 21 堂，還剩 4 堂。
+    目前是第五輪（2026/11/23 付），已上 1 堂（波士頓時間 2026/12/03 20:30，累計第 63 堂），剩 4 堂。
+    她住波士頓，頁面上的上課日期時間都是波士頓時間（America/New_York），由台灣行事曆時間換算；Calendly 也帶 timezone=America/New_York。
+    2025/11/24 20:00（波士頓時間；台灣 11/25）她忘記上課，說還是算錢，所以算一堂（累計第 44 堂）。
+    2026/05/18 08:30（波士頓時間）只有一次（累計第 53 堂）。
+    紀錄由最新列到最舊：目前這輪在最上面，已上的課由新到舊，
+    還沒用的課排在目前這輪已上課的下面。
+    之後上完一堂課，記得同時改：總堂數、還剩堂數、目前這輪的圓點，
+    並把那堂「not used yet」改成日期、移到目前這輪的最上面。
+    季節氛圍會依打開頁面的日期自動換：12/1-12/26 聖誕節、
+    12/27-2 月冬天、3-5 月春天、6-8 月夏天、9-11 月秋天，
+    顏色、祝福、樹和飄落效果（雪／花瓣／落葉）都會跟著換，不用手動改。
+  -->
+
+  <header>
+    <div class="header-text">
+      <p class="greeting"><span class="g-dot" aria-hidden="true"></span><span id="seasonGreeting">Merry Christmas, Sophia</span></p>
+      <p class="hello">Mandarin lessons with Jany</p>
+      <h1><span class="name">Sophia&rsquo;s</span> lesson record</h1>
+      <p class="sub">A simple record of our lessons together. Thank you for learning with me, Sophia.</p>
+      <p class="wish" id="seasonWish">Wishing you a warm and restful holiday.</p>
+    </div>
+    <div class="tree" aria-hidden="true">
+      <svg viewBox="0 0 220 262">
+        <ellipse class="ground" cx="110" cy="244" rx="92" ry="14"></ellipse>
+        <rect class="trunk" x="100" y="208" width="20" height="30" rx="4"></rect>
+        <path class="foliage deep" d="M110 108 C 88 140, 52 176, 26 208 C 52 220, 168 220, 194 208 C 168 176, 132 140, 110 108 Z"></path>
+        <path class="foliage" d="M110 72 C 92 100, 62 132, 42 158 C 66 169, 154 169, 178 158 C 158 132, 128 100, 110 72 Z"></path>
+        <path class="foliage deep" d="M110 34 C 96 58, 74 84, 60 104 C 80 113, 140 113, 160 104 C 146 84, 124 58, 110 34 Z"></path>
+        <path class="snow-cap" d="M60 104 C 80 113, 140 113, 160 104 C 150 110, 70 110, 60 104 Z"></path>
+        <path class="snow-cap" d="M42 158 C 66 169, 154 169, 178 158 C 164 166, 56 166, 42 158 Z"></path>
+        <path class="tree-garland" d="M76 92 Q 110 108 144 92"></path>
+        <path class="tree-garland" d="M58 142 Q 110 162 162 142"></path>
+        <path class="tree-garland" d="M42 196 Q 110 218 178 196"></path>
+        <g>
+          <circle class="orn1" cx="96" cy="84" r="6.5"></circle><circle class="orn-shine" cx="94" cy="82" r="2"></circle>
+          <circle class="orn2" cx="126" cy="96" r="6"></circle><circle class="orn-shine" cx="124" cy="94" r="1.8"></circle>
+          <circle class="orn3" cx="82" cy="132" r="7"></circle><circle class="orn-shine" cx="80" cy="130" r="2.1"></circle>
+          <circle class="orn1" cx="118" cy="124" r="6"></circle><circle class="orn-shine" cx="116" cy="122" r="1.8"></circle>
+          <circle class="orn2" cx="146" cy="142" r="6.5"></circle><circle class="orn-shine" cx="144" cy="140" r="2"></circle>
+          <circle class="orn3" cx="66" cy="184" r="7"></circle><circle class="orn-shine" cx="64" cy="182" r="2.1"></circle>
+          <circle class="orn2" cx="104" cy="172" r="6.5"></circle><circle class="orn-shine" cx="102" cy="170" r="2"></circle>
+          <circle class="orn1" cx="140" cy="190" r="7"></circle><circle class="orn-shine" cx="138" cy="188" r="2.1"></circle>
+          <circle class="orn3" cx="168" cy="176" r="6"></circle><circle class="orn-shine" cx="166" cy="174" r="1.8"></circle>
+          <circle class="orn1" cx="88" cy="204" r="6"></circle><circle class="orn-shine" cx="86" cy="202" r="1.8"></circle>
+        </g>
+        <polygon class="star" points="110,6 115,20 130,20 118,29 122,43 110,35 98,43 102,29 90,20 105,20"></polygon>
+        <g class="gift">
+          <rect class="gift-a" x="38" y="220" width="34" height="24" rx="3"></rect>
+          <rect class="ribbon" x="52" y="220" width="6" height="24"></rect>
+          <rect class="ribbon" x="38" y="229" width="34" height="5"></rect>
+          <rect class="gift-b" x="150" y="224" width="28" height="20" rx="3"></rect>
+          <rect class="ribbon" x="161" y="224" width="6" height="20"></rect>
+          <rect class="ribbon" x="150" y="232" width="28" height="5"></rect>
+        </g>
+      </svg>
+    </div>
+  </header>
+
+  <div class="summary">
+    <article class="card total">
+      <p class="label">Lessons together so far</p>
+      <div class="big-row"><span class="big">63</span><span class="big-unit">lessons</span></div>
+      <p class="note">That is a lot of Mandarin. Well done!</p>
+      <div class="split">
+        <div class="split-bar" role="img" aria-label="42 lessons on Preply, then 21 more lessons after Preply">
+          <div class="preply"></div>
+          <div class="after"></div>
+        </div>
+        <div class="split-legend">
+          <span><span class="swatch coral" aria-hidden="true"></span>42 lessons on Preply</span>
+          <span><span class="swatch teal" aria-hidden="true"></span>21 lessons after Preply</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="card left">
+      <p class="label">Lessons remaining</p>
+      <div class="big-row"><span class="big">4</span><span class="big-unit">lessons left</span></div>
+      <p class="note">Current pack (pack 5): 1 of 5 lessons used.</p>
+      <div class="dots" role="img" aria-label="Pack 5 progress: 1 of 5 lessons used, 4 remaining">
+        <span class="dot done" aria-hidden="true">1</span>
+        <span class="dot" aria-hidden="true">2</span>
+        <span class="dot" aria-hidden="true">3</span>
+        <span class="dot" aria-hidden="true">4</span>
+        <span class="dot" aria-hidden="true">5</span>
+      </div>
+    </article>
+  </div>
+
+  <div class="math" aria-label="How the numbers work">
+    <span>42 + 21 = <strong>63 lessons in total</strong></span>
+    <span>25 paid &minus; 21 used = <strong>4 lessons left</strong></span>
+  </div>
+
+  <section>
+    <h2>Book your next lesson</h2>
+    <p class="sec-sub">Pick a time that works for you. Times are shown in Boston time (America/New_York).</p>
+    <div class="booking">
+      <!-- Calendly inline widget begin -->
+      <div class="calendly-inline-widget" data-url="https://calendly.com/janywu/chinese-class-with-jany?timezone=America%2FNew_York"></div>
+      <!-- Calendly inline widget end -->
+    </div>
+    <p class="booking-fallback">Calendar not loading? <a href="https://calendly.com/janywu/chinese-class-with-jany?timezone=America%2FNew_York" target="_blank" rel="noopener">Open Calendly to book</a>.</p>
+  </section>
+
+  <section>
+    <h2>Lesson history</h2>
+    <p class="sec-sub">Newest first. All dates and times are in Boston time (America/New_York). After Preply, each pack is 5 lessons. The lesson numbers continue from Preply, so the oldest lesson at the bottom is lesson 43.</p>
+
+    <article class="pack current">
+      <div class="pack-head">
+        <h3>Pack 5 &middot; current pack</h3>
+        <span class="paid">Paid November 23, 2026</span>
+        <span class="status">1 of 5 used &middot; 4 left</span>
+      </div>
+      <ol class="lessons">
+        <li class="done"><span class="no">63</span><div class="lesson-main"><span class="lesson-title">Lesson 63</span> <span class="lesson-date">&middot; December 3, 2026 at 8:30 PM Boston time</span></div></li>
+        <li class="todo"><span class="no">64</span><div class="lesson-main"><span class="lesson-title">Lesson 64</span> <span class="lesson-date">&middot; not used yet</span></div></li>
+        <li class="todo"><span class="no">65</span><div class="lesson-main"><span class="lesson-title">Lesson 65</span> <span class="lesson-date">&middot; not used yet</span></div></li>
+        <li class="todo"><span class="no">66</span><div class="lesson-main"><span class="lesson-title">Lesson 66</span> <span class="lesson-date">&middot; not used yet</span></div></li>
+        <li class="todo"><span class="no">67</span><div class="lesson-main"><span class="lesson-title">Lesson 67</span> <span class="lesson-date">&middot; not used yet</span></div></li>
+      </ol>
+    </article>
+
+    <article class="pack">
+      <div class="pack-head">
+        <h3>Pack 4</h3>
+        <span class="paid">Paid July 20, 2026</span>
+        <span class="status">5 of 5 used</span>
+      </div>
+      <ol class="lessons">
+        <li class="done"><span class="no">62</span><div class="lesson-main"><span class="lesson-title">Lesson 62</span> <span class="lesson-date">&middot; November 18, 2026 at 7:30 PM Boston time</span></div></li>
+        <li class="done"><span class="no">61</span><div class="lesson-main"><span class="lesson-title">Lesson 61</span> <span class="lesson-date">&middot; November 9, 2026 at 7:30 PM Boston time</span></div></li>
+        <li class="done"><span class="no">60</span><div class="lesson-main"><span class="lesson-title">Lesson 60</span> <span class="lesson-date">&middot; August 13, 2026 at 9:00 PM Boston time</span></div></li>
+        <li class="done"><span class="no">59</span><div class="lesson-main"><span class="lesson-title">Lesson 59</span> <span class="lesson-date">&middot; August 10, 2026 at 8:30 AM Boston time</span></div></li>
+        <li class="done"><span class="no">58</span><div class="lesson-main"><span class="lesson-title">Lesson 58</span> <span class="lesson-date">&middot; July 27, 2026 at 8:30 AM Boston time</span></div></li>
+      </ol>
+    </article>
+
+    <article class="pack">
+      <div class="pack-head">
+        <h3>Pack 3</h3>
+        <span class="paid">Paid March 31, 2026</span>
+        <span class="status">5 of 5 used</span>
+      </div>
+      <ol class="lessons">
+        <li class="done"><span class="no">57</span><div class="lesson-main"><span class="lesson-title">Lesson 57</span> <span class="lesson-date">&middot; July 20, 2026 at 8:30 AM Boston time</span></div></li>
+        <li class="done"><span class="no">56</span><div class="lesson-main"><span class="lesson-title">Lesson 56</span> <span class="lesson-date">&middot; July 6, 2026 at 8:30 AM Boston time</span></div></li>
+        <li class="done"><span class="no">55</span><div class="lesson-main"><span class="lesson-title">Lesson 55</span> <span class="lesson-date">&middot; June 29, 2026 at 8:30 AM Boston time</span></div></li>
+        <li class="done"><span class="no">54</span><div class="lesson-main"><span class="lesson-title">Lesson 54</span> <span class="lesson-date">&middot; June 5, 2026 at 8:30 AM Boston time</span></div></li>
+        <li class="done"><span class="no">53</span><div class="lesson-main"><span class="lesson-title">Lesson 53</span> <span class="lesson-date">&middot; May 18, 2026 at 8:30 AM Boston time</span></div></li>
+      </ol>
+    </article>
+
+    <article class="pack">
+      <div class="pack-head">
+        <h3>Pack 2</h3>
+        <span class="paid">Paid January 19, 2026</span>
+        <span class="status">5 of 5 used</span>
+      </div>
+      <ol class="lessons">
+        <li class="done"><span class="no">52</span><div class="lesson-main"><span class="lesson-title">Lesson 52</span> <span class="lesson-date">&middot; March 27, 2026 at 7:30 AM Boston time</span></div></li>
+        <li class="done"><span class="no">51</span><div class="lesson-main"><span class="lesson-title">Lesson 51</span> <span class="lesson-date">&middot; March 22, 2026 at 8:30 PM Boston time</span></div></li>
+        <li class="done"><span class="no">50</span><div class="lesson-main"><span class="lesson-title">Lesson 50</span> <span class="lesson-date">&middot; March 15, 2026 at 9:30 PM Boston time</span></div></li>
+        <li class="done"><span class="no">49</span><div class="lesson-main"><span class="lesson-title">Lesson 49</span> <span class="lesson-date">&middot; February 18, 2026 at 8:30 PM Boston time</span></div></li>
+        <li class="done"><span class="no">48</span><div class="lesson-main"><span class="lesson-title">Lesson 48</span> <span class="lesson-date">&middot; January 25, 2026 at 8:00 PM Boston time</span></div></li>
+      </ol>
+    </article>
+
+    <article class="pack">
+      <div class="pack-head">
+        <h3>Pack 1</h3>
+        <span class="paid">Paid November 17, 2025</span>
+        <span class="status">5 of 5 used</span>
+      </div>
+      <ol class="lessons">
+        <li class="done"><span class="no">47</span><div class="lesson-main"><span class="lesson-title">Lesson 47</span> <span class="lesson-date">&middot; January 19, 2026 at 7:30 AM Boston time</span></div></li>
+        <li class="done"><span class="no">46</span><div class="lesson-main"><span class="lesson-title">Lesson 46</span> <span class="lesson-date">&middot; January 7, 2026 at 7:30 PM Boston time</span></div></li>
+        <li class="done"><span class="no">45</span><div class="lesson-main"><span class="lesson-title">Lesson 45</span> <span class="lesson-date">&middot; December 4, 2025 at 8:00 PM Boston time</span></div></li>
+        <li class="done"><span class="no">44</span><div class="lesson-main"><span class="lesson-title">Lesson 44</span> <span class="lesson-date">&middot; November 24, 2025 at 8:00 PM Boston time</span><div class="lesson-note">This lesson was missed, and you kindly said it should still count, so I counted it here.</div></div></li>
+        <li class="done"><span class="no">43</span><div class="lesson-main"><span class="lesson-title">Lesson 43</span> <span class="lesson-date">&middot; November 18, 2025 at 8:00 PM Boston time</span></div></li>
+      </ol>
+    </article>
+  </section>
+
+  <footer>
+    <p>Questions? Please message Jany.</p>
+  </footer>
+</div>
+
+<script>
+  (function () {
+    var season = document.documentElement.getAttribute("data-season") || "christmas";
+    var now = new Date();
+
+    /* ----- seasonal greeting (simple English) ----- */
+    var greetings = {
+      christmas: ["Merry Christmas, Sophia", "Wishing you a warm and restful holiday."],
+      winter: ["Warm winter wishes, Sophia", "Stay warm and take good care."],
+      spring: ["Happy spring, Sophia", "Wishing you a bright and gentle spring."],
+      summer: ["Happy summer, Sophia", "Wishing you sunny days and good rest."],
+      autumn: ["Happy autumn, Sophia", "Wishing you a cozy and colorful autumn."]
+    };
+    if (now.getMonth() === 0 && now.getDate() <= 15) {
+      greetings.winter = ["Happy New Year, Sophia", "Wishing you a happy and healthy new year."];
+    }
+    var g = greetings[season] || greetings.christmas;
+    document.getElementById("seasonGreeting").textContent = g[0];
+    document.getElementById("seasonWish").textContent = g[1];
+
+    /* ----- string lights along the garland wire ----- */
+    var svg = document.getElementById("garlandSvg");
+    var NS = "http://www.w3.org/2000/svg";
+    var swags = [
+      { x0: -10, y0: 6, cx: 195, cy: 78, x1: 400, y1: 6 },
+      { x0: 400, y0: 6, cx: 600, cy: 78, x1: 800, y1: 6 },
+      { x0: 800, y0: 6, cx: 1005, cy: 78, x1: 1210, y1: 6 }
+    ];
+    var n = 0;
+    swags.forEach(function (s) {
+      for (var t = 0.07; t < 0.95; t += 0.115) {
+        var u = 1 - t;
+        var x = u * u * s.x0 + 2 * u * t * s.cx + t * t * s.x1;
+        var y = u * u * s.y0 + 2 * u * t * s.cy + t * t * s.y1;
+        var socket = document.createElementNS(NS, "line");
+        socket.setAttribute("x1", x); socket.setAttribute("y1", y);
+        socket.setAttribute("x2", x); socket.setAttribute("y2", y + 8);
+        socket.setAttribute("class", "socket");
+        svg.appendChild(socket);
+        var bulb = document.createElementNS(NS, "circle");
+        bulb.setAttribute("cx", x); bulb.setAttribute("cy", y + 15);
+        bulb.setAttribute("r", 7);
+        bulb.setAttribute("class", "bulb b" + ((n % 4) + 1));
+        bulb.style.animationDelay = ((n * 0.37) % 2.6) + "s";
+        svg.appendChild(bulb);
+        n++;
+      }
+    });
+
+    /* ----- gentle falling snow / petals / leaves ----- */
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var canvas = document.getElementById("seasonFx");
+    var ctx = canvas.getContext("2d");
+    var palettes = {
+      christmas: ["rgba(255,255,255,", "rgba(255,255,255,", "rgba(233,180,76,"],
+      winter: ["rgba(255,255,255,", "rgba(219,231,242,"],
+      spring: ["rgba(242,180,200,", "rgba(233,150,178,", "rgba(255,255,255,"],
+      summer: ["rgba(242,201,76,", "rgba(255,255,255,", "rgba(150,210,200,"],
+      autumn: ["rgba(217,138,61,", "rgba(179,84,30,", "rgba(224,170,62,"]
+    };
+    var colors = palettes[season] || palettes.christmas;
+    var leafy = season === "spring" || season === "autumn";
+    var W, H, parts = [];
+    function resize() {
+      W = canvas.width = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+    }
+    function make(seedTop) {
+      return {
+        x: Math.random() * W,
+        y: seedTop ? Math.random() * H : -12,
+        r: leafy ? 3.5 + Math.random() * 3.5 : 1.2 + Math.random() * 2.4,
+        vy: 0.35 + Math.random() * 0.75,
+        sway: Math.random() * Math.PI * 2,
+        swaySpeed: 0.004 + Math.random() * 0.01,
+        rot: Math.random() * Math.PI,
+        rotSpeed: (Math.random() - 0.5) * 0.02,
+        alpha: 0.35 + Math.random() * 0.5,
+        color: colors[Math.floor(Math.random() * colors.length)]
+      };
+    }
+    resize();
+    var count = Math.min(64, Math.max(28, Math.floor(W / 18)));
+    for (var i = 0; i < count; i++) parts.push(make(true));
+    window.addEventListener("resize", resize);
+    function tick() {
+      if (!document.hidden) {
+        ctx.clearRect(0, 0, W, H);
+        parts.forEach(function (p, idx) {
+          p.y += p.vy;
+          p.sway += p.swaySpeed;
+          p.rot += p.rotSpeed;
+          var x = p.x + Math.sin(p.sway) * 22;
+          ctx.fillStyle = p.color + p.alpha + ")";
+          ctx.beginPath();
+          if (leafy) {
+            ctx.ellipse(x, p.y, p.r, p.r * 0.55, p.rot, 0, Math.PI * 2);
+          } else {
+            ctx.arc(x, p.y, p.r, 0, Math.PI * 2);
+          }
+          ctx.fill();
+          if (p.y > H + 14) parts[idx] = make(false);
+        });
+      }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  })();
+</script>
+<script src="https://assets.calendly.com/assets/external/widget.js" async></script>
+</body>
+</html>

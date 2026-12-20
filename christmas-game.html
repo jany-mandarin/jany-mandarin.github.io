@@ -1,0 +1,2389 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>Margot Léni 圣诞游戏 Shèngdàn yóuxì — Christmas Games</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@700;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pine:#0c2a21; --pine2:#12382c; --pine3:#1a4a38;
+  --cream:#fff8ec; --cream2:#fdf0d8; --ink:#26312b; --muted:#6b7a70;
+  --red:#c63b3b; --red-d:#9e2b2b; --gold:#e9b44c; --gold-d:#c98f1f;
+  --margot:#d64550; --leni:#1f9d8a;
+  --line:#e8dcc4;
+  --radius:20px;
+  --shadow:0 14px 34px rgba(0,0,0,.32);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:
+    radial-gradient(1100px 520px at 85% -80px, rgba(233,180,76,.20), transparent 60%),
+    radial-gradient(900px 600px at -10% 240px, rgba(31,157,138,.18), transparent 55%),
+    linear-gradient(180deg,#0a241c 0%, var(--pine) 340px, #0e3126 100%);
+  color:var(--cream);
+  font-family:"Nunito","Noto Sans SC",system-ui,sans-serif;
+  padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  min-height:100vh;
+}
+button{font:inherit;cursor:pointer;min-height:44px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.zh{font-family:"Noto Serif SC","Noto Sans SC",serif}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+#snow i{position:absolute;top:-14px;border-radius:50%;background:#fff;opacity:.75;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(108vh) translateX(38px)}}
+@media (prefers-reduced-motion:reduce){#snow{display:none}*{animation-duration:.001s!important;transition-duration:.001s!important}}
+.wrap{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:18px 18px 70px}
+
+/* ---------- scoreboard ---------- */
+.scorebar{
+  display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:stretch;
+  background:rgba(10,36,28,.92);
+  border:1px solid rgba(233,180,76,.45);border-radius:18px;padding:7px 9px;
+}
+.player{border-radius:13px;padding:5px 12px;background:rgba(255,248,236,.07);border:2px solid transparent;transition:.25s;min-width:0}
+.player.active{border-color:var(--gold);background:rgba(255,248,236,.13)}
+.player .who{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-weight:900;font-size:clamp(16px,2.4vw,21px);line-height:1.55;letter-spacing:.01em}
+.dot{width:14px;height:14px;border-radius:50%;flex:none;box-shadow:inset -3px -4px 0 rgba(0,0,0,.22),0 0 0 3px rgba(255,255,255,.14)}
+.dot.m{background:var(--margot)} .dot.l{background:var(--leni)}
+.player .pts{font-size:clamp(23px,3.6vw,32px);font-weight:900;line-height:1;margin:2px 0;display:flex;align-items:baseline;gap:8px}
+.player.right .pts{justify-content:flex-end}
+.player .pts small{font-size:15px;font-weight:800;color:#d9c9a3}
+.orn-row{display:flex;flex-wrap:wrap;gap:3px;min-height:12px;margin-top:4px}
+.orn-row i{width:8px;height:8px;border-radius:50%;box-shadow:inset -2px -2px 0 rgba(0,0,0,.25)}
+.player.right{text-align:right}.player.right .who{justify-content:flex-end}.player.right .orn-row{justify-content:flex-end}
+.vs{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0 4px;text-align:center}
+.vs .star{color:var(--gold);font-size:18px;line-height:1}
+.vs .turn{font-size:13px;line-height:1.5;font-weight:800;color:#f3e2b8;white-space:normal;max-width:118px}
+.vs .turn b{color:#fff}
+
+/* ---------- hero ---------- */
+.hero{display:grid;grid-template-columns:1.35fr .65fr;gap:22px;align-items:center;padding:34px 4px 8px}
+.hero h1{margin:0;font-size:clamp(38px,6.4vw,68px);line-height:1.14;font-weight:900}
+.hero h1 .gold{color:var(--gold)} .hero h1 .red{color:#ff8f8f}
+.hero p{font-size:clamp(17px,2.4vw,21px);line-height:1.65;color:#e9dfc9;max-width:36em;margin:14px 0 0}
+.hero p .fr{color:#bcd6c9;font-size:.92em}
+.plan{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.plan span{background:rgba(255,248,236,.1);border:1px solid rgba(233,180,76,.4);border-radius:999px;padding:7px 14px;font-weight:800;font-size:15px}
+.plan b{color:var(--gold)}
+.hero-art{display:flex;justify-content:center}
+.gnome{width:min(240px,58vw);filter:drop-shadow(0 16px 22px rgba(0,0,0,.35))}
+
+/* ---------- controls / tabs ---------- */
+.controls{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin:22px 0 14px}
+.ctl-label{font-weight:900;color:#f3e2b8;font-size:15px;margin-right:2px}
+.pill{border:2px solid rgba(255,248,236,.35);background:transparent;color:var(--cream);border-radius:999px;padding:8px 16px;font-weight:900;font-size:16px;transition:.15s}
+.pill:hover{border-color:var(--gold)}
+.pill.on{background:var(--gold);border-color:var(--gold);color:#3a2a08}
+.pill.danger:hover{border-color:#ff8f8f;color:#ffb3b3}
+.spacer{flex:1}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:6px 0 20px}
+.tab{border:2px solid rgba(255,248,236,.22);background:rgba(255,248,236,.06);color:var(--cream);border-radius:18px;padding:14px 10px;text-align:center;transition:.15s}
+.tab:hover{border-color:var(--gold)}
+.tab.on{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+.tab .t-zh{display:block;font-size:clamp(19px,3vw,25px);font-weight:900}
+.tab .t-fr{display:block;font-size:13.5px;font-weight:700;opacity:.72;margin-top:2px}
+.tab .t-no{display:inline-block;background:var(--red);color:#fff;border-radius:999px;font-size:12.5px;font-weight:900;padding:2px 10px;margin-bottom:6px}
+.tab.on .t-no{background:var(--red)}
+
+/* ---------- panels ---------- */
+.panel{display:none}
+.panel.on{display:block;animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card{background:var(--cream);color:var(--ink);border-radius:26px;padding:clamp(18px,3.4vw,34px);box-shadow:var(--shadow)}
+.card h2{margin:0 0 6px;font-size:clamp(26px,4vw,38px);font-weight:900}
+.card .sub{color:var(--muted);font-size:17px;line-height:1.6;margin:0 0 18px}
+.card .sub .fr{color:#8a9a8f}
+.howto{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px;padding:0;list-style:none}
+.howto li{background:var(--cream2);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-weight:800;font-size:15px}
+.howto li b{color:var(--red-d)}
+
+/* buttons */
+.btn{border:none;border-radius:14px;padding:12px 20px;font-weight:900;font-size:17px;transition:.15s;display:inline-block;text-align:center}
+.btn:active{transform:scale(.97)}
+.btn{white-space:normal;text-align:center}
+.btn-m{background:var(--margot);color:#fff}.btn-m:hover{background:#b93440}
+.btn-l{background:var(--leni);color:#fff}.btn-l:hover{background:#17806f}
+.btn-gold{background:var(--gold);color:#3a2a08}.btn-gold:hover{background:#f0c068}
+.btn-ghost{background:#fff;color:var(--ink);border:2px solid var(--line)}.btn-ghost:hover{border-color:var(--gold-d)}
+.btn-dark{background:var(--pine2);color:var(--cream)}.btn-dark:hover{background:var(--pine3)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn-row .grow{flex:1;min-width:170px}
+
+/* ---------- advent ---------- */
+.doors{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.door{
+  position:relative;aspect-ratio:.86;border:none;border-radius:16px;color:#fff;
+  font-family:"Nunito",sans-serif;font-weight:900;font-size:clamp(26px,4.4vw,40px);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  box-shadow:inset 0 0 0 3px rgba(255,255,255,.22),0 8px 16px rgba(38,49,43,.22);
+  transition:transform .15s, box-shadow .15s;overflow:hidden;padding:6px;
+}
+.door::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(circle at 18% 22%, rgba(255,255,255,.34) 0 5px, transparent 6px),
+  radial-gradient(circle at 82% 72%, rgba(255,255,255,.26) 0 4px, transparent 5px),
+  radial-gradient(circle at 70% 18%, rgba(255,255,255,.2) 0 3px, transparent 4px)}
+.door:hover{transform:translateY(-3px) rotate(-.6deg)}
+.door .d-star{font-size:15px;color:rgba(255,255,255,.9);line-height:1}
+.door.c0{background:linear-gradient(160deg,#c63b3b,#96272c)}
+.door.c1{background:linear-gradient(160deg,#1e6b4f,#124433)}
+.door.c2{background:linear-gradient(160deg,#d99a2b,#b5761a)}
+.door.c3{background:linear-gradient(160deg,#7a4a8c,#583466)}
+.door.c4{background:linear-gradient(160deg,#2b6f8e,#1c4d66)}
+.door.big{grid-column:span 2;aspect-ratio:auto;background:linear-gradient(160deg,#c63b3b,#7e1d24)}
+.door.big .d-note{font-size:15px;font-weight:900;letter-spacing:.06em}
+.door.done{cursor:default;color:var(--ink);box-shadow:inset 0 0 0 3px var(--line)}
+.door.done:hover{transform:none}
+.door.done.wm{background:#fbe3e4}.door.done.wl{background:#dcf2ec}.door.done.wn{background:#efe9da}
+.door .d-word{font-family:"Noto Serif SC",serif;font-size:clamp(16px,2.6vw,23px);font-weight:900;line-height:1.2;text-align:center;position:relative}
+.door .d-who{font-size:13px;font-weight:900;border-radius:999px;padding:2px 10px;color:#fff;position:relative}
+.door .d-who.m{background:var(--margot)}.door .d-who.l{background:var(--leni)}.door .d-who.n{background:#9a8f76}
+.door .d-num-sm{font-size:13px;font-weight:900;color:var(--muted);position:relative}
+
+/* question box */
+.qbox{margin-top:20px;background:var(--pine2);color:var(--cream);border-radius:22px;padding:clamp(18px,3.4vw,30px);border:2px solid rgba(233,180,76,.5);display:none}
+.qbox.on{display:block;animation:fade .3s ease}
+.q-tag{display:inline-block;background:var(--red);color:#fff;font-weight:900;border-radius:999px;padding:4px 14px;font-size:14.5px;margin-bottom:12px}
+.q-tag.gold{background:var(--gold);color:#3a2a08}
+.q-main{font-size:clamp(30px,5.6vw,54px);font-weight:900;line-height:1.35;margin:0}
+.q-main .big-zh{font-family:"Noto Serif SC",serif;font-size:1.35em;color:var(--gold)}
+.q-pinyin{font-size:clamp(19px,3vw,26px);color:#bcd6c9;font-weight:700;margin-top:6px}
+.q-pinyin.hide,.hide{display:none!important}
+.q-hint{margin-top:12px;font-size:clamp(17px,2.6vw,21px);color:#e9dfc9;line-height:1.6}
+.q-answer{margin-top:16px;background:rgba(255,248,236,.1);border:1.5px dashed rgba(233,180,76,.65);border-radius:16px;padding:16px 18px;display:none}
+.q-answer.on{display:block;animation:fade .3s ease}
+.q-answer .a-zh{font-family:"Noto Serif SC",serif;font-size:clamp(30px,5vw,44px);font-weight:900;color:#fff}
+.q-answer .a-py{color:#bcd6c9;font-weight:700;font-size:19px;margin-left:10px}
+.q-answer .a-mean{font-size:clamp(18px,2.8vw,23px);font-weight:800;color:var(--gold);margin-top:4px}
+.q-answer .a-note{color:#e9dfc9;margin-top:6px;line-height:1.6;font-size:16.5px}
+.a-mean-fr{color:#bcd6c9;font-weight:700;font-size:16px;margin-top:2px}
+#aqAnswer .a-sentence{display:block;font-size:clamp(23px,3.4vw,32px);line-height:1.95}
+.a-label{display:inline-block;background:rgba(233,180,76,.22);color:var(--gold);border-radius:999px;padding:2px 12px;font-weight:900;font-size:14px;margin-bottom:8px}
+.a-qtrans{margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,248,236,.18);color:#d9e4da;font-size:16px;line-height:1.65}
+.a-qtrans .a-label{background:rgba(255,248,236,.12);color:#f3e2b8;margin-bottom:5px}
+.a-qtrans .fr{color:#bcd6c9}
+.advent-layout>*{min-width:0}
+@media (max-width:640px){
+  .advent-layout{grid-template-columns:1fr}
+  .door{aspect-ratio:1}
+}
+.q-hint .hint-fr{display:block;color:#bcd6c9;font-size:.86em;margin-top:4px}
+.bank-item .b-mean-fr{color:#8a9a8f;font-weight:700;font-size:13.5px;display:block}
+.speak{border:2px solid rgba(255,248,236,.4);background:transparent;color:var(--cream);border-radius:999px;padding:8px 16px;font-weight:900;font-size:15.5px}
+.speak:hover{border-color:var(--gold);color:var(--gold)}
+.progress-line{font-weight:900;color:var(--muted);margin-top:14px;font-size:16px}
+.progress-line b{color:var(--red-d)}
+
+/* ---------- race ---------- */
+.race-grid{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:16px;align-items:stretch}
+.tree-card{border-radius:22px;padding:16px 10px 12px;text-align:center;border:3px solid var(--line);background:#fff;position:relative;overflow:hidden}
+.tree-card.m{border-color:#f3c2c6}.tree-card.l{border-color:#b5e2d9}
+.tree-card .t-name{font-size:24px;font-weight:900}
+.tree-card.m .t-name{color:var(--margot)}.tree-card.l .t-name{color:#17806f}
+.tree-card .t-count{font-weight:900;color:var(--muted);font-size:15.5px}
+.tree-svg{width:100%;max-width:230px;height:auto;margin:4px auto 0;display:block}
+.orn{transition:.3s}
+.orn.off{fill:#e7e2d2;opacity:.55}
+.orn.pop{animation:pop .55s ease}
+@keyframes pop{0%{transform:scale(.2)}60%{transform:scale(1.7)}100%{transform:scale(1)}}
+.race-center{display:flex;flex-direction:column}
+.mode-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.mode-btn{border:2px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font-weight:900;font-size:15.5px;color:var(--ink)}
+.mode-btn.on{background:var(--pine2);color:var(--cream);border-color:var(--pine2)}
+.race-q{flex:1;background:var(--pine2);color:var(--cream);border-radius:22px;border:2px solid rgba(233,180,76,.5);padding:clamp(18px,3vw,28px);text-align:center;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+.race-q .rq-tag{font-weight:900;color:var(--gold);font-size:15px;letter-spacing:.05em}
+.race-q .rq-main{font-size:clamp(40px,7vw,72px);font-weight:900;line-height:1.25;margin:8px 0 2px;word-break:break-word}
+.race-q .rq-main.zh{font-family:"Noto Serif SC",serif}
+.race-q .rq-py{font-size:clamp(19px,3vw,25px);color:#bcd6c9;font-weight:700;min-height:1.3em}
+.race-q .rq-ask{font-size:18px;color:#e9dfc9;margin-top:8px;font-weight:700}
+.race-answer{margin-top:14px;background:rgba(255,248,236,.1);border:1.5px dashed rgba(233,180,76,.65);border-radius:16px;padding:13px;display:none}
+.race-answer.on{display:block;animation:fade .3s ease}
+.race-answer .a-zh{font-family:"Noto Serif SC",serif;font-size:clamp(28px,4.6vw,40px);font-weight:900}
+.race-answer .a-mean{color:var(--gold);font-weight:900;font-size:20px}
+.timer{display:flex;align-items:center;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.timer .t-num{font-size:34px;font-weight:900;font-variant-numeric:tabular-nums;min-width:74px;text-align:center}
+.timer .t-num.low{color:var(--red)}
+.snowball{position:absolute;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 32% 30%,#fff,#dfe9ec 70%);box-shadow:0 6px 14px rgba(0,0,0,.25);pointer-events:none;z-index:5;opacity:0}
+.win-banner{display:none;margin-top:16px;background:linear-gradient(120deg,var(--gold),#f4cf7d);color:#3a2a08;border-radius:20px;padding:20px;text-align:center}
+.win-banner.on{display:block;animation:fade .35s ease}
+.win-banner .w-big{font-size:clamp(28px,5vw,42px);font-weight:900}
+.win-banner p{margin:6px 0 0;font-weight:800;font-size:17px}
+
+/* ---------- gift ---------- */
+.gift-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:22px;align-items:start}
+.gift-stage{text-align:center;background:var(--pine2);border:2px solid rgba(233,180,76,.5);border-radius:22px;padding:26px 16px 20px;color:var(--cream)}
+.gift-svg{width:min(250px,64vw);height:auto;cursor:pointer}
+.gift-svg .lid{transition:transform .6s cubic-bezier(.34,1.56,.64,1);transform-origin:50% 88%}
+.gift-svg.open .lid{transform:translateY(-46px) rotate(-14deg)}
+.gift-svg.shake{animation:shake .5s ease}
+@keyframes shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-3deg)}55%{transform:rotate(3deg)}80%{transform:rotate(-1.6deg)}}
+.gift-reveal{min-height:96px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.gift-reveal .g-zh{font-family:"Noto Serif SC",serif;font-size:clamp(42px,7vw,62px);font-weight:900;color:var(--gold);line-height:1.15}
+.gift-reveal .g-py{color:#bcd6c9;font-weight:700;font-size:20px}
+.gift-reveal .g-mean{font-weight:900;font-size:21px}
+.gift-reveal .g-q{font-size:44px;color:rgba(255,248,236,.55);font-weight:900}
+.gift-meta{font-weight:900;color:#f3e2b8;margin-top:8px;font-size:16px}
+.clue-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:11px}
+.clue{background:#fff;border:2px solid var(--line);border-radius:18px;padding:15px 18px;display:none}
+.clue.on{display:block;animation:fade .35s ease}
+.clue .c-no{display:inline-block;background:var(--pine3);color:#fff;font-weight:900;font-size:13px;border-radius:999px;padding:2px 11px;margin-bottom:6px}
+.clue .c-zh{font-size:clamp(23px,3.8vw,32px);font-weight:900;line-height:1.45}
+.clue .c-tr{color:var(--muted);font-weight:700;font-size:16.5px;margin-top:5px;display:none}
+.clue .c-tr.on{display:block}
+.clue .c-tr-btn{margin-top:8px;border:1.5px solid var(--line);background:var(--cream);border-radius:999px;padding:5px 14px;font-weight:900;font-size:14px;color:var(--ink);min-height:36px}
+.points-note{font-weight:900;color:var(--red-d);font-size:17px;margin-top:14px}
+.gift-gallery{display:none;margin-top:20px;background:var(--pine2);border:2px solid rgba(233,180,76,.55);border-radius:22px;padding:clamp(18px,3vw,28px);text-align:center;color:var(--cream)}
+.gift-gallery.on{display:block;animation:fade .4s ease}
+.gift-gallery h3{margin:0 0 18px;font-size:clamp(26px,4.4vw,38px);font-weight:900;line-height:1.55}
+.gift-gallery h3 .gold{color:var(--gold)}
+.gift-gallery-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.gift-pic{background:var(--cream);color:var(--ink);border-radius:18px;padding:12px 8px 10px;animation:giftPop .55s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes giftPop{from{opacity:0;transform:translateY(16px) scale(.85)}to{opacity:1;transform:none}}
+.gift-pic svg{width:100%;height:auto;display:block}
+.gift-pic .gp-zh{font-family:"Noto Serif SC",serif;font-size:clamp(20px,2.8vw,26px);font-weight:900;line-height:1.3;margin-top:4px}
+.gift-pic .gp-py{color:var(--muted);font-weight:800;font-size:15px}
+.gift-gallery .btn-row{justify-content:center;margin-top:20px}
+@media (max-width:880px){.gift-gallery-grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:520px){.gift-gallery-grid{grid-template-columns:repeat(2,1fr);gap:9px}}
+
+/* ---------- word bank ---------- */
+.search{width:100%;border:2px solid var(--line);border-radius:16px;padding:14px 18px;font-size:18px;font-family:inherit;background:#fff;color:var(--ink);margin-bottom:16px}
+.bank{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:10px}
+.bank-item{border:2px solid var(--line);background:#fff;border-radius:16px;padding:12px;text-align:left;color:var(--ink);transition:.15s}
+.bank-item:hover{border-color:var(--gold-d);transform:translateY(-2px)}
+.bank-item .b-zh{font-family:"Noto Serif SC",serif;font-size:25px;font-weight:900;display:block}
+.bank-item .b-py{color:#8a9a8f;font-weight:700;font-size:14.5px;display:block}
+.bank-item .b-mean{font-weight:800;font-size:15px;display:block;margin-top:3px}
+
+/* ---------- finale / footer ---------- */
+.finale{position:fixed;inset:0;z-index:90;background:rgba(6,24,18,.82);display:none;align-items:center;justify-content:center;padding:20px}
+.finale.on{display:flex}
+.finale-card{background:var(--cream);color:var(--ink);border-radius:28px;max-width:620px;width:100%;padding:clamp(26px,5vw,44px);text-align:center;box-shadow:var(--shadow);animation:fade .35s ease}
+.finale-card .f-star{color:var(--gold-d);font-size:44px;line-height:1}
+.finale-card h2{margin:8px 0 4px;font-size:clamp(32px,6vw,48px);font-weight:900}
+.finale-card .f-score{display:flex;justify-content:center;gap:26px;margin:18px 0;font-size:21px;font-weight:900}
+.finale-card .f-score .m{color:var(--margot)}.finale-card .f-score .l{color:#17806f}
+.finale-card p{color:var(--muted);font-weight:700;line-height:1.65;font-size:17px}
+.teacher-note{margin-top:26px;background:rgba(255,248,236,.07);border:1px dashed rgba(233,180,76,.5);border-radius:18px;padding:16px 20px;color:#e9dfc9;line-height:1.75;font-size:15.5px}
+.teacher-note b{color:var(--gold)}
+kbd{background:rgba(255,248,236,.16);border:1px solid rgba(255,248,236,.35);border-bottom-width:3px;border-radius:6px;padding:1px 8px;font-family:inherit;font-weight:900;font-size:13.5px}
+.burst{position:fixed;z-index:95;pointer-events:none;font-size:22px;animation:burstFly 1.15s ease-out forwards}
+@keyframes burstFly{to{transform:translate(var(--dx),var(--dy)) rotate(160deg);opacity:0}}
+
+
+/* ---------- pinyin ruby: every character carries its pinyin ---------- */
+ruby{ruby-position:over}
+rt{font-size:max(10px,.44em);font-weight:700;opacity:.78;letter-spacing:.01em;line-height:1.1}
+.hero h1{line-height:1.38}
+.card h2{line-height:1.45}
+.btn,.pill,.tab,.howto li{line-height:1.55}
+.q-main{font-size:clamp(24px,4vw,38px);line-height:1.65}
+.q-main .big-zh{font-size:1.5em}
+.rq-zh-small{font-size:19px;color:#f3e2b8;font-weight:800;min-height:1.6em;margin-top:4px}
+.clue .c-zh{font-size:clamp(20px,3.2vw,27px);line-height:1.7}
+.clue .c-play{margin-top:8px;margin-left:8px;border:1.5px solid var(--line);background:var(--cream);border-radius:999px;padding:5px 14px;font-weight:900;font-size:14px;color:var(--ink);min-height:36px}
+.listen-note{display:inline-block;background:var(--pine3);color:#fff;border-radius:999px;padding:5px 14px;font-weight:900;font-size:14.5px;margin-bottom:10px}
+
+@media (max-width:520px){.tabs{grid-template-columns:repeat(2,1fr)}}
+
+@media (max-width:880px){
+  .hero{grid-template-columns:1fr;text-align:center}
+  .hero p{margin-inline:auto}.plan{justify-content:center}
+  .hero-art{order:-1}.gnome{width:150px}
+  .race-grid{grid-template-columns:1fr 1fr}
+  .race-center{grid-column:1/-1;order:-1}
+  .gift-grid{grid-template-columns:1fr}
+  .doors{grid-template-columns:repeat(4,1fr)}
+}
+@media (max-width:520px){
+  .wrap{padding:12px 12px 60px}
+  .scorebar{grid-template-columns:1fr auto 1fr;padding:6px;gap:5px}
+  .player{padding:5px 8px}
+  .vs .turn{font-size:12.5px}
+  .doors{gap:9px}
+  .btn-row .grow{min-width:140px}
+}
+
+/* ---------- compact: slim sticky scorebar, small hero ---------- */
+html{scroll-padding-top:78px}
+.panel,.qbox{scroll-margin-top:78px}
+.scorebar{position:sticky;top:8px;z-index:60;border-radius:999px;padding:5px 7px;gap:6px;box-shadow:0 10px 24px rgba(0,0,0,.35);backdrop-filter:blur(6px)}
+.player{display:flex;align-items:center;gap:8px;padding:3px 14px;border-radius:999px}
+.player.right{justify-content:flex-end;text-align:right}
+.player .who{font-size:clamp(15px,2.3vw,19px);line-height:1.5;white-space:nowrap}
+.player .pts{font-size:clamp(21px,3.2vw,27px);margin:0;display:block}
+.vs{flex-direction:row;gap:6px;padding:0 2px}
+.vs .turn{max-width:none;white-space:nowrap;font-size:13.5px}
+.hero{display:flex;align-items:center;gap:18px;padding:16px 4px 2px}
+.hero h1{font-size:clamp(27px,4.6vw,44px)}
+.hero-art{margin-left:auto;flex:none}
+.gnome{width:78px}
+.controls{margin:14px 0 12px}
+.tabs{margin:2px 0 16px}
+.tab{padding:10px 8px}
+.card h2{margin:0 0 16px}
+.bank-item{position:relative}
+.bank-item .b-play{position:absolute;top:8px;right:12px;color:var(--gold-d);font-weight:900;font-size:17px}
+@media (max-width:880px){
+  .hero{flex-direction:row;text-align:left}
+  .hero-art{order:0}
+  .gnome{width:64px}
+}
+@media (max-width:560px){
+  .player{padding:3px 9px;gap:6px}
+  .player .name-zh{display:none}
+  .vs .turn{display:none}
+  .hero{gap:10px}
+  .gnome{width:52px}
+}
+
+/* ---------- one-screen class flow ---------- */
+.wrap{max-width:1240px;padding:12px 16px 26px}
+.hero{padding:10px 4px 0}
+.hero h1{font-size:clamp(25px,4vw,38px)}
+.gnome{width:58px}
+.controls{margin:10px 0 10px}
+.tabs{display:flex;gap:6px;align-items:stretch;margin:0 0 12px}
+.tab{flex:1;padding:8px 6px;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:7px}
+.tab .t-no{margin:0}
+.tab .t-zh{display:inline;font-size:clamp(15px,2.2vw,20px)}
+.flow-arrow{align-self:center;color:var(--gold);font-weight:900;flex:none}
+.card{padding:clamp(14px,2.4vw,22px)}
+.card>h2{display:none}
+.progress-line{margin-top:9px;font-size:14.5px}
+.advent-layout{display:grid;grid-template-columns:1.32fr .88fr;gap:18px;align-items:start}
+.doors{gap:9px}
+.door{aspect-ratio:1.04;font-size:clamp(24px,3.4vw,34px);border-radius:14px}
+.door .d-word{font-size:clamp(14px,2vw,19px)}
+.qbox{margin-top:0;min-height:100%}
+.q-main{font-size:clamp(25px,3.6vw,38px)}
+.q-hint{font-size:16.5px}
+.tree-svg{max-width:190px}
+.race-q .rq-main{font-size:clamp(36px,5.6vw,58px)}
+.clue{padding:11px 15px}
+.clue .c-zh{font-size:clamp(19px,2.8vw,25px)}
+.gift-svg{width:min(210px,58vw)}
+.name-lat{white-space:nowrap}
+@media (max-width:880px){
+  .tabs{flex-wrap:wrap}
+  .tab{flex:1 1 30%}
+  .flow-arrow{display:none}
+  .doors{grid-template-columns:repeat(6,1fr)}
+}
+@media (max-width:560px){
+  .player .name-lat{display:none}
+  .player .name-zh{display:inline}
+  .door{font-size:20px;padding:3px}
+  .door .d-word{font-size:12.5px}
+  .door .d-who{font-size:11px;padding:1px 6px}
+  .gnome{width:44px}
+}
+
+/* ---------- compact header ---------- */
+.toprow{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:8px 0 10px}
+.toprow .hero{flex:1 1 420px;padding:0;min-width:min(420px,100%)}
+.toprow .controls{margin:0}
+.hero h1{font-size:clamp(23px,3.4vw,33px)}
+.gnome{width:44px}
+.pill{padding:6px 14px;font-size:15px}
+.tabs{margin-bottom:10px}
+.tab{padding:6px}
+.tab .t-zh{font-size:clamp(15px,2vw,18px)}
+.card{padding:14px 18px}
+.chip-row{margin-bottom:10px}
+
+.chip-row{gap:6px;margin-bottom:8px}
+
+/* ---------- final one-screen squeeze ---------- */
+.wrap{padding-top:8px}
+.player{padding:2px 14px}
+.player .pts{font-size:23px}
+.toprow{margin:6px 0 8px}
+.hero h1{font-size:clamp(22px,3vw,30px)}
+.tabs{margin-bottom:8px}
+.tab{padding:5px}
+.card{padding:12px 16px}
+.chip-row{gap:5px;margin-bottom:7px}
+
+.door.big{grid-column:auto;aspect-ratio:1.04}
+.door.big .d-note{font-size:11px;letter-spacing:0}
+
+/* ---------- advent: +1 buttons under the question, 看答案 pinned to the bottom ---------- */
+.advent-layout{align-items:stretch}
+.door{aspect-ratio:1.14}
+.door.big{aspect-ratio:1.14}
+.door.big .d-star{display:none}
+.door.big .d-note{line-height:1.25}
+#adventQ.on{display:flex;flex-direction:column;padding:clamp(16px,2.6vw,24px)}
+#adventQ .q-tag{align-self:flex-start}
+#aqAwardRow{flex-wrap:nowrap;margin-top:16px}
+#aqAwardRow .btn{padding:12px 6px;white-space:nowrap}
+#aqAwardRow .grow{flex:1;min-width:0}
+.aq-bottom{margin-top:auto;padding-top:16px}
+#aqReveal{width:100%;padding:9px 16px}
+#aqAnswer{margin-top:10px;padding:12px 15px}
+#aqAnswer .a-zh{font-size:clamp(26px,3.6vw,36px)}
+#aqAnswer .a-mean{font-size:19px}
+@media (max-width:560px){.door,.door.big{aspect-ratio:.82}}
+
+/* ---------- snowball: smaller English, +1 buttons on one screen, ornament picker ---------- */
+.race-grid{gap:12px}
+.tree-card{padding:10px 8px 8px}
+.tree-card .t-name{font-size:20px;line-height:1.55}
+.tree-svg{max-width:172px}
+.mode-row{margin-bottom:8px;align-items:center}
+.mode-btn{padding:6px 13px;font-size:14.5px;min-height:38px}
+.race-timer{margin-left:auto;display:flex;align-items:center;gap:6px}
+.race-timer .btn{padding:6px 12px;font-size:14px;min-height:38px;border-radius:999px}
+.race-timer .t-num{font-size:22px;font-weight:900;min-width:42px;text-align:center;font-variant-numeric:tabular-nums;color:var(--ink)}
+.race-timer .t-num.low{color:var(--red)}
+.race-q{padding:14px 18px;min-height:260px}
+.race-q .rq-main{font-size:clamp(25px,3.4vw,38px);line-height:1.3;margin:4px 0 0}
+.race-q .rq-main.zh{font-size:clamp(30px,4vw,44px)}
+.race-q .rq-py{font-size:17px;min-height:0}
+.race-q .rq-ask{font-size:15px;margin-top:4px}
+.race-answer{margin-top:8px;padding:8px 12px}
+.race-answer .a-zh{font-size:clamp(24px,3.4vw,32px)}
+.race-answer .a-mean{display:inline-block;margin-left:10px;font-size:17px}
+#raceAwardRow{flex-wrap:nowrap;margin-top:10px}
+#raceAwardRow .btn{padding:11px 6px;white-space:nowrap;font-size:18px}
+#raceAwardRow .grow{flex:1;min-width:0}
+#raceNextRow{flex-wrap:nowrap;margin-top:8px}
+#raceNextRow .btn{padding:9px 14px}
+#raceNextRow .grow{flex:1;min-width:0}
+#raceProgress{margin-top:7px;font-size:14px}
+.orn{transform-box:fill-box;transform-origin:center}
+.orn-picker{position:absolute;inset:0;z-index:4;background:var(--pine2);border-radius:20px;padding:10px 16px;display:none;flex-direction:column;justify-content:center}
+.orn-picker.on{display:flex;animation:fade .3s ease}
+.orn-picker .op-answer{font-weight:900}
+.orn-picker .op-answer .a-zh{font-family:"Noto Serif SC",serif;font-size:clamp(21px,2.8vw,26px)}
+.orn-picker .op-answer .a-mean{display:inline-block;margin-left:9px;color:var(--gold);font-size:16px}
+.orn-picker .op-title{font-size:clamp(18px,2.4vw,22px);font-weight:900;line-height:1.55;margin-top:0;white-space:nowrap}
+.orn-picker .op-title .who-m{color:#ff9aa2}
+.orn-picker .op-title .who-l{color:#7fd8c8}
+.orn-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:7px}
+.orn-choice{background:rgba(255,248,236,.1);border:2px solid rgba(233,180,76,.45);border-radius:16px;color:var(--cream);padding:4px 4px 2px;display:flex;flex-direction:column;align-items:center;gap:0;transition:.15s;min-height:0}
+.orn-choice:hover{border-color:var(--gold);background:rgba(255,248,236,.18);transform:translateY(-2px)}
+.orn-choice svg{width:30px;height:30px}
+.orn-choice .oc-name{font-weight:900;font-size:14.5px;line-height:1.5}
+@media (max-width:880px){.tree-svg{max-width:150px}}
+@media (max-width:560px){
+  .race-timer{margin-left:0}
+  .race-q{min-height:252px;padding:12px}
+  .orn-picker{padding:10px}
+  .orn-grid{gap:6px}
+  .orn-choice svg{width:32px;height:32px}
+  .orn-choice .oc-name{font-size:13.5px}
+}
+
+/* ---------- flashcards: front EN/FR, back 中文+pinyin ---------- */
+.flash-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.flash-controls .search{flex:1 1 220px;width:auto;margin:0;padding:10px 16px;font-size:16px;border-radius:999px}
+.flash-lang{display:flex;background:#fff;border:2px solid var(--line);border-radius:999px;padding:3px;gap:3px}
+.flash-lang button{border:none;background:transparent;border-radius:999px;padding:7px 18px;font-weight:900;font-size:16px;color:var(--muted);min-height:40px}
+.flash-lang button.on{background:var(--red);color:#fff}
+.flash-shuffle{border:2px solid var(--line);background:#fff;border-radius:999px;padding:8px 18px;font-weight:900;font-size:16px;color:var(--ink)}
+.flash-shuffle:hover{border-color:var(--gold-d)}
+.flash-stage{max-width:660px;margin:0 auto;perspective:1200px}
+.flash-card{position:relative;height:clamp(300px,46vh,380px);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.flash-card:focus-visible{outline:3px solid var(--gold);outline-offset:4px;border-radius:26px}
+.flash-inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.34,1.3,.5,1)}
+.flash-inner.flipped{transform:rotateY(180deg)}
+.flash-face{position:absolute;inset:0;border-radius:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px 30px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.flash-face::before{content:"";position:absolute;inset:12px;border:2px dashed rgba(201,143,31,.45);border-radius:19px;pointer-events:none}
+.flash-face.front{background:linear-gradient(160deg,#fff,#fdf0d8);border:3px solid var(--line);box-shadow:0 12px 26px rgba(38,49,43,.16)}
+.flash-face.back{background:linear-gradient(160deg,var(--pine3),var(--pine2));border:3px solid rgba(233,180,76,.55);color:var(--cream);transform:rotateY(180deg);box-shadow:0 12px 26px rgba(38,49,43,.22)}
+.flash-face.back::before{border-color:rgba(233,180,76,.4)}
+.fc-corner{position:absolute;font-size:20px;color:var(--gold-d);opacity:.75;line-height:1}
+.flash-face.back .fc-corner{color:var(--gold)}
+.fc-corner.tl{top:20px;left:24px}.fc-corner.br{bottom:20px;right:24px}
+.fc-lang{font-weight:900;letter-spacing:.14em;text-transform:uppercase;font-size:13.5px;color:var(--red-d);background:#fbe3e4;border-radius:999px;padding:4px 16px}
+.flash-face.back .fc-lang{color:#3a2a08;background:var(--gold)}
+.fc-word{font-size:clamp(34px,6.4vw,56px);font-weight:900;line-height:1.22;margin-top:18px;color:var(--ink);overflow-wrap:break-word;max-width:100%}
+.fc-hint{margin-top:20px;color:var(--muted);font-weight:800;font-size:16px;line-height:1.6}
+.fc-hint .flip-ico{display:inline-block;color:var(--gold-d);font-size:19px}
+.fc-zh{font-family:"Noto Serif SC",serif;font-size:clamp(52px,10vw,84px);font-weight:900;line-height:1.5;color:var(--gold);margin-top:10px}
+.fc-py{font-size:clamp(20px,3.6vw,27px);font-weight:800;color:#bcd6c9;letter-spacing:.02em}
+.fc-mean{margin-top:8px;font-weight:800;font-size:17px;color:#e9dfc9}
+.fc-listen{margin-top:18px;border:2px solid rgba(255,248,236,.45);background:rgba(255,248,236,.1);color:var(--cream);border-radius:999px;padding:9px 24px;font-weight:900;font-size:17px;position:relative;z-index:2;line-height:1.55}
+.fc-listen:hover{border-color:var(--gold);color:var(--gold)}
+.flash-nav{max-width:660px;margin:16px auto 0;display:flex;align-items:center;gap:10px}
+.flash-nav .btn{flex:1;padding:12px 10px;white-space:nowrap}
+.flash-count{font-weight:900;font-size:17px;color:var(--ink);min-width:104px;text-align:center;font-variant-numeric:tabular-nums;line-height:1.55}
+.flash-progress{max-width:660px;margin:12px auto 0;height:9px;background:var(--cream2);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.flash-progress i{display:block;height:100%;background:linear-gradient(90deg,var(--red),var(--gold));border-radius:999px;transition:width .3s ease}
+#bankCount{text-align:center}
+/* ---------- flashcards: 我会了 / 我不会 (remembered on this device) ---------- */
+.flash-filter{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 auto 14px}
+.flash-filter button{border:2px solid var(--line);background:#fff;border-radius:999px;padding:8px 20px;font-weight:900;font-size:17px;color:var(--ink);line-height:1.55}
+.flash-filter button:hover{border-color:var(--gold-d)}
+.flash-filter button.on{background:var(--pine2);border-color:var(--pine2);color:var(--cream)}
+.flash-filter button .f-count{font-variant-numeric:tabular-nums;opacity:.75;font-size:15px;margin-left:5px}
+.flash-mark{max-width:660px;margin:16px auto 0;display:flex;gap:12px}
+.flash-mark .btn{flex:1;padding:16px 10px;font-size:clamp(20px,3.4vw,25px);border-radius:18px}
+.btn-dont{background:#fff;color:var(--red-d);border:3px solid #f0b9bc}
+.btn-dont:hover{border-color:var(--red)}
+.btn-dont.on{background:var(--red);border-color:var(--red);color:#fff}
+.btn-know{background:#fff;color:#146c5c;border:3px solid #a9dcd2}
+.btn-know:hover{border-color:var(--leni)}
+.btn-know.on{background:var(--leni);border-color:var(--leni);color:#fff}
+.flash-mark .btn[disabled]{opacity:.4;cursor:not-allowed}
+@media (max-width:640px){
+  .card .advent-layout{grid-template-columns:1fr}
+  .card .door{aspect-ratio:1}
+  #adventQ{scroll-margin-top:98px}
+}
+@media (max-width:560px){
+  .flash-card{height:300px}
+  .flash-face{padding:22px 18px}
+  .flash-count{min-width:82px;font-size:15.5px}
+  .flash-nav .btn{font-size:16px}
+}
+
+/* ---------- game 2 fix: trees stay on both sides at every width,
+   English/French prompt smaller (long words smaller still) ---------- */
+.race-q .rq-main{font-size:clamp(20px,2.6vw,30px);overflow-wrap:break-word}
+.race-q .rq-main.long{font-size:clamp(18px,2.2vw,25px)}
+.race-q .rq-main.xlong{font-size:clamp(16px,1.9vw,21px);line-height:1.4}
+.race-q .rq-main.zh{font-size:clamp(30px,4vw,44px)}
+.race-q .rq-ask{font-size:14.5px}
+.race-answer .a-mean{font-size:15.5px}
+@media (max-width:880px){
+  /* was: question full-width on top, both trees pushed below it.
+     Now the trees shrink but stay left and right of the question. */
+  .race-grid{grid-template-columns:minmax(0,.6fr) minmax(0,1.75fr) minmax(0,.6fr);gap:9px}
+  .race-center{grid-column:auto;order:0;min-width:0}
+  .tree-card{padding:10px 4px 8px;min-width:0}
+  .tree-card .t-name{font-size:17px}
+  .tree-card .t-count{font-size:13.5px}
+  .tree-svg{max-width:132px}
+  .race-q{min-height:232px;padding:12px 12px}
+  .orn-picker .op-title{white-space:normal}
+}
+@media (max-width:560px){
+  .race-grid{grid-template-columns:minmax(0,62px) minmax(0,1fr) minmax(0,62px);gap:6px}
+  .tree-card{padding:8px 2px 6px;border-width:2px;border-radius:16px}
+  .tree-card .t-name{font-size:13px;line-height:1.5;white-space:nowrap}
+  .tree-card .t-count{font-size:12px}
+  .tree-svg{max-width:100%}
+  .race-q{min-height:224px;padding:10px 9px;border-radius:18px}
+  .race-q .rq-main{font-size:19px}
+  .race-q .rq-main.long{font-size:17px}
+  .race-q .rq-main.xlong{font-size:15.5px}
+  .race-q .rq-main.zh{font-size:29px}
+  .mode-btn{padding:5px 10px;font-size:13.5px;min-height:36px}
+  .race-timer .btn{padding:5px 9px;font-size:13px;min-height:36px}
+  .race-timer .t-num{font-size:18px;min-width:34px}
+  #raceAwardRow .btn{font-size:16px;padding:10px 4px}
+  #raceNextRow .btn{padding:8px 10px;font-size:15px}
+  .orn-picker{padding:8px}
+  .orn-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+  .orn-choice{padding:3px 1px 1px;border-radius:12px;min-width:0;overflow:hidden}
+  .orn-choice rt{display:none}
+  .orn-choice svg{width:22px;height:22px}
+  .orn-choice .oc-name{font-size:11.5px;white-space:nowrap;line-height:1.45}
+  .orn-picker .op-title{font-size:16px}
+  .orn-picker .op-answer .a-zh{font-size:19px}
+  .orn-picker .op-answer .a-mean{font-size:13.5px;margin-left:5px}
+}
+
+/* ---------- game 2 one screen: big trees, +1 under each tree ----------
+   The award buttons used to sit under the question, below the fold.
+   Now each +1 lives at the foot of that player's tree card, so the
+   trees can grow tall and question + trees + both +1 buttons all
+   fit one screen with no scrolling. */
+body[data-tab="race"] .toprow .hero{display:none}
+body[data-tab="race"] .toprow{margin:6px 0}
+body[data-tab="race"] .toprow .controls{flex:1;margin:0}
+#panel-race .card{padding:12px 14px}
+#panel-race .mode-row{margin-bottom:10px}
+.race-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr);gap:14px;align-items:stretch}
+.tree-card{display:flex;flex-direction:column;align-items:center;padding:10px 10px 12px;min-width:0}
+.t-head{display:flex;align-items:baseline;justify-content:center;gap:9px;flex-wrap:wrap;line-height:1.55}
+.tree-card .t-name{font-size:21px;white-space:nowrap}
+#treeM,#treeL{width:100%;display:flex;justify-content:center}
+.tree-svg{width:min(100%,40dvh);max-width:340px;height:auto;margin:2px auto 0}
+.tree-award{width:100%;margin-top:auto;padding:13px 6px;font-size:20px;white-space:nowrap;
+  position:sticky;bottom:10px;z-index:5;box-shadow:0 8px 18px rgba(38,49,43,.28)}
+.race-center{min-width:0}
+.race-q{flex:1;min-height:clamp(190px,36dvh,300px)}
+#raceNextRow{margin-top:10px}
+#raceProgress{display:none}
+@media (max-width:880px){
+  .race-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr);gap:10px}
+  .tree-card{padding:8px 6px 10px}
+  .tree-card .t-name{font-size:18px}
+  .tree-svg{max-width:340px}
+  .race-q{min-height:clamp(185px,34dvh,280px);padding:12px}
+  .tree-award{font-size:18px;padding:12px 4px}
+}
+@media (max-width:640px){
+  /* phone: the two trees stand side by side on top, big, each with
+     its +1 underneath; the question gets the full width below */
+  body[data-tab="race"] .controls{flex-wrap:nowrap;gap:4px}
+  body[data-tab="race"] .controls .spacer{display:none}
+  body[data-tab="race"] .pill{padding:4px 6px;font-size:12.5px;white-space:nowrap}
+  body[data-tab="race"] .tabs{flex-wrap:nowrap;gap:5px}
+  body[data-tab="race"] .tab{flex:1 1 0;padding:5px 2px;min-width:0}
+  body[data-tab="race"] .tab:last-child{flex:1.7 1 0}
+  body[data-tab="race"] .tab .t-zh{font-size:14px;white-space:nowrap}
+  #panel-race .card{padding:10px}
+  #panel-race .mode-row{gap:6px;margin-bottom:8px}
+  .race-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    grid-template-areas:"treem treel" "center center";gap:10px}
+  #treeCardM{grid-area:treem}
+  #treeCardL{grid-area:treel}
+  .race-center{grid-area:center}
+  .tree-card{border-radius:18px}
+  .tree-card .t-name{font-size:17px}
+  .tree-card .t-count{font-size:13px}
+  .tree-svg{width:min(100%,30dvh)}
+  .tree-award{font-size:18px;padding:12px 4px}
+  .race-q{min-height:clamp(165px,24dvh,225px);padding:12px}
+  .race-q .rq-main{font-size:21px}
+  .race-q .rq-main.long{font-size:19px}
+  .race-q .rq-main.xlong{font-size:17px}
+  .race-q .rq-main.zh{font-size:32px}
+  .orn-picker{padding:10px 14px}
+  .orn-grid{gap:7px}
+  .orn-choice{padding:4px 4px 2px;border-radius:16px}
+  .orn-choice rt{display:revert}
+  .orn-choice svg{width:30px;height:30px}
+  .orn-choice .oc-name{font-size:14.5px}
+  .orn-picker .op-title{font-size:19px}
+  .orn-picker .op-answer .a-zh{font-size:22px}
+  .orn-picker .op-answer .a-mean{font-size:15px;margin-left:8px}
+}
+
+/* ---------- flashcards one screen: no scrolling up and down ----------
+   Was a tall stack (controls, filter, card, mark, prev/next row,
+   progress, note). Now: hero hidden like game 2, one toolbar row,
+   prev/next arrows beside the card, count + progress between the
+   我不会 / 我会了 buttons, and the card height follows the screen. */
+body[data-tab="bank"] .toprow .hero{display:none}
+body[data-tab="bank"] .toprow{margin:6px 0}
+body[data-tab="bank"] .toprow .controls{flex:1;margin:0}
+#panel-bank .card{padding:12px 14px}
+.flash-toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin-bottom:10px}
+.flash-toolbar .flash-filter{margin:0}
+.flash-filter button{padding:5px 14px;font-size:16px}
+.flash-lang button{padding:6px 14px;font-size:15px;min-height:36px}
+.flash-shuffle{padding:5px 14px;font-size:15px}
+.flash-toolbar .search{flex:1 1 150px;max-width:260px;width:auto;margin:0;padding:9px 14px;font-size:15px;border-radius:999px}
+.flash-main{display:grid;grid-template-columns:58px minmax(0,1fr) 58px;gap:10px;align-items:stretch;max-width:820px;margin:0 auto}
+.flash-arrow{border:2px solid var(--line);background:#fff;border-radius:20px;font-size:46px;font-weight:900;color:var(--gold-d);line-height:1;display:flex;align-items:center;justify-content:center;transition:.15s;-webkit-tap-highlight-color:transparent}
+.flash-arrow:hover{border-color:var(--gold-d);background:var(--cream2)}
+.flash-arrow:active{transform:scale(.96)}
+.flash-arrow[disabled]{opacity:.4;cursor:not-allowed}
+.flash-stage{max-width:none;margin:0;min-width:0}
+.flash-card{height:clamp(235px,42dvh,355px)}
+.flash-face{padding:18px 22px}
+.fc-word{font-size:clamp(30px,5.6vw,50px);margin-top:12px}
+.fc-hint{margin-top:12px;font-size:15px}
+.fc-zh{font-size:clamp(46px,9vw,76px);margin-top:4px;line-height:1.35}
+.fc-py{font-size:clamp(19px,3.2vw,25px)}
+.fc-mean{margin-top:4px;font-size:16px}
+.fc-listen{margin-top:12px;padding:7px 20px;font-size:16px}
+.flash-mark{max-width:820px;margin:10px auto 0;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center}
+.flash-mark .btn{padding:12px 8px;font-size:clamp(19px,3vw,24px)}
+.flash-mid{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:104px}
+.flash-count{min-width:0;font-size:16px;line-height:1.2}
+.flash-progress{width:100%;max-width:none;margin:0;height:8px}
+#bankCount{display:none}
+@media (max-width:640px){
+  body[data-tab="bank"] .controls{flex-wrap:nowrap;gap:4px}
+  body[data-tab="bank"] .controls .spacer{display:none}
+  body[data-tab="bank"] .pill{padding:4px 6px;font-size:12.5px;white-space:nowrap}
+  body[data-tab="bank"] .tabs{flex-wrap:nowrap;gap:5px}
+  body[data-tab="bank"] .tab{flex:1 1 0;padding:5px 2px;min-width:0}
+  body[data-tab="bank"] .tab:last-child{flex:1.7 1 0}
+  body[data-tab="bank"] .tab .t-zh{font-size:14px;white-space:nowrap}
+  #panel-bank .card{padding:10px}
+  .flash-toolbar{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"lang filter" "shuffle search";gap:6px;margin-bottom:8px}
+  .flash-lang{grid-area:lang}
+  .flash-lang button{padding:5px 8px;font-size:13.5px}
+  .flash-toolbar .flash-filter{grid-area:filter;display:flex;gap:5px;min-width:0}
+  .flash-filter button{flex:1;padding:4px 3px;font-size:14.5px;white-space:nowrap;min-width:0}
+  .flash-filter button .f-count{margin-left:3px;font-size:13px}
+  .flash-filter button[data-flash-filter="all"] .f-count{display:none}
+  .flash-shuffle{grid-area:shuffle;padding:4px 10px;font-size:14px;white-space:nowrap}
+  .flash-toolbar .search{grid-area:search;max-width:none;min-width:0;padding:8px 12px;font-size:14px}
+  .flash-main{grid-template-columns:42px minmax(0,1fr) 42px;gap:7px}
+  .flash-arrow{font-size:34px;border-radius:16px}
+  .flash-card{height:clamp(225px,40dvh,320px)}
+  .flash-face{padding:16px 14px}
+  .flash-mark{gap:7px;margin-top:8px}
+  .flash-mid{min-width:76px}
+  .flash-count{font-size:14.5px}
+}
+</style>
+</head>
+<body data-tab="advent">
+<div id="snow" aria-hidden="true"></div>
+<div class="wrap">
+
+  <!-- scoreboard -->
+  <div class="scorebar" aria-label="分数 score">
+    <div class="player" id="playerM">
+      <span class="dot m"></span><span class="who"><span class="name-lat">Margot</span> <span class="name-zh">马苏</span></span>
+      <span class="pts" id="scoreM">0</span>
+    </div>
+    <div class="vs"><span class="star">★</span><span class="turn" id="turnLabel">换 <b>马苏</b></span></div>
+    <div class="player right" id="playerL">
+      <span class="pts" id="scoreL">0</span>
+      <span class="who"><span class="name-lat">Léni</span> <span class="name-zh">莱尼</span></span><span class="dot l"></span>
+    </div>
+  </div>
+
+  <div class="toprow">
+  <header class="hero">
+    <div>
+      <h1 class="zh">圣诞快乐，<span class="red">Margot 马苏</span> &amp; <span class="gold">Léni 莱尼</span>！</h1>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <!-- gnome: their Christmas-market tradition -->
+      <svg class="gnome" viewBox="0 0 200 260" role="img" aria-label="小矮人 gnome">
+        <path d="M100 6 C118 52 138 92 150 128 L50 128 C62 92 82 52 100 6Z" fill="#c63b3b"/>
+        <path d="M100 6 C106 24 112 42 118 60 L86 60 C90 42 95 24 100 6Z" fill="#e9b44c" opacity=".55"/>
+        <circle cx="100" cy="14" r="13" fill="#fff8ec"/>
+        <rect x="44" y="122" width="112" height="20" rx="10" fill="#9e2b2b"/>
+        <ellipse cx="100" cy="152" rx="17" ry="13" fill="#f2c29b"/>
+        <path d="M52 142 C48 196 66 236 100 252 C134 236 152 196 148 142 C132 158 118 164 100 164 C82 164 68 158 52 142Z" fill="#f4efe4"/>
+        <path d="M70 176 C76 206 86 228 100 240 M130 176 C124 206 114 228 100 240" stroke="#ddd3bd" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <circle cx="100" cy="196" r="7" fill="#e9b44c"/>
+        <ellipse cx="66" cy="254" rx="18" ry="7" fill="#26312b"/>
+        <ellipse cx="134" cy="254" rx="18" ry="7" fill="#26312b"/>
+      </svg>
+    </div>
+  </header>
+
+  <div class="controls" aria-label="老师控制 teacher controls">
+    <button class="pill on" id="hintEn" type="button">English</button>
+    <button class="pill" id="hintFr" type="button">Français</button>
+    <button class="pill" id="swapTurn" type="button">换人</button>
+    <span class="spacer"></span>
+    <button class="pill" id="finaleBtn" type="button">★ 看成绩</button>
+    <button class="pill danger" id="resetAll" type="button">重来</button>
+  </div>
+  </div>
+
+  <nav class="tabs" aria-label="上课流程 class flow">
+    <button class="tab on" type="button" data-tab="advent"><span class="t-zh zh">游戏1</span></button>
+    <span class="flow-arrow" aria-hidden="true">→</span>
+    <button class="tab" type="button" data-tab="race"><span class="t-zh zh">游戏2</span></button>
+    <span class="flow-arrow" aria-hidden="true">→</span>
+    <button class="tab" type="button" data-tab="gift"><span class="t-zh zh">游戏3</span></button>
+    <span class="flow-arrow" aria-hidden="true">→</span>
+    <button class="tab" type="button" data-tab="bank"><span class="t-zh zh">今年学过的字</span></button>
+  </nav>
+
+
+  <!-- ============ STEP 1 ADVENT ============ -->
+  <section class="panel on" id="panel-advent">
+    <div class="card">
+      <h2 class="zh">游戏1</h2>
+      <div class="advent-layout">
+        <div>
+          <div class="doors" id="doors"></div>
+          <div class="progress-line" id="adventProgress"></div>
+        </div>
+        <div class="qbox on" id="adventQ" aria-live="polite">
+          <span class="q-tag" id="aqTag">游戏1</span>
+          <p class="q-main" id="aqMain">选一格</p>
+          <div class="q-hint" id="aqHint">看拼音，想一想。</div>
+          <div class="btn-row" id="aqAwardRow" style="display:none">
+            <button class="btn btn-m grow" id="aqAwardM" type="button">马苏+1</button>
+            <button class="btn btn-l grow" id="aqAwardL" type="button">莱尼+1</button>
+            <button class="btn btn-ghost" id="aqNone" type="button">都不会</button>
+          </div>
+          <div class="aq-bottom">
+            <button class="btn btn-gold" id="aqReveal" type="button" style="display:none">看答案</button>
+            <div class="q-answer" id="aqAnswer"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GAME 2 RACE ============ -->
+  <section class="panel" id="panel-race">
+    <div class="card">
+      <h2 class="zh">游戏2</h2>
+
+      <div class="mode-row" role="group" aria-label="出题方式">
+        <button class="mode-btn on" type="button" data-mode="fr">说中文</button>
+        <button class="mode-btn" type="button" data-mode="zh">说意思</button>
+        <button class="mode-btn" type="button" id="raceReshuffle">洗牌 mélanger</button>
+        <span class="race-timer">
+          <button class="btn btn-ghost" id="timer30" type="button">30 秒</button>
+          <span class="t-num" id="timerNum">--</span>
+          <button class="btn btn-ghost" id="timerStop" type="button">停</button>
+        </span>
+      </div>
+
+      <div class="race-grid">
+        <div class="tree-card m" id="treeCardM">
+          <div class="t-head"><span class="t-name">马苏的树</span><span class="t-count" id="treeCountM">0 / 10</span></div>
+          <div id="treeM"></div>
+          <button class="btn btn-m tree-award" id="raceAwardM" type="button">马苏+1</button>
+        </div>
+
+        <div class="race-center">
+          <div class="race-q" id="raceQ">
+            <div class="rq-tag" id="rqTag">准备好了吗？</div>
+            <div class="rq-main zh" id="rqMain">圣诞快乐</div>
+            <div class="rq-py" id="rqPinyin">Shèngdàn kuàilè</div>
+            <div class="rq-ask" id="rqAsk">点「下一题」。</div>
+            <div class="race-answer" id="rqAnswer"></div>
+            <div class="orn-picker" id="ornPicker" aria-live="polite">
+              <div class="op-answer" id="opAnswer"></div>
+              <div class="op-title" id="opTitle">选一个</div>
+              <div class="orn-grid" id="ornGrid"></div>
+            </div>
+          </div>
+          <div class="btn-row" id="raceNextRow">
+            <button class="btn btn-gold grow" id="raceNext" type="button">下一题 →</button>
+            <button class="btn btn-ghost" id="raceReveal" type="button">看答案</button>
+          </div>
+          <div class="win-banner" id="raceWin">
+            <div class="w-big zh" id="raceWinText">恭喜！</div>
+            <p id="raceWinSub"></p>
+            <div class="btn-row" style="justify-content:center">
+              <button class="btn btn-dark" id="raceReset" type="button">再玩一次</button>
+              <button class="btn btn-ghost" id="raceContinue" type="button">继续玩</button>
+            </div>
+          </div>
+          <p class="progress-line" id="raceProgress"></p>
+        </div>
+
+        <div class="tree-card l" id="treeCardL">
+          <div class="t-head"><span class="t-name">莱尼的树</span><span class="t-count" id="treeCountL">0 / 10</span></div>
+          <div id="treeL"></div>
+          <button class="btn btn-l tree-award" id="raceAwardL" type="button">莱尼+1</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GAME 3 GIFT ============ -->
+  <section class="panel" id="panel-gift">
+    <div class="card">
+      <h2 class="zh">游戏3</h2>
+
+      <div class="gift-grid">
+        <div class="gift-stage">
+          <svg class="gift-svg" id="giftSvg" viewBox="0 0 240 220" role="img" aria-label="礼物盒 cadeau">
+            <g class="lid">
+              <rect x="38" y="58" width="164" height="34" rx="8" fill="#9e2b2b"/>
+              <rect x="108" y="58" width="24" height="34" fill="#e9b44c"/>
+              <path d="M120 58 C92 22 58 34 66 52 C72 66 104 64 120 58Z" fill="#e9b44c"/>
+              <path d="M120 58 C148 22 182 34 174 52 C168 66 136 64 120 58Z" fill="#f0c068"/>
+              <circle cx="120" cy="56" r="10" fill="#c98f1f"/>
+            </g>
+            <rect x="50" y="92" width="140" height="108" rx="10" fill="#c63b3b"/>
+            <rect x="108" y="92" width="24" height="108" fill="#e9b44c"/>
+            <circle cx="78" cy="126" r="6" fill="#fff8ec" opacity=".8"/>
+            <circle cx="162" cy="158" r="6" fill="#fff8ec" opacity=".8"/>
+            <circle cx="82" cy="172" r="5" fill="#fff8ec" opacity=".6"/>
+            <circle cx="160" cy="118" r="5" fill="#fff8ec" opacity=".6"/>
+          </svg>
+          <div class="gift-reveal" id="giftReveal"><div class="g-q">？</div></div>
+          <div class="gift-meta" id="giftMeta">1 / 10 个礼物</div>
+        </div>
+
+        <div>
+          <ol class="clue-list" id="clueList"></ol>
+          <p class="points-note" id="giftPoints"></p>
+          <div class="btn-row">
+            <button class="btn btn-gold grow" id="giftMoreClue" type="button">再给一个提示</button>
+            <button class="btn btn-ghost" id="giftOpen" type="button">打开礼物</button>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-m grow" id="giftAwardM" type="button">马苏+1</button>
+            <button class="btn btn-l grow" id="giftAwardL" type="button">莱尼+1</button>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-dark grow" id="giftNext" type="button">下一个礼物 →</button>
+            <button class="btn btn-ghost" id="giftPrev" type="button">上一个</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="gift-gallery" id="giftGallery" aria-live="polite">
+        <h3 class="zh">恭喜你们！<span class="gold">十个礼物</span>都打开了！</h3>
+        <div class="gift-gallery-grid" id="giftGalleryGrid"></div>
+        <div class="btn-row">
+          <button class="btn btn-gold" id="giftReplay" type="button">再玩一次</button>
+          <button class="btn btn-ghost" id="giftFinale" type="button">★ 看成绩</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FLASHCARDS: one screen, arrows beside the card ============ -->
+  <section class="panel" id="panel-bank">
+    <div class="card">
+      <h2 class="zh">今年学过的字</h2>
+      <div class="flash-toolbar">
+        <div class="flash-lang" role="group" aria-label="正面语言 front language">
+          <button type="button" id="flashEn" aria-label="English">EN</button>
+          <button type="button" id="flashFr" aria-label="Français">FR</button>
+        </div>
+        <div class="flash-filter" role="group" aria-label="看哪些字">
+          <button type="button" data-flash-filter="all">全部<span class="f-count" id="filterCountAll"></span></button>
+          <button type="button" data-flash-filter="dont">我不会<span class="f-count" id="filterCountDont"></span></button>
+          <button type="button" data-flash-filter="know">我会了<span class="f-count" id="filterCountKnow"></span></button>
+        </div>
+        <button class="flash-shuffle" id="flashShuffle" type="button">洗牌 Shuffle</button>
+        <input class="search" id="bankSearch" type="search" placeholder="Search: mango / mangguo / mangue…" aria-label="Search words">
+      </div>
+
+      <div class="flash-main">
+        <button class="flash-arrow" id="flashPrev" type="button" aria-label="上一张 previous card">‹</button>
+        <div class="flash-stage">
+          <div class="flash-card" id="flashCard" role="button" tabindex="0" aria-label="点一下，看中文 flashcard, tap to flip">
+            <div class="flash-inner" id="flashInner">
+              <div class="flash-face front">
+                <span class="fc-corner tl" aria-hidden="true">★</span>
+                <span class="fc-lang" id="fcLang">English</span>
+                <div class="fc-word" id="fcWord"></div>
+                <div class="fc-hint"><span class="flip-ico" aria-hidden="true">↻</span> 点一下，看中文<br><span id="fcHintSub">Tap to flip</span></div>
+                <span class="fc-corner br" aria-hidden="true">❄</span>
+              </div>
+              <div class="flash-face back">
+                <span class="fc-corner tl" aria-hidden="true">❄</span>
+                <span class="fc-lang">中文</span>
+                <div class="fc-zh zh no-ruby" id="fcZh"></div>
+                <div class="fc-py" id="fcPy"></div>
+                <div class="fc-mean" id="fcMean"></div>
+                <button class="fc-listen" id="fcListen" type="button">♪ 听一听</button>
+                <span class="fc-corner br" aria-hidden="true">★</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button class="flash-arrow" id="flashNext" type="button" aria-label="下一张 next card">›</button>
+      </div>
+
+      <div class="flash-mark">
+        <button class="btn btn-dont" id="flashDont" type="button">我不会！</button>
+        <div class="flash-mid">
+          <span class="flash-count" id="flashCount"></span>
+          <div class="flash-progress" aria-hidden="true"><i id="flashBar" style="width:0%"></i></div>
+        </div>
+        <button class="btn btn-know" id="flashKnow" type="button">我会了！</button>
+      </div>
+      <p class="progress-line" id="bankCount"></p>
+    </div>
+  </section>
+</div>
+
+<!-- finale -->
+<div class="finale" id="finale" role="dialog" aria-modal="true" aria-label="看成绩">
+  <div class="finale-card">
+    <div class="f-star">★</div>
+    <h2 class="zh" id="finaleTitle">恭喜！</h2>
+    <div class="f-score">
+      <span class="m">马苏 <span id="finaleM">0</span> 分</span>
+      <span class="l">莱尼 <span id="finaleL">0</span> 分</span>
+    </div>
+    <p id="finaleText"></p>
+    <div class="btn-row" style="justify-content:center">
+      <button class="btn btn-gold" id="finaleClose" type="button">继续玩</button>
+      <button class="btn btn-ghost" id="finaleReset" type="button">重来</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ================= word bank: 今年学过的字 =================
+   zh | pinyin | français | english */
+var WORD_RAW = [
+"法国面包|fǎguó miànbāo|baguette|French bread (baguette)",
+"义大利面|yìdàlì miàn|pâtes|pasta",
+"葡萄酒|pútáojiǔ|vin|wine",
+"鸡蛋|jīdàn|œuf|egg",
+"牛奶|niúnǎi|lait|milk",
+"茉莉花茶|mòlì huāchá|thé au jasmin|jasmine tea",
+"红茶|hóngchá|thé noir|black tea",
+"绿茶|lǜchá|thé vert|green tea",
+"乌龙茶|wūlóngchá|thé oolong|oolong tea",
+"可颂|kěsòng|croissant|croissant",
+"葡萄|pútáo|raisin|grapes",
+"茄子|qiézi|aubergine|eggplant",
+"公斤|gōngjīn|kilogramme|kilogram",
+"荔枝|lìzhī|litchi|lychee",
+"茶壶|cháhú|théière|teapot",
+"比较|bǐjiào|comparer ; plutôt|to compare ; relatively",
+"柠檬|níngméng|citron|lemon",
+"木瓜|mùguā|papaye|papaya",
+"酪梨|làolí|avocat|avocado",
+"凤梨|fènglí|ananas|pineapple",
+"芒果|mángguǒ|mangue|mango",
+"香蕉|xiāngjiāo|banane|banana",
+"餐厅|cāntīng|restaurant|restaurant",
+"客厅|kètīng|salon|living room",
+"厨房|chúfáng|cuisine|kitchen",
+"书房|shūfáng|bureau (pièce)|study room",
+"卧室|wòshì|chambre|bedroom",
+"浴室|yùshì|salle de bain|bathroom",
+"沙发|shāfā|canapé|sofa",
+"窗户|chuānghù|fenêtre|window",
+"电视|diànshì|télévision|television",
+"柜子|guìzi|placard, armoire|cabinet",
+"衣柜|yīguì|armoire (vêtements)|wardrobe",
+"洗衣机|xǐyījī|machine à laver|washing machine",
+"洗碗机|xǐwǎnjī|lave-vaisselle|dishwasher",
+"电脑|diànnǎo|ordinateur|computer",
+"冰箱|bīngxiāng|réfrigérateur|refrigerator",
+"烤箱|kǎoxiāng|four|oven",
+"阳台|yángtái|balcon|balcony",
+"方位|fāngwèi|direction, position|direction, position",
+"上面|shàngmiàn|dessus, sur|above, on top",
+"下面|xiàmiàn|dessous, sous|below, under",
+"左边|zuǒbiān|à gauche|left side",
+"右边|yòubiān|à droite|right side",
+"前面|qiánmiàn|devant|in front",
+"后面|hòumiàn|derrière|behind",
+"灯|dēng|lampe, lumière|lamp, light",
+"耳环|ěrhuán|boucle d'oreille|earring",
+"树|shù|arbre|tree",
+"雪|xuě|neige|snow",
+"太阳|tàiyáng|soleil|sun",
+"云|yún|nuage|cloud",
+"脚|jiǎo|pied|foot",
+"鼻子|bízi|nez|nose",
+"眼睛|yǎnjīng|yeux|eyes",
+"眼镜|yǎnjìng|lunettes|glasses",
+"头|tóu|tête|head",
+"耳朵|ěrduo|oreille|ear",
+"嘴巴|zuǐbā|bouche|mouth",
+"手指|shǒuzhǐ|doigt|finger",
+"腿|tuǐ|jambe|leg",
+"包包|bāobāo|sac|bag, handbag",
+"背包|bēibāo|sac à dos|backpack",
+"高兴|gāoxìng|content, ravi|glad, happy",
+"快乐|kuàilè|joyeux|happy, joyful",
+"外带|wàidài|à emporter|takeout",
+"内用|nèiyòng|sur place|eat in",
+"好久不见|hǎojiǔ bú jiàn|ça fait longtemps !|long time no see",
+"老|lǎo|vieux|old",
+"胖|pàng|gros|fat",
+"瘦|shòu|mince|thin",
+"毛衣|máoyī|pull|sweater",
+"外套|wàitào|manteau|coat",
+"衬衫|chènshān|chemise|shirt",
+"裙子|qúnzi|jupe|skirt",
+"梳子|shūzi|peigne|comb",
+"手表|shǒubiǎo|montre|watch",
+"时钟|shízhōng|horloge|clock",
+"纸巾|zhǐjīn|mouchoir en papier|tissue",
+"大|dà|grand|big",
+"小|xiǎo|petit|small",
+"高|gāo|grand (taille), haut|tall, high",
+"矮|ǎi|petit (taille)|short (height)",
+"年轻|niánqīng|jeune|young",
+"健康|jiànkāng|en bonne santé|healthy",
+"聪明|cōngmíng|intelligent|smart",
+"苹果汁|píngguǒzhī|jus de pomme|apple juice",
+"甜|tián|sucré|sweet",
+"辣|là|piquant|spicy",
+"下雨|xiàyǔ|pleuvoir|to rain",
+"先生|xiānshēng|monsieur|Mr., sir",
+"太太|tàitai|madame|Mrs., madam",
+"小姐|xiǎojiě|mademoiselle|Miss, young lady",
+"恭喜|gōngxǐ|félicitations|congratulations",
+"麻将|májiàng|mahjong|mahjong",
+"我赢了|wǒ yíng le|j'ai gagné|I won",
+"我输了|wǒ shū le|j'ai perdu|I lost",
+"平手|píngshǒu|match nul|a tie",
+"放|fàng|mettre|to put",
+"口袋|kǒudài|poche|pocket",
+"袋子|dàizi|sac, sachet|bag (sack)",
+"手机|shǒujī|téléphone portable|mobile phone",
+"肚子|dùzi|ventre|belly",
+"耳机|ěrjī|écouteurs|earphones",
+"开胃菜|kāiwèicài|entrée|appetizer",
+"腊肠|làcháng|saucisson|cured sausage",
+"豆子|dòuzi|haricots|beans",
+"去年|qùnián|l'année dernière|last year",
+"最近|zuìjìn|récemment|recently",
+"火腿|huǒtuǐ|jambon|ham",
+"一起|yìqǐ|ensemble|together",
+"什么时候|shénme shíhòu|quand|when",
+"多久|duōjiǔ|combien de temps|how long",
+"怎么样|zěnmeyàng|comment ça va ; comment c'est|how is it",
+"起司|qǐsī|fromage|cheese",
+"地铁|dìtiě|métro|metro, subway",
+"超市|chāoshì|supermarché|supermarket",
+"小笼包|xiǎolóngbāo|xiaolongbao (raviolis soupe)|soup dumplings",
+"臭豆腐|chòu dòufu|tofu puant|stinky tofu",
+"蓝起司|lán qǐsī|fromage bleu|blue cheese",
+"可丽饼|kělìbǐng|crêpe|crêpe",
+"胡萝卜|húluóbo|carotte|carrot",
+"卤肉饭|lǔròufàn|riz au porc braisé|braised pork rice",
+"鸡排|jīpái|poulet frit|fried chicken cutlet",
+"牛排|niúpái|steak de bœuf|beef steak",
+"春卷|chūnjuǎn|rouleau de printemps|spring roll",
+"香菜|xiāngcài|coriandre|cilantro",
+"葱|cōng|oignon vert|green onion",
+"姜|jiāng|gingembre|ginger",
+"蒜|suàn|ail|garlic",
+"酱油|jiàngyóu|sauce soja|soy sauce",
+"蛋糕|dàngāo|gâteau|cake",
+"工作|gōngzuò|travail|work, job",
+"床|chuáng|lit|bed",
+"老干妈|Lǎo Gānmā|Lao Gan Ma (sauce pimentée)|Lao Gan Ma chili crisp",
+"炒饭|chǎofàn|riz sauté|fried rice",
+"沙滩|shātān|plage (sable)|sandy beach",
+"海边|hǎibiān|bord de mer|seaside",
+"爬山|páshān|randonnée en montagne|to hike a mountain",
+"威士忌|wēishìjì|whisky|whisky",
+"同事|tóngshì|collègue|colleague",
+"希望|xīwàng|espérer|to hope",
+"电梯|diàntī|ascenseur|elevator",
+"楼梯|lóutī|escalier|stairs",
+"星星|xīngxing|étoile|star",
+"月亮|yuèliang|lune|moon",
+"伯爵红茶|bójué hóngchá|thé Earl Grey|Earl Grey tea",
+"蛋黄|dànhuáng|jaune d'œuf|egg yolk",
+"筷子|kuàizi|baguettes|chopsticks",
+"叉子|chāzi|fourchette|fork",
+"刀子|dāozi|couteau|knife",
+"汤匙|tāngchí|cuillère|spoon",
+"娃娃|wáwa|poupée|doll",
+"优格|yōugé|yaourt|yogurt",
+"感冒|gǎnmào|rhume ; attraper un rhume|a cold; to catch a cold",
+"派对|pàiduì|fête, soirée|party",
+"游戏|yóuxì|jeu|game",
+"跳舞|tiàowǔ|danser|to dance",
+"礼物|lǐwù|cadeau|gift",
+"家人|jiārén|famille|family",
+"烟火|yānhuǒ|feu d'artifice|fireworks",
+"啤酒|píjiǔ|bière|beer",
+"中药|zhōngyào|médecine chinoise|Chinese medicine",
+"蓝莓|lánméi|myrtille|blueberry",
+"潜水|qiánshuǐ|plongée|to dive, scuba diving",
+"铁塔|tiětǎ|tour de fer (tour Eiffel)|iron tower (Eiffel Tower)",
+"巴黎铁塔|Bālí Tiětǎ|tour Eiffel|Eiffel Tower",
+"警察|jǐngchá|police, policier|police",
+"政府|zhèngfǔ|gouvernement|government",
+"政治|zhèngzhì|politique|politics",
+"吵架|chǎojià|se disputer|to quarrel",
+"瓜子|guāzǐ|graines à grignoter|snack seeds",
+"小鸟|xiǎoniǎo|petit oiseau|small bird",
+"万圣节|Wànshèngjié|Halloween|Halloween",
+"樱花|yīnghuā|fleur de cerisier|cherry blossom",
+"薯条|shǔtiáo|frites|french fries",
+"爆米花|bàomǐhuā|pop-corn|popcorn",
+"鬼|guǐ|fantôme|ghost",
+"坚果|jiānguǒ|noix et graines|nuts",
+"巫师|wūshī|sorcier|wizard",
+"博物馆|bówùguǎn|musée|museum",
+"罗浮宫|Luófúgōng|musée du Louvre|the Louvre",
+"偷|tōu|voler|to steal",
+"动物|dòngwù|animal|animal",
+"项链|xiàngliàn|collier|necklace",
+"明信片|míngxìnpiàn|carte postale|postcard",
+"钱包|qiánbāo|portefeuille|wallet",
+"护照|hùzhào|passeport|passport",
+"医生|yīshēng|médecin|doctor",
+"电影|diànyǐng|film|movie",
+"卡通|kǎtōng|dessin animé|cartoon",
+"主角|zhǔjiǎo|personnage principal|main character",
+"下雪|xiàxuě|neiger|to snow",
+"听音乐|tīng yīnyuè|écouter de la musique|to listen to music",
+"故事|gùshi|histoire|story",
+"圣诞节|Shèngdànjié|Noël|Christmas",
+"圣诞树|Shèngdànshù|sapin de Noël|Christmas tree",
+"香槟|xiāngbīn|champagne|champagne",
+"地毯|dìtǎn|tapis|carpet",
+"小矮人|xiǎo ǎirén|petit lutin, gnome|little gnome",
+"市集|shìjí|marché|market, fair",
+"搬家|bānjiā|déménager|to move house",
+"新家|xīnjiā|nouvelle maison|new home",
+"猫|māo|chat|cat",
+"狗|gǒu|chien|dog",
+"围巾|wéijīn|écharpe|scarf",
+"帽子|màozi|chapeau|hat",
+"手套|shǒutào|gants|gloves",
+"袜子|wàzi|chaussettes|socks",
+"巧克力|qiǎokèlì|chocolat|chocolate",
+"草莓|cǎoméi|fraise|strawberry",
+"雪人|xuěrén|bonhomme de neige|snowman",
+"橘子|júzi|mandarine, orange|mandarin orange",
+"老先生|lǎo xiānshēng|monsieur âgé|old gentleman",
+"老太太|lǎo tàitai|dame âgée|old lady",
+"站|zhàn|être debout|to stand",
+"坐|zuò|s'asseoir|to sit",
+"拿|ná|tenir, prendre|to hold, to take",
+"笑|xiào|rire, sourire|to laugh, to smile",
+"睡觉|shuìjiào|dormir|to sleep",
+"切|qiē|couper|to cut",
+"中国菜|zhōngguó cài|plat chinois|Chinese dish",
+"房间|fángjiān|pièce, chambre|room",
+"打算|dǎsuàn|avoir l'intention de|to plan to",
+"茶|chá|thé|tea",
+"水果|shuǐguǒ|fruit|fruit",
+"加拿大|Jiānádà|Canada|Canada",
+"巴黎|Bālí|Paris|Paris",
+"旁边|pángbiān|à côté|beside, next to",
+"牌|pái|tuile (mahjong)|mahjong tile",
+"准备|zhǔnbèi|préparer ; prêt|to prepare ; ready",
+"二手|èrshǒu|d'occasion|second-hand"
+];
+var WORDS = WORD_RAW.map(function(s){
+  var p = s.split("|");
+  return {zh:p[0], py:p[1], fr:p[2], en:p[3]};
+});
+var BY_ZH = {};
+WORDS.forEach(function(w){ BY_ZH[w.zh] = w; });
+function W(zh){ return BY_ZH[zh]; }
+
+/* 今年学过的字 flashcards: exactly the list Jany trimmed on
+   2026-12-20 (189 words, in her order). The dictionary above keeps
+   a few extra words the three games still use （麻将、巴黎铁塔、最近…),
+   but they no longer appear as flashcards. */
+var FLASH_ZH = [
+ "乌龙茶","葡萄","茄子","公斤","荔枝","茶壶","比较","柠檬","木瓜","酪梨",
+ "凤梨","芒果","香蕉","客厅","厨房","书房","浴室","窗户","柜子","衣柜",
+ "洗衣机","洗碗机","电脑","冰箱","烤箱","阳台","上面","下面","左边","右边",
+ "前面","后面","灯","耳环","树","雪","太阳","云","脚","鼻子",
+ "眼睛","眼镜","头","耳朵","嘴巴","手指","腿","外带","内用","好久不见",
+ "老","胖","瘦","毛衣","外套","衬衫","裙子","梳子","手表","时钟",
+ "纸巾","大","小","高","矮","年轻","健康","聪明","苹果汁","甜",
+ "辣","先生","太太","小姐","恭喜","我赢了","我输了","平手","放","口袋",
+ "袋子","肚子","耳机","开胃菜","腊肠","豆子","去年","火腿","一起","什么时候",
+ "多久","怎么样","起司","地铁","超市","小笼包","臭豆腐","蓝起司","可丽饼","胡萝卜",
+ "卤肉饭","鸡排","牛排","春卷","香菜","葱","姜","蒜","酱油","床",
+ "沙滩","海边","爬山","威士忌","同事","希望","电梯","楼梯","星星","月亮",
+ "伯爵红茶","蛋黄","筷子","叉子","刀子","汤匙","娃娃","优格","感冒","派对",
+ "游戏","跳舞","礼物","家人","烟火","啤酒","中药","蓝莓","潜水","铁塔",
+ "警察","政府","政治","吵架","小鸟","万圣节","薯条","爆米花","坚果","博物馆",
+ "罗浮宫","偷","动物","项链","明信片","护照","医生","电影","卡通","主角",
+ "下雪","听音乐","故事","圣诞节","圣诞树","香槟","地毯","小矮人","市集","搬家",
+ "围巾","帽子","手套","袜子","草莓","雪人","橘子","老先生","老太太","站",
+ "坐","拿","笑","房间","打算","旁边","牌","准备","二手"
+];
+var FLASH_WORDS = FLASH_ZH.map(function(zh){ return W(zh); }).filter(Boolean);
+
+/* ================= advent: 24 curated boxes =================
+   q = question (Chinese, with pinyin) · a = answer sentence
+   qen/qfr = question in English/French, aen/afr = answer in
+   English/French: both shown inside 看答案, so they can review
+   on their own without Jany explaining. */
+var ADVENT = [
+ {word:"中国菜", q:"你会做什么中国菜？", qen:"What Chinese dish can you cook?", qfr:"Quel plat chinois sais-tu cuisiner ?",
+  a:"马苏会做炒饭、麻婆豆腐，莱尼会做包子。",
+  aen:"Margot can make fried rice and mapo tofu. Léni can make baozi (steamed buns).",
+  afr:"Margot sait faire du riz sauté et du mapo tofu. Léni sait faire des baozi (petits pains vapeur)."},
+ {word:"房间", q:"你们的新家有几个房间？", qen:"How many rooms does your new home have?", qfr:"Combien de pièces a votre nouvelle maison ?",
+  a:"我们新家有四个房间。",
+  aen:"Our new home has four rooms.",
+  afr:"Notre nouvelle maison a quatre pièces."},
+ {word:"义大利面", q:"马苏的爸爸做什么工作？", qen:"What does Margot's dad do for work?", qfr:"Quel est le travail du papa de Margot ?",
+  a:"马苏的爸爸是买卖义大利面的。",
+  aen:"Margot's dad buys and sells pasta.",
+  afr:"Le papa de Margot achète et vend des pâtes."},
+ {type:"say", word:"可颂", prompt:"croissant", qen:"How do you say croissant in Chinese?", qfr:"Comment dit-on croissant en chinois ?",
+  a:"可颂。", aen:"croissant", afr:"croissant"},
+ {word:"芒果", q:"你最喜欢的水果是什么？", qen:"What is your favourite fruit?", qfr:"Quel est ton fruit préféré ?",
+  a:"我最喜欢的水果是芒果。",
+  aen:"My favourite fruit is mango.",
+  afr:"Mon fruit préféré, c'est la mangue."},
+ {word:"厨房", q:"厨房在哪里？", qen:"Where is the kitchen?", qfr:"Où est la cuisine ?",
+  a:"厨房在左边。",
+  aen:"The kitchen is on the left.",
+  afr:"La cuisine est à gauche."},
+ {word:"沙发", q:"你们新家的沙发是什么颜色？", qen:"What colour is the sofa in your new home?", qfr:"De quelle couleur est le canapé de votre nouvelle maison ?",
+  a:"我们新家的沙发是绿色。",
+  aen:"The sofa in our new home is green.",
+  afr:"Le canapé de notre nouvelle maison est vert."},
+ {word:"圣诞节", q:"圣诞节你打算做什么？", qen:"What do you plan to do at Christmas?", qfr:"Que comptes-tu faire à Noël ?",
+  a:"圣诞节我打算回家。",
+  aen:"At Christmas, I plan to go home.",
+  afr:"À Noël, je compte rentrer à la maison."},
+ {word:"眼镜", q:"眼睛、眼镜，一样吗？", qen:"Are 眼睛 and 眼镜 the same?", qfr:"眼睛 et 眼镜, c'est la même chose ?",
+  a:"眼睛是 eyes，眼镜是 glasses。",
+  aen:"眼睛 means “eyes”, 眼镜 means “glasses”.",
+  afr:"眼睛 veut dire « yeux », 眼镜 veut dire « lunettes »."},
+ {word:"蛋糕卷", q:"圣诞节你要做什么好吃的？", qen:"What yummy thing will you make at Christmas?", qfr:"Qu'est-ce que tu vas préparer de bon à Noël ?",
+  a:"我要做好吃的蛋糕卷。",
+  aen:"I'm going to make a yummy cake roll.",
+  afr:"Je vais faire un délicieux gâteau roulé."},
+ {word:"茉莉花茶", q:"你喜欢喝什么茶？", qen:"What tea do you like to drink?", qfr:"Quel thé aimes-tu boire ?",
+  a:"我喜欢喝茉莉花茶。",
+  aen:"I like drinking jasmine tea.",
+  afr:"J'aime boire du thé au jasmin."},
+ {type:"say", word:"好久不见", prompt:"long time no see", qen:"How do you say “long time no see” in Chinese?", qfr:"Comment dit-on « ça fait longtemps » en chinois ?",
+  a:"好久不见。", aen:"Long time no see!", afr:"Ça fait longtemps !"},
+ {word:"毛衣", q:"你今天穿什么？", qen:"What are you wearing today?", qfr:"Que portes-tu aujourd'hui ?",
+  a:"我今天穿蓝色毛衣和咖啡色裤子。",
+  aen:"Today I am wearing a blue sweater and brown trousers.",
+  afr:"Aujourd'hui, je porte un pull bleu et un pantalon marron."},
+ {word:"公司", q:"你们的新家离公司远吗？", qen:"Is your new home far from your company?", qfr:"Votre nouvelle maison est-elle loin de l'entreprise ?",
+  a:"有一点远。/ 有一点近。",
+  aen:"A little far. / A little close.",
+  afr:"Un peu loin. / Assez près."},
+ {word:"麻将", q:"麻将有东、南、西、北，还有什么牌？", qen:"Mahjong has east, south, west and north. What other tiles are there?", qfr:"Au mahjong, il y a l'est, le sud, l'ouest et le nord. Quelles autres tuiles y a-t-il ?",
+  a:"还有红中、发、白板、花牌。",
+  aen:"There are also the red dragon （红中）, the green dragon （发）, the white dragon （白板） and the flower tiles.",
+  afr:"Il y a aussi le dragon rouge （红中）, le dragon vert （发）, le dragon blanc （白板） et les tuiles fleurs."},
+ {word:"手机", q:"你的手机现在在哪里？", qen:"Where is your phone now?", qfr:"Où est ton téléphone maintenant ?",
+  a:"我的手机现在在桌上。",
+  aen:"My phone is on the table now.",
+  afr:"Mon téléphone est sur la table maintenant."},
+ {word:"小笼包", q:"你们在加拿大吃过什么？", qen:"What have you eaten in Canada?", qfr:"Qu'avez-vous mangé au Canada ?",
+  a:"我们在加拿大吃过小笼包。",
+  aen:"In Canada, we have eaten xiaolongbao (soup dumplings).",
+  afr:"Au Canada, nous avons mangé des xiaolongbao (raviolis soupe)."},
+ {word:"蓝起司", q:"谁不喜欢吃臭豆腐？", qen:"Who doesn't like stinky tofu?", qfr:"Qui n'aime pas le tofu puant ?",
+  a:"马苏不喜欢，莱尼还好，但是我们都喜欢蓝起司。",
+  aen:"Margot doesn't like it, Léni is okay with it, but we both like blue cheese.",
+  afr:"Margot ne l'aime pas, Léni ça va, mais nous aimons tous les deux le fromage bleu."},
+ {type:"say", word:"卤肉饭", prompt:"braised pork rice", qen:"How do you say “braised pork rice” in Chinese?", qfr:"Comment dit-on « riz au porc braisé » en chinois ?",
+  a:"卤肉饭。", aen:"braised pork rice", afr:"riz au porc braisé"},
+ {word:"罗浮宫", q:"罗浮宫几岁以下不用钱？", qen:"Under what age is the Louvre free?", qfr:"Jusqu'à quel âge le Louvre est-il gratuit ?",
+  a:"罗浮宫25岁以下不用钱。",
+  aen:"The Louvre is free for people under 25.",
+  afr:"Le Louvre est gratuit pour les moins de 25 ans."},
+ {word:"爆米花", q:"看电影的时候，你们吃什么？", qen:"When you watch a movie, what do you eat?", qfr:"Quand vous regardez un film, que mangez-vous ?",
+  a:"看电影的时候，我们吃爆米花。",
+  aen:"When we watch a movie, we eat popcorn.",
+  afr:"Quand nous regardons un film, nous mangeons du pop-corn."},
+ {word:"下雪", q:"今年巴黎下雪了吗？", qen:"Has it snowed in Paris this year?", qfr:"A-t-il neigé à Paris cette année ?",
+  a:"今年巴黎还没下雪。",
+  aen:"It hasn't snowed in Paris yet this year.",
+  afr:"Il n'a pas encore neigé à Paris cette année."},
+ {word:"小矮人", q:"马苏在哪里买小矮人？", qen:"Where does Margot buy the gnome?", qfr:"Où Margot achète-t-elle le gnome ?",
+  a:"马苏在马赛的圣诞市集买小矮人。",
+  aen:"Margot buys the gnome at the Christmas market in Marseille.",
+  afr:"Margot achète le gnome au marché de Noël de Marseille."},
+ {word:"圣诞树", q:"你喜欢真的圣诞树还是假的圣诞树？", qen:"Do you like a real Christmas tree or a fake one?", qfr:"Tu aimes les vrais sapins de Noël ou les faux ?",
+  a:"我喜欢真的圣诞树。我都喜欢。",
+  aen:"I like a real Christmas tree. I like both.",
+  afr:"J'aime les vrais sapins de Noël. J'aime les deux."}
+];
+
+/* ================= gifts: guess with Chinese clues ================= */
+var GIFTS = [
+ {word:"小矮人", clues:[
+   ["我很小。","Je suis petit.","I am small."],
+   ["我在桌子上面。","Je suis sur la table.","I am on the table."],
+   ["你们每年买一个我。","Chaque année, vous en achetez un nouveau.","Every year you buy a new one of me."],
+   ["你们在圣诞市集买我。","Vous m'achetez au marché de Noël.","You buy me at the Christmas market."]]},
+ {word:"麻将", clues:[
+   ["我们一起玩这个游戏。","Nous jouons à ce jeu ensemble.","We play this game together."],
+   ["我有东、南、西、北。","J'ai l'est, le sud, l'ouest et le nord.","I have east, south, west and north."],
+   ["有人赢，有人输。平手也可以。","Quelqu'un gagne, quelqu'un perd, ou c'est nul.","Someone wins, someone loses, or it is a tie."],
+   ["你们和中国朋友一起玩我。","Vous jouez avec vos amis chinois.","You play me with your Chinese friends."]]},
+ {word:"芒果", clues:[
+   ["我是水果。","Je suis un fruit.","I am a fruit."],
+   ["我是黄色的，很甜。","Je suis jaune et très sucré.","I am yellow and very sweet."],
+   ["我不是香蕉，马苏不喜欢香蕉。","Je ne suis pas une banane.","I am not a banana."],
+   ["我是你们最喜欢的水果。","Je suis votre fruit préféré.","I am your favourite fruit."]]},
+ {word:"茶壶", clues:[
+   ["我在厨房里。","Je suis dans la cuisine.","I am in the kitchen."],
+   ["茶在我的里面。","Le thé est à l'intérieur de moi.","Tea is inside me."],
+   ["茶可以放在我里面。","On peut y mettre du thé au jasmin ou du oolong.","Jasmine or oolong tea can go in me."],
+   ["你们在法国买了我。","Vous en avez un, acheté en France.","You have one, bought in France."]]},
+ {word:"耳环", clues:[
+   ["我很小。","Je suis petit.","I am small."],
+   ["我在耳朵上面。","Je suis sur l'oreille.","I am on the ear."],
+   ["女生戴我。","Les femmes me portent.","Women wear me."],
+   ["项链是我的朋友。","Le collier est mon ami.","The necklace is my friend."]]},
+ {word:"香槟", clues:[
+   ["我是酒，在瓶子里面。","Je suis un vin, dans une bouteille.","I am a wine, in a bottle."],
+   ["派对的时候喝我。","On me boit pendant les fêtes.","People drink me at parties."],
+   ["我不是葡萄酒，也不是啤酒。","Je ne suis ni du vin rouge ni de la bière.","I am not wine or beer."],
+   ["圣诞节和新年喝我。恭喜！","On me boit à Noël et au Nouvel An.","People drink me at Christmas and New Year."]]},
+ {word:"老干妈", clues:[
+   ["我很辣。","Je suis très piquant.","I am very spicy."],
+   ["我在瓶子里面。","Je suis dans un bocal.","I am in a jar."],
+   ["炒饭放一点我，很好吃。","Un peu de moi dans le riz sauté, c'est délicieux.","A little of me in fried rice is delicious."],
+   ["我的名字里有「妈」。","Il y a « maman » dans mon nom.","My name has 'mom' in it."]]},
+ {word:"威士忌", clues:[
+   ["我是酒，在瓶子里面。","Je suis un alcool, dans une bouteille.","I am a spirit, in a bottle."],
+   ["我不是葡萄酒，也不是香槟。","Je ne suis ni du vin ni du champagne.","I am not wine or champagne."],
+   ["莱尼喜欢买我。","Léni aime m'acheter.","Léni likes buying me."],
+   ["我是黄色的酒。","Je suis un alcool doré.","I am a golden spirit."]]},
+ {word:"铁塔", clues:[
+   ["我很高。","Je suis très haut.","I am very tall."],
+   ["我在巴黎。","Je suis à Paris.","I am in Paris."],
+   ["晚上我有很多灯，很好看。","Le soir, j'ai beaucoup de lumières.","At night I have many lights."],
+   ["很多人看我、拍我。","Beaucoup de gens viennent me voir.","Many people come to see me."]]},
+ {word:"圣诞树", clues:[
+   ["我是树，我是绿色的。","Je suis un arbre, je suis vert.","I am a tree, I am green."],
+   ["礼物在我的下面。","Les cadeaux sont sous moi.","The gifts are under me."],
+   ["我上面有很多灯。","J'ai beaucoup de décorations et de lumières.","I have many decorations and lights."],
+   ["有人喜欢真的我，有人喜欢假的我。你们呢？","Vrai ou faux ? Et vous ?","Real or fake? What about you?"]]}
+];
+</script>
+
+<script>
+/* ================= state ================= */
+var state = {
+  score:{M:0,L:0}, turn:"M", pinyin:true, hint:"en", tab:"advent"
+};
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+function meaning(w){ return state.hint==="fr" ? w.fr : w.en; }
+function meaningBoth(w){ return '<div class="a-mean">'+esc(meaning(w))+'</div>'; }
+function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;} return a; }
+
+/* snow */
+(function(){
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var box=$("snow"), html="";
+  for(var i=0;i<70;i++){
+    var s=(Math.random()*4+2).toFixed(1);
+    html+='<i style="left:'+(Math.random()*100)+'%;width:'+s+'px;height:'+s+'px;animation-duration:'+(Math.random()*9+7).toFixed(1)+'s;animation-delay:-'+(Math.random()*12).toFixed(1)+'s;opacity:'+(Math.random()*.55+.3).toFixed(2)+'"></i>';
+  }
+  box.innerHTML=html;
+})();
+
+/* speech: Taiwan Mandarin */
+function speak(text){
+  try{
+    var u=new SpeechSynthesisUtterance(text);
+    u.lang="zh-TW"; u.rate=.82;
+    var vs=speechSynthesis.getVoices();
+    for(var i=0;i<vs.length;i++){ if(/zh[-_]TW/i.test(vs[i].lang)){ u.voice=vs[i]; break; } }
+    speechSynthesis.cancel(); speechSynthesis.speak(u);
+  }catch(e){}
+}
+if ("speechSynthesis" in window) speechSynthesis.getVoices();
+
+/* ================= scoreboard ================= */
+function renderScores(){
+  $("scoreM").textContent=state.score.M;
+  $("scoreL").textContent=state.score.L;
+  $("playerM").classList.toggle("active",state.turn==="M");
+  $("playerL").classList.toggle("active",state.turn==="L");
+  var name=state.turn==="M"?"马苏":"莱尼";
+  $("turnLabel").innerHTML="换 <b>"+name+"</b>";
+}
+function burst(x,y){
+  var glyphs=["★","❄","●","★","❄"];
+  var colors=["#e9b44c","#ffffff","#ff8f8f","#7fd8c8"];
+  for(var i=0;i<16;i++){
+    var s=document.createElement("span");
+    s.className="burst"; s.textContent=glyphs[i%glyphs.length];
+    s.style.left=x+"px"; s.style.top=y+"px";
+    s.style.color=colors[i%colors.length];
+    s.style.setProperty("--dx",(Math.random()*260-130)+"px");
+    s.style.setProperty("--dy",(Math.random()*-190-30)+"px");
+    document.body.appendChild(s);
+    (function(el){ setTimeout(function(){ el.remove(); },1250); })(s);
+  }
+}
+function award(player,points,ev){
+  state.score[player]+=points;
+  renderScores();
+  var x=window.innerWidth/2, y=window.innerHeight/3;
+  if(ev && ev.clientX){ x=ev.clientX; y=ev.clientY; }
+  burst(x,y);
+}
+function nextTurn(){ state.turn = state.turn==="M" ? "L" : "M"; renderScores(); }
+
+/* controls */
+/* pinyin is always on: every character carries its pinyin (ruby, below) */
+function applyPinyin(){
+  document.querySelectorAll(".rq-py").forEach(function(el){
+    el.classList.toggle("hide",!state.pinyin);
+  });
+  document.querySelectorAll(".a-py,.g-py,.b-py").forEach(function(el){
+    el.style.display=state.pinyin?"":"none";
+  });
+}
+function setHint(lang){
+  state.hint=lang;
+  $("hintFr").classList.toggle("on",lang==="fr");
+  $("hintEn").classList.toggle("on",lang==="en");
+  refreshHints();
+}
+$("hintFr").addEventListener("click",function(){ setHint("fr"); });
+$("hintEn").addEventListener("click",function(){ setHint("en"); });
+$("swapTurn").addEventListener("click",nextTurn);
+
+/* tabs */
+function setTab(name){
+  state.tab=name;
+  document.body.dataset.tab=name;
+  document.querySelectorAll(".tab").forEach(function(t){ t.classList.toggle("on",t.dataset.tab===name); });
+  document.querySelectorAll(".panel").forEach(function(p){ p.classList.toggle("on",p.id==="panel-"+name); });
+  window.scrollTo({top:0,behavior:"instant"});
+}
+document.querySelectorAll(".tab").forEach(function(t){
+  t.addEventListener("click",function(){ setTab(t.dataset.tab); });
+});
+
+/* ================= GAME 1: advent ================= */
+var doorState = ADVENT.map(function(){ return {done:false,winner:null}; });
+var currentDoor = -1, doorAwarded=false;
+
+function renderDoors(){
+  var box=$("doors"); box.innerHTML="";
+  ADVENT.forEach(function(item,i){
+    var b=document.createElement("button");
+    b.type="button";
+    var st=doorState[i];
+    if(st.done){
+      b.className="door done "+(st.winner==="M"?"wm":st.winner==="L"?"wl":"wn");
+      var who=st.winner==="M"?'<span class="d-who m">马苏 +1</span>':st.winner==="L"?'<span class="d-who l">莱尼 +1</span>':'<span class="d-who n">都不会</span>';
+      b.innerHTML='<span class="d-num-sm">第 '+(i+1)+' 格</span><span class="d-word">'+esc(item.word)+'</span>'+who;
+      b.setAttribute("aria-label","第"+(i+1)+"格 "+item.word);
+    }else{
+      b.className="door c"+(i%5);
+      b.innerHTML='<span class="d-star">★</span><span>'+(i+1)+'</span>';
+      b.setAttribute("aria-label","打开第"+(i+1)+"格");
+    }
+    b.addEventListener("click",function(){ openDoor(i); });
+    box.appendChild(b);
+  });
+  var done=doorState.filter(function(d){return d.done;}).length;
+  $("adventProgress").innerHTML="开了 <b>"+done+" / 24</b>。"+(done===24?"都开了，恭喜！":"还有 "+(24-done)+" 格。");
+}
+function answerHTML(item){
+  return '<span class="a-label">答案 · Answer · Réponse</span>'+
+         '<span class="a-zh a-sentence">'+esc(item.a)+'</span>'+
+         '<div class="a-mean" lang="en">'+esc(item.aen)+'</div>'+
+         '<div class="a-mean-fr" lang="fr">'+esc(item.afr)+'</div>'+
+         '<div class="a-qtrans"><span class="a-label">问题 · Question</span><br>'+
+         '<span lang="en">'+esc(item.qen)+'</span><br>'+
+         '<span class="fr" lang="fr">'+esc(item.qfr)+'</span></div>';
+}
+function openDoor(i,keep){
+  var wasAnswerOn=$("aqAnswer").classList.contains("on");
+  currentDoor=i; doorAwarded=doorState[i].done;
+  var item=ADVENT[i];
+  var tag=$("aqTag"), main=$("aqMain"), hint=$("aqHint");
+  tag.className="q-tag";
+  tag.textContent="第 "+(i+1)+" 格 · 换 "+(state.turn==="M"?"马苏":"莱尼");
+  if(item.type==="say"){
+    main.innerHTML=esc(item.prompt)+' 中文怎么说？';
+  }else{
+    main.innerHTML=esc(item.q);
+  }
+  /* No English/French under the question itself: they read the pinyin
+     to work out the meaning first. The English + French for both the
+     question and the answer are inside 看答案, for reviewing alone. */
+  hint.textContent="";
+  hint.style.display="none";
+  $("aqAnswer").className="q-answer"+((keep&&wasAnswerOn)||doorAwarded?" on":"");
+  $("aqAnswer").innerHTML=answerHTML(item);
+  $("aqReveal").style.display=doorAwarded?"none":"";
+  $("aqAwardRow").style.display=doorAwarded?"none":"flex";
+  $("adventQ").classList.add("on");
+  if(!keep && window.innerWidth<=640){
+    setTimeout(function(){ $("adventQ").scrollIntoView({behavior:"smooth",block:"start"}); },60);
+  }
+}
+$("aqReveal").addEventListener("click",function(){ $("aqAnswer").classList.add("on"); $("aqReveal").style.display="none"; });
+function finishDoor(winner,ev){
+  if(currentDoor<0||doorAwarded) return;
+  doorAwarded=true;
+  doorState[currentDoor]={done:true,winner:winner};
+  $("aqAnswer").classList.add("on");
+  $("aqReveal").style.display="none";
+  $("aqAwardRow").style.display="none";
+  if(winner) award(winner,1,ev);
+  renderDoors();
+  nextTurn();
+}
+$("aqAwardM").addEventListener("click",function(ev){ finishDoor("M",ev); });
+$("aqAwardL").addEventListener("click",function(ev){ finishDoor("L",ev); });
+$("aqNone").addEventListener("click",function(ev){ finishDoor(null,ev); });
+
+/* ================= GAME 2: snowball race ================= */
+var ORN_POS=[[100,58],[78,92],[124,92],[64,130],[100,126],[138,130],[52,172],[86,170],[118,170],[150,172]];
+var treeCount={M:0,L:0}, treeOrns={M:[],L:[]}, raceDeck=[], raceIdx=-1, raceWord=null, raceDir="fr", raceMode="fr", raceAwarded=true, raceWon=false;
+var pendingOrn=null, raceNextTimer=null;
+
+/* ornaments the winner can choose from, drawn centred on 0,0 */
+var ORNAMENTS=[
+  {id:"red",  name:"红球"},
+  {id:"star", name:"星星"},
+  {id:"blue", name:"蓝球"},
+  {id:"snow", name:"雪花"},
+  {id:"pink", name:"粉红球"},
+  {id:"bell", name:"铃铛"},
+  {id:"gift", name:"礼物"},
+  {id:"candy",name:"糖果"}
+];
+function ornInner(id){
+  function ball(color){
+    return '<rect x="-3.5" y="-14" width="7" height="5" rx="1.5" fill="#c98f1f"/>'+
+      '<circle cx="0" cy="1" r="10.5" fill="'+color+'" stroke="rgba(0,0,0,.18)" stroke-width="1.2"/>'+
+      '<circle cx="-3.5" cy="-2.5" r="3" fill="#fff" opacity=".55"/>';
+  }
+  if(id==="red") return ball("#d64550");
+  if(id==="blue") return ball("#2b6f8e");
+  if(id==="pink") return ball("#ef8fb5");
+  if(id==="star") return '<polygon points="0,-12.5 3,-4.6 11.5,-4.2 4.9,1.4 7.2,9.8 0,5.2 -7.2,9.8 -4.9,1.4 -11.5,-4.2 -3,-4.6" fill="#e9b44c" stroke="#c98f1f" stroke-width="1.4" stroke-linejoin="round"/>';
+  if(id==="snow") return '<g stroke="#bfe3f2" stroke-width="2.6" stroke-linecap="round">'+
+    '<line x1="0" y1="-11" x2="0" y2="11"/><line x1="-9.5" y1="-5.5" x2="9.5" y2="5.5"/><line x1="-9.5" y1="5.5" x2="9.5" y2="-5.5"/></g>'+
+    '<circle cx="0" cy="0" r="2.6" fill="#fff"/>';
+  if(id==="bell") return '<rect x="-3" y="-13" width="6" height="4.5" rx="1.5" fill="#c98f1f"/>'+
+    '<path d="M-8 6 C-8 -3.5 -4 -9 0 -9 C4 -9 8 -3.5 8 6 L10.5 9.5 L-10.5 9.5 Z" fill="#e9b44c" stroke="#c98f1f" stroke-width="1.2"/>'+
+    '<circle cx="0" cy="12.5" r="3" fill="#d64550"/>';
+  if(id==="gift") return '<circle cx="-4.2" cy="-10.5" r="3.4" fill="#e9b44c"/><circle cx="4.2" cy="-10.5" r="3.4" fill="#f0c068"/>'+
+    '<rect x="-9" y="-4" width="18" height="15" rx="1.5" fill="#c63b3b"/>'+
+    '<rect x="-10.5" y="-9" width="21" height="5.5" rx="1.5" fill="#9e2b2b"/>'+
+    '<rect x="-2" y="-9" width="4" height="20" fill="#e9b44c"/>';
+  if(id==="candy"){
+    var d='M5 12 V-5 a5.5 5.5 0 1 0 -11 0';
+    return '<path d="'+d+'" fill="none" stroke="#fff8ec" stroke-width="6.5" stroke-linecap="round"/>'+
+      '<path d="'+d+'" fill="none" stroke="#d64550" stroke-width="6.5" stroke-linecap="round" stroke-dasharray="4 5.5"/>';
+  }
+  return ball("#d64550");
+}
+
+function treeSVG(player){
+  var orns=ORN_POS.map(function(p,i){
+    var chosen=treeOrns[player][i];
+    if(chosen){
+      return '<g transform="translate('+p[0]+' '+p[1]+')"><g class="orn" data-orn="'+i+'">'+ornInner(chosen)+'</g></g>';
+    }
+    return '<circle class="orn off" data-orn="'+i+'" cx="'+p[0]+'" cy="'+p[1]+'" r="8" fill="#e7e2d2" stroke="rgba(0,0,0,.1)" stroke-width="1.2"/>';
+  }).join("");
+  return '<svg class="tree-svg" viewBox="0 0 200 235" role="img" aria-label="圣诞树">'+
+    '<path d="M100 22 L142 96 L58 96Z" fill="#1e6b4f"/>'+
+    '<path d="M100 62 L156 148 L44 148Z" fill="#17573f"/>'+
+    '<path d="M100 104 L168 196 L32 196Z" fill="#124433"/>'+
+    '<rect x="90" y="196" width="20" height="26" rx="3" fill="#7a4a2b"/>'+
+    '<path d="M100 4 l5.5 12 13 1.6 -9.6 8.8 2.6 12.8 -11.5-6.4 -11.5 6.4 2.6-12.8 -9.6-8.8 13-1.6Z" fill="#e9b44c"/>'+
+    orns+'</svg>';
+}
+function renderTrees(popPlayer){
+  $("treeM").innerHTML=treeSVG("M");
+  $("treeL").innerHTML=treeSVG("L");
+  $("treeCountM").textContent=treeCount.M+" / 10";
+  $("treeCountL").textContent=treeCount.L+" / 10";
+  if(popPlayer){
+    var card=$(popPlayer==="M"?"treeM":"treeL");
+    var idx=Math.min(treeCount[popPlayer],10)-1;
+    var el=card.querySelector('[data-orn="'+idx+'"]');
+    if(el) el.classList.add("pop");
+  }
+}
+/* snowball deck: only these 50 words */
+var SNOWBALL_ZH=["葡萄","茄子","公斤","茶壶","客厅","厨房","浴室","窗户","柜子","电脑","洗衣机","烤箱","冰箱","上面","下面","左边","右边","前面","后面","耳环","树","下雪","太阳","眼镜","胖","瘦","外套","高","矮","先生","太太","小姐","恭喜","平手","最近","胡萝卜","春卷","电梯","筷子","叉子","感冒","巴黎铁塔","警察","政治","爆米花","香槟","地毯","帽子","房间","旁边"];
+function reshuffleDeck(){
+  raceDeck=shuffle(SNOWBALL_ZH.map(function(zh){ return W(zh); }).filter(Boolean)); raceIdx=-1;
+  $("raceProgress").innerHTML="有 <b>"+raceDeck.length+"</b> 个字。";
+}
+document.querySelectorAll("[data-mode]").forEach(function(b){
+  b.addEventListener("click",function(){
+    raceMode=b.dataset.mode;
+    document.querySelectorAll("[data-mode]").forEach(function(x){ x.classList.toggle("on",x===b); });
+    raceNext();
+  });
+});
+$("raceReshuffle").addEventListener("click",function(){ reshuffleDeck(); raceNext(); });
+
+/* ornament picker: the winner chooses what goes on their tree */
+$("ornGrid").innerHTML=ORNAMENTS.map(function(o){
+  return '<button class="orn-choice" type="button" data-orn-id="'+o.id+'" aria-label="'+o.name+'">'+
+    '<svg viewBox="-15 -15 30 30" aria-hidden="true">'+ornInner(o.id)+'</svg>'+
+    '<span class="oc-name">'+o.name+'</span></button>';
+}).join("");
+document.querySelectorAll(".orn-choice").forEach(function(b){
+  b.addEventListener("click",function(ev){ chooseOrnament(b.dataset.ornId,ev); });
+});
+function closeOrnPicker(){ $("ornPicker").classList.remove("on"); }
+function hangOrnament(player,id){
+  treeOrns[player].push(id);
+  treeCount[player]=treeOrns[player].length;
+  renderTrees(player);
+  return treeCount[player]>=10 && !raceWon;
+}
+function showRaceWin(player){
+  raceWon=true;
+  var name=player==="M"?"马苏":"莱尼";
+  var other=player==="M"?"莱尼":"马苏";
+  $("raceWinText").textContent="恭喜 "+name+"，你赢了！";
+  $("raceWinSub").textContent=name+" 的树有 10 个了！"+other+"，没关系，再玩一次！ Félicitations !";
+  $("raceWin").classList.add("on");
+  burst(window.innerWidth/2,window.innerHeight/2.6);
+}
+function chooseOrnament(id,ev){
+  if(!pendingOrn) return;
+  var player=pendingOrn;
+  pendingOrn=null;
+  closeOrnPicker();
+  var won=hangOrnament(player,id);
+  if(ev && ev.clientX) burst(ev.clientX,ev.clientY);
+  if(won) showRaceWin(player);
+  else raceNextTimer=setTimeout(function(){ if(state.tab==="race") raceNext(); },1000);
+}
+
+function raceNext(){
+  if(raceNextTimer){ clearTimeout(raceNextTimer); raceNextTimer=null; }
+  if(pendingOrn){
+    /* teacher skipped the choice: hang a random ornament so the point still lands on the tree */
+    var p=pendingOrn;
+    pendingOrn=null;
+    closeOrnPicker();
+    if(hangOrnament(p,ORNAMENTS[Math.floor(Math.random()*ORNAMENTS.length)].id)){
+      showRaceWin(p);
+      return;
+    }
+  }
+  closeOrnPicker();
+  $("raceAwardM").disabled=false;
+  $("raceAwardL").disabled=false;
+  if(raceIdx+1>=raceDeck.length) reshuffleDeck();
+  raceIdx++;
+  raceWord=raceDeck[raceIdx];
+  raceAwarded=false;
+  raceDir = raceMode;
+  var main=$("rqMain"), py=$("rqPinyin"), ask=$("rqAsk"), tag=$("rqTag");
+  $("rqAnswer").className="race-answer";
+  $("rqAnswer").innerHTML='<span class="a-zh">'+esc(raceWord.zh)+'</span>'+meaningBoth(raceWord);
+  if(raceDir==="zh"){
+    tag.textContent="第 "+(raceIdx+1)+" 题 · 说意思";
+    main.className="rq-main zh"; main.textContent=raceWord.zh;
+    py.textContent="";
+    ask.textContent="What does this mean? Answer fast!";
+  }else{
+    tag.textContent="第 "+(raceIdx+1)+" 题 · 说中文";
+    var promptText=meaning(raceWord);
+    main.className="rq-main"+(promptText.length>22?" xlong":promptText.length>13?" long":"");
+    main.textContent=promptText;
+    py.textContent="";
+    ask.textContent="How do you say it in Chinese? Answer fast!";
+  }
+  $("raceProgress").innerHTML="第 <b>"+(raceIdx+1)+"</b> / "+raceDeck.length+" 个字";
+}
+$("raceNext").addEventListener("click",function(){ raceNext(); });
+$("raceReveal").addEventListener("click",function(){ $("rqAnswer").classList.add("on"); });
+
+function throwSnowball(fromPlayer){
+  var stage=$("raceQ"), ball=document.createElement("div");
+  ball.className="snowball";
+  var w=stage.clientWidth;
+  ball.style.left=(fromPlayer==="M"?"6%":"88%");
+  ball.style.top="16px";
+  stage.appendChild(ball);
+  var dx=(fromPlayer==="M"?1:-1)*(w*0.78);
+  ball.animate([
+    {transform:"translate(0,0)",opacity:1},
+    {transform:"translate("+(dx/2)+"px,-34px)",opacity:1,offset:.55},
+    {transform:"translate("+dx+"px,26px)",opacity:0}
+  ],{duration:640,easing:"ease-out"}).onfinish=function(){ ball.remove(); };
+}
+function raceAward(player,ev){
+  if(!raceWord||raceAwarded||pendingOrn) return;
+  raceAwarded=true;
+  pendingOrn=player;
+  award(player,1,ev);
+  throwSnowball(player);
+  $("rqAnswer").classList.add("on");
+  $("raceAwardM").disabled=true;
+  $("raceAwardL").disabled=true;
+  var name=player==="M"?"马苏":"莱尼";
+  $("opAnswer").innerHTML=$("rqAnswer").innerHTML;
+  $("opTitle").innerHTML='<span class="who-'+player.toLowerCase()+'">'+name+'</span>对了！选一个';
+  $("ornPicker").classList.add("on");
+}
+$("raceAwardM").addEventListener("click",function(ev){ raceAward("M",ev); });
+$("raceAwardL").addEventListener("click",function(ev){ raceAward("L",ev); });
+function resetRace(){
+  treeCount={M:0,L:0}; treeOrns={M:[],L:[]}; pendingOrn=null; raceWon=false;
+  closeOrnPicker();
+  $("raceWin").classList.remove("on");
+  renderTrees(); reshuffleDeck(); raceNext();
+}
+$("raceReset").addEventListener("click",resetRace);
+$("raceContinue").addEventListener("click",function(){
+  raceWon=false; $("raceWin").classList.remove("on"); raceNext();
+});
+
+/* timer */
+var timerId=null, timerLeft=0;
+function stopTimer(){ if(timerId) clearInterval(timerId); timerId=null; }
+$("timer30").addEventListener("click",function(){
+  stopTimer(); timerLeft=30;
+  var el=$("timerNum"); el.textContent=timerLeft; el.classList.remove("low");
+  timerId=setInterval(function(){
+    timerLeft--;
+    el.textContent=Math.max(timerLeft,0);
+    el.classList.toggle("low",timerLeft<=5);
+    if(timerLeft<=0){ stopTimer(); el.textContent="时间到！"; }
+  },1000);
+});
+$("timerStop").addEventListener("click",function(){ stopTimer(); $("timerNum").textContent="--"; });
+
+/* ================= GAME 4: guess the gift =================
+   Chinese + pinyin only: no English/French hints in this game.
+   After all 10 gifts are answered, every gift's picture appears. */
+var GIFT_ART = {
+"小矮人":'<circle cx="100" cy="80" r="64" fill="#fdf0d8"/><ellipse cx="100" cy="146" rx="52" ry="8" fill="#e8dcc4"/><path d="M100 10 C114 38 128 60 137 82 L63 82 C72 60 86 38 100 10Z" fill="#c63b3b"/><path d="M100 10 C105 24 110 38 114 52 L88 52 C91 38 95 24 100 10Z" fill="#e9b44c" opacity=".55"/><circle cx="100" cy="15" r="11" fill="#fff8ec"/><rect x="57" y="78" width="86" height="15" rx="7.5" fill="#9e2b2b"/><ellipse cx="100" cy="103" rx="13" ry="10" fill="#f2c29b"/><path d="M65 92 C61 125 78 145 100 153 C122 145 139 125 135 92 C123 105 112 109 100 109 C88 109 77 105 65 92Z" fill="#f4efe4"/><path d="M78 118 C82 133 90 143 100 148 M122 118 C118 133 110 143 100 148" stroke="#ddd3bd" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="100" cy="127" r="5.5" fill="#e9b44c"/>',
+"麻将":'<circle cx="100" cy="80" r="64" fill="#fdf0d8"/><ellipse cx="100" cy="142" rx="66" ry="8" fill="#e8dcc4"/><g font-family="Noto Serif SC,serif" font-weight="900" text-anchor="middle"><g transform="rotate(-7 48 92)"><rect x="24" y="52" width="48" height="80" rx="9" fill="#fff" stroke="#d8cdb2" stroke-width="2"/><rect x="24" y="118" width="48" height="14" rx="7" fill="#1e6b4f"/><text x="48" y="104" font-size="36" fill="#26312b">东</text></g><g><rect x="76" y="38" width="48" height="84" rx="9" fill="#fff" stroke="#d8cdb2" stroke-width="2"/><rect x="76" y="108" width="48" height="14" rx="7" fill="#1e6b4f"/><text x="100" y="94" font-size="38" fill="#c63b3b">中</text></g><g transform="rotate(7 152 92)"><rect x="128" y="52" width="48" height="80" rx="9" fill="#fff" stroke="#d8cdb2" stroke-width="2"/><rect x="128" y="118" width="48" height="14" rx="7" fill="#1e6b4f"/><text x="152" y="104" font-size="36" fill="#1e6b4f">发</text></g></g>',
+"芒果":'<circle cx="100" cy="80" r="64" fill="#fdf0d8"/><ellipse cx="100" cy="146" rx="52" ry="8" fill="#e8dcc4"/><path d="M102 36 C134 36 154 62 150 95 C146 128 125 147 97 147 C67 147 48 125 52 92 C56 59 73 36 102 36Z" fill="#f2a93b"/><circle cx="128" cy="104" r="30" fill="#e2703a" opacity=".45"/><ellipse cx="78" cy="76" rx="13" ry="26" fill="#fff8ec" opacity=".5" transform="rotate(-18 78 76)"/><path d="M100 38 C100 28 104 22 112 18" stroke="#7a4a21" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M110 20 C126 6 146 10 150 14 C142 30 122 34 110 20Z" fill="#1e6b4f"/><path d="M114 20 C126 16 138 15 146 15" stroke="#2e8b66" stroke-width="3" fill="none" stroke-linecap="round"/>',
+"茶壶":'<circle cx="100" cy="80" r="64" fill="#fdf0d8"/><ellipse cx="100" cy="144" rx="58" ry="8" fill="#e8dcc4"/><path d="M72 52 C66 42 74 36 70 26 M100 50 C94 40 102 34 98 24 M126 52 C120 42 128 36 124 26" stroke="#9fc6b8" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M52 96 C34 92 22 78 20 62 C36 66 50 76 58 88Z" fill="#17806f"/><path d="M146 88 C168 82 178 98 170 114 C164 126 152 128 144 124" stroke="#17806f" stroke-width="11" fill="none" stroke-linecap="round"/><ellipse cx="100" cy="106" rx="54" ry="40" fill="#1f9d8a"/><path d="M72 76 C84 64 116 64 128 76 C116 84 84 84 72 76Z" fill="#17806f"/><circle cx="100" cy="66" r="8" fill="#e9b44c"/><circle cx="78" cy="108" r="6" fill="#e9b44c"/><circle cx="100" cy="120" r="6" fill="#fff8ec"/><circle cx="122" cy="108" r="6" fill="#e9b44c"/><rect x="76" y="140" width="48" height="7" rx="3.5" fill="#14532d"/>',
+"耳环":'<circle cx="100" cy="80" r="64" fill="#fdf0d8"/><ellipse cx="100" cy="146" rx="52" ry="8" fill="#e8dcc4"/><g stroke="#c98f1f" fill="none" stroke-linecap="round"><path d="M70 30 C58 44 58 58 70 66" stroke-width="5"/><path d="M130 30 C118 44 118 58 130 66" stroke-width="5"/><circle cx="70" cy="102" r="30" stroke-width="7"/><circle cx="130" cy="102" r="30" stroke-width="7"/></g><circle cx="70" cy="68" r="7" fill="#e9b44c"/><circle cx="130" cy="68" r="7" fill="#e9b44c"/><path d="M70 92 C80 106 82 116 70 126 C58 116 60 106 70 92Z" fill="#c63b3b"/><path d="M130 92 C140 106 142 116 130 126 C118 116 120 106 130 92Z" fill="#c63b3b"/><circle cx="65" cy="108" r="3.5" fill="#fff8ec" opacity=".85"/><circle cx="125" cy="108" r="3.5" fill="#fff8ec" opacity=".85"/><path d="M38 44 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3Z" fill="#e9b44c"/><path d="M162 36 l2.4 6.4 6.4 2.4 -6.4 2.4 -2.4 6.4 -2.4 -6.4 -6.4 -2.4 6.4 -2.4Z" fill="#e9b44c"/>',
+"香槟":'<circle cx="100" cy="80" r="64" fill="#fdf0d8"/><ellipse cx="100" cy="148" rx="58" ry="8" fill="#e8dcc4"/><path d="M52 22 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3Z" fill="#e9b44c"/><circle cx="116" cy="26" r="4" fill="#e9b44c"/><circle cx="130" cy="44" r="3" fill="#e9b44c"/><rect x="66" y="30" width="22" height="16" rx="4" fill="#c98f1f" transform="rotate(-24 77 38)"/><path d="M70 52 L84 52 L84 72 C96 82 100 90 100 104 L100 142 C100 148 96 150 90 150 L64 150 C58 150 54 148 54 142 L54 104 C54 90 58 82 70 72Z" fill="#14532d"/><rect x="68" y="44" width="18" height="34" rx="4" fill="#e9b44c"/><rect x="63" y="104" width="28" height="32" rx="4" fill="#fff8ec"/><circle cx="77" cy="120" r="8" fill="#c63b3b"/><rect x="59" y="86" width="7" height="54" rx="3.5" fill="#fff8ec" opacity=".28"/><path d="M122 58 L154 58 L149 104 C147 114 129 114 127 104Z" fill="#f7d774" stroke="#c98f1f" stroke-width="3"/><circle cx="134" cy="96" r="3.4" fill="#fff8ec"/><circle cx="142" cy="82" r="2.8" fill="#fff8ec"/><circle cx="136" cy="70" r="2.4" fill="#fff8ec"/><path d="M138 114 L138 140 M124 144 L152 144" stroke="#c98f1f" stroke-width="5" stroke-linecap="round"/>',
+"老干妈":'<circle cx="100" cy="80" r="64" fill="#fdf0d8"/><ellipse cx="100" cy="148" rx="52" ry="8" fill="#e8dcc4"/><rect x="60" y="28" width="80" height="20" rx="7" fill="#c98f1f"/><path d="M72 31 L72 45 M86 31 L86 45 M100 31 L100 45 M114 31 L114 45 M128 31 L128 45" stroke="#a87414" stroke-width="4" stroke-linecap="round"/><rect x="54" y="48" width="92" height="100" rx="15" fill="#a51f1f"/><rect x="54" y="48" width="92" height="100" rx="15" fill="#c63b3b" opacity=".45"/><circle cx="72" cy="64" r="4" fill="#7e1414"/><circle cx="128" cy="60" r="4.5" fill="#7e1414"/><circle cx="70" cy="136" r="4.5" fill="#7e1414"/><circle cx="130" cy="134" r="4" fill="#7e1414"/><circle cx="100" cy="140" r="3.6" fill="#e9b44c"/><rect x="68" y="74" width="64" height="52" rx="9" fill="#fff8ec"/><path d="M78 112 C92 118 116 112 124 92 C110 92 88 98 78 112Z" fill="#c63b3b"/><path d="M122 94 C126 86 132 82 138 82 C136 90 130 95 122 94Z" fill="#1e6b4f"/><path d="M86 108 C96 111 108 107 116 99" stroke="#ff9a8a" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="63" y="56" width="9" height="82" rx="4.5" fill="#fff8ec" opacity=".3"/>',
+"威士忌":'<circle cx="100" cy="80" r="64" fill="#fdf0d8"/><ellipse cx="100" cy="148" rx="58" ry="8" fill="#e8dcc4"/><rect x="72" y="24" width="24" height="18" rx="4" fill="#26312b"/><path d="M74 42 L94 42 L94 66 C104 74 108 82 108 96 L108 142 C108 148 104 150 98 150 L70 150 C64 150 60 148 60 142 L60 96 C60 82 64 74 74 66Z" fill="#b45309"/><path d="M74 42 L94 42 L94 66 C104 74 108 82 108 96 L108 142 C108 148 104 150 98 150 L70 150 C64 150 60 148 60 142 L60 96 C60 82 64 74 74 66Z" fill="#e9b44c" opacity=".3"/><rect x="69" y="102" width="30" height="34" rx="4" fill="#fff8ec"/><circle cx="84" cy="119" r="8" fill="#b45309"/><rect x="65" y="84" width="7" height="56" rx="3.5" fill="#fff8ec" opacity=".35"/><path d="M122 92 L162 92 L156 146 C155 150 152 152 148 152 L136 152 C132 152 129 150 128 146Z" fill="#f3e2b8" opacity=".65" stroke="#c98f1f" stroke-width="3"/><path d="M125 108 L159 108 L156 144 L128 144Z" fill="#d97706"/><rect x="130" y="98" width="17" height="17" rx="4" fill="#fff8ec" opacity=".9" transform="rotate(-12 138 106)"/><rect x="142" y="112" width="15" height="15" rx="4" fill="#fff8ec" opacity=".75" transform="rotate(14 150 120)"/>',
+"铁塔":'<circle cx="100" cy="80" r="64" fill="#fdf0d8"/><circle cx="146" cy="38" r="13" fill="#f4cf7d"/><path d="M42 36 l2.4 6.4 6.4 2.4 -6.4 2.4 -2.4 6.4 -2.4 -6.4 -6.4 -2.4 6.4 -2.4Z" fill="#e9b44c"/><ellipse cx="100" cy="148" rx="58" ry="8" fill="#e8dcc4"/><path d="M100 16 L107 58 L117 102 L137 148 L117 148 L108 120 Q100 111 92 120 L83 148 L63 148 L83 102 L93 58Z" fill="#8a5a33"/><rect x="84" y="60" width="32" height="6" rx="3" fill="#6f4525"/><rect x="74" y="100" width="52" height="7" rx="3.5" fill="#6f4525"/><path d="M88 148 Q100 117 112 148Z" fill="#fdf0d8"/><path d="M92 66 L108 100 M108 66 L92 100 M84 107 L94 140 M116 107 L106 140" stroke="#fdf0d8" stroke-width="3.4" opacity=".55" stroke-linecap="round"/><circle cx="100" cy="34" r="3.4" fill="#f4cf7d"/><circle cx="94" cy="82" r="3.2" fill="#f4cf7d"/><circle cx="106" cy="82" r="3.2" fill="#f4cf7d"/><circle cx="84" cy="124" r="3.2" fill="#f4cf7d"/><circle cx="116" cy="124" r="3.2" fill="#f4cf7d"/><circle cx="100" cy="12" r="4" fill="#c63b3b"/>',
+"圣诞树":'<circle cx="100" cy="80" r="64" fill="#fdf0d8"/><ellipse cx="100" cy="148" rx="58" ry="8" fill="#e8dcc4"/><rect x="91" y="130" width="18" height="18" rx="3" fill="#7a4a21"/><path d="M100 22 L130 64 L70 64Z" fill="#2e8b66"/><path d="M100 46 L142 98 L58 98Z" fill="#1e6b4f"/><path d="M100 74 L152 134 L48 134Z" fill="#14532d"/><path d="M76 58 Q100 72 124 58 M66 90 Q100 106 134 90 M58 124 Q100 142 142 124" stroke="#e9b44c" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-dasharray="1 8"/><polygon points="100,4 103,12 111,12 104.5,17 107,25 100,20 93,25 95.5,17 89,12 97,12" fill="#e9b44c"/><circle cx="88" cy="54" r="5.5" fill="#c63b3b"/><circle cx="112" cy="54" r="5.5" fill="#e9b44c"/><circle cx="78" cy="86" r="6" fill="#e9b44c"/><circle cx="104" cy="90" r="6" fill="#c63b3b"/><circle cx="126" cy="86" r="6" fill="#1f9d8a"/><circle cx="70" cy="118" r="6.5" fill="#1f9d8a"/><circle cx="100" cy="122" r="6.5" fill="#e9b44c"/><circle cx="130" cy="118" r="6.5" fill="#c63b3b"/><rect x="42" y="132" width="24" height="18" rx="3" fill="#c63b3b"/><rect x="51" y="132" width="6" height="18" fill="#e9b44c"/><rect x="134" y="132" width="24" height="18" rx="3" fill="#1f9d8a"/><rect x="143" y="132" width="6" height="18" fill="#e9b44c"/>'
+};
+function giftArt(word){
+  return '<svg class="no-ruby" viewBox="0 0 200 160" role="img" aria-label="'+esc(word)+'">'+(GIFT_ART[word]||"")+'</svg>';
+}
+
+var giftIdx=0, cluesShown=1, giftOpened=false, giftAwarded=false;
+var giftDone={}, giftGalleryShown=false;
+function giftPoints(){ return cluesShown<=1?3:(cluesShown===2?2:1); }
+function renderGift(){
+  var g=GIFTS[giftIdx], w=W(g.word);
+  var list=$("clueList"); list.innerHTML="";
+  g.clues.forEach(function(c,i){
+    var li=document.createElement("li");
+    li.className="clue"+(i<cluesShown?" on":"");
+    li.innerHTML='<span class="c-no">提示 '+(i+1)+'</span>'+
+      '<div class="c-zh zh">'+esc(c[0])+'</div>';
+    list.appendChild(li);
+  });
+  $("giftSvg").classList.toggle("open",giftOpened);
+  $("giftReveal").innerHTML = giftOpened
+    ? '<div class="g-zh no-ruby">'+esc(w.zh)+'</div><div class="g-py">'+esc(w.py)+'</div>'
+    : '<div class="g-q">？</div>';
+  $("giftMeta").textContent=(giftIdx+1)+" / "+GIFTS.length+" 个礼物";
+  $("giftPoints").textContent = giftAwarded
+    ? "好了！下一个礼物！"
+    : "猜对得 "+giftPoints()+" 分。提示："+cluesShown;
+  $("giftMoreClue").disabled = cluesShown>=g.clues.length || giftOpened;
+  $("giftMoreClue").textContent = cluesShown>=g.clues.length ? "没有提示了" : "再给一个提示";
+  $("giftAwardM").disabled=giftAwarded;
+  $("giftAwardL").disabled=giftAwarded;
+  $("giftNext").textContent = giftIdx===GIFTS.length-1 ? "看礼物图片 ★" : "下一个礼物 →";
+}
+function showGiftGallery(scroll){
+  var grid=$("giftGalleryGrid");
+  grid.innerHTML=GIFTS.map(function(g,i){
+    var w=W(g.word);
+    return '<div class="gift-pic" style="animation-delay:'+(i*0.09)+'s">'+giftArt(g.word)+
+      '<div class="gp-zh no-ruby">'+esc(w.zh)+'</div><div class="gp-py">'+esc(w.py)+'</div></div>';
+  }).join("");
+  $("giftGallery").classList.add("on");
+  giftGalleryShown=true;
+  if(scroll){
+    setTimeout(function(){
+      $("giftGallery").scrollIntoView({behavior:"smooth",block:"start"});
+    },650);
+  }
+}
+function markGiftDone(){
+  giftDone[giftIdx]=true;
+  if(Object.keys(giftDone).length>=GIFTS.length && !giftGalleryShown) showGiftGallery(true);
+}
+function openGift(){
+  giftOpened=true; renderGift(); markGiftDone();
+}
+$("giftMoreClue").addEventListener("click",function(){
+  var g=GIFTS[giftIdx];
+  if(cluesShown<g.clues.length){
+    cluesShown++;
+    renderGift();
+  }
+});
+$("giftOpen").addEventListener("click",openGift);
+$("giftSvg").addEventListener("click",function(){
+  var svg=this;
+  svg.classList.remove("shake"); void svg.offsetWidth; svg.classList.add("shake");
+});
+function giftAward(player,ev){
+  if(giftAwarded) return;
+  giftAwarded=true; giftOpened=true;
+  award(player,giftPoints(),ev);
+  renderGift();
+  markGiftDone();
+}
+$("giftAwardM").addEventListener("click",function(ev){ giftAward("M",ev); });
+$("giftAwardL").addEventListener("click",function(ev){ giftAward("L",ev); });
+function gotoGift(i){
+  giftIdx=(i+GIFTS.length)%GIFTS.length;
+  cluesShown=1; giftOpened=false; giftAwarded=false;
+  renderGift();
+}
+$("giftNext").addEventListener("click",function(){
+  if(giftIdx===GIFTS.length-1){
+    if(!giftGalleryShown) showGiftGallery(true);
+    else $("giftGallery").scrollIntoView({behavior:"smooth",block:"start"});
+  }else gotoGift(giftIdx+1);
+});
+$("giftPrev").addEventListener("click",function(){ gotoGift(giftIdx-1); });
+$("giftReplay").addEventListener("click",function(){
+  giftDone={}; giftGalleryShown=false;
+  $("giftGallery").classList.remove("on");
+  gotoGift(0);
+  $("panel-gift").scrollIntoView({behavior:"smooth",block:"start"});
+});
+$("giftFinale").addEventListener("click",showFinale);
+
+
+/* ================= flashcards: 今年学过的字 =================
+   Front EN/FR, back 中文+pinyin. 我会了 / 我不会 is remembered on
+   this device (same phone/computer + browser), so next time they
+   can start from 我不会. */
+var FLASH_KEY="margot-leni-flash-v1";
+var flashMarks={};
+try{
+  var savedMarks=JSON.parse(localStorage.getItem(FLASH_KEY)||"{}");
+  if(savedMarks && typeof savedMarks==="object") flashMarks=savedMarks;
+}catch(e){ flashMarks={}; }
+function saveFlashMarks(){
+  try{ localStorage.setItem(FLASH_KEY,JSON.stringify(flashMarks)); }catch(e){}
+}
+function flashCounts(){
+  var know=0,dont=0;
+  FLASH_WORDS.forEach(function(w){
+    if(flashMarks[w.zh]==="know") know++;
+    else if(flashMarks[w.zh]==="dont") dont++;
+  });
+  return {know:know,dont:dont};
+}
+/* coming back with words still to learn: start on 我不会 */
+var flashDeck=FLASH_WORDS.slice(), flashIdx=0, flashFlipped=false, flashQuery="";
+var flashFilter=flashCounts().dont>0 ? "dont" : "all";
+var flashMoving=false;
+function flashWord(){ return flashDeck[flashIdx]||null; }
+function renderFlash(){
+  var w=flashWord(), fr=state.hint==="fr", counts=flashCounts();
+  $("flashEn").classList.toggle("on",!fr);
+  $("flashFr").classList.toggle("on",fr);
+  $("flashShuffle").textContent=fr?"洗牌 Mélanger":"洗牌 Shuffle";
+  $("flashInner").classList.toggle("flipped",flashFlipped);
+  document.querySelectorAll("[data-flash-filter]").forEach(function(b){
+    b.classList.toggle("on",b.dataset.flashFilter===flashFilter);
+  });
+  $("filterCountAll").textContent=FLASH_WORDS.length;
+  $("filterCountDont").textContent=counts.dont;
+  $("filterCountKnow").textContent=counts.know;
+  var mark=w?flashMarks[w.zh]:null;
+  $("flashKnow").classList.toggle("on",mark==="know");
+  $("flashDont").classList.toggle("on",mark==="dont");
+  $("flashKnow").textContent=(mark==="know"?"✓ ":"")+"我会了！";
+  $("flashDont").textContent=(mark==="dont"?"✓ ":"")+"我不会！";
+  $("flashKnow").disabled=!w;
+  $("flashDont").disabled=!w;
+  $("flashPrev").disabled=!w;
+  $("flashNext").disabled=!w;
+  if(!w){
+    $("fcLang").textContent=fr?"Français":"English";
+    $("fcZh").textContent=""; $("fcPy").textContent=""; $("fcMean").textContent="";
+    $("flashCount").textContent="0 / 0";
+    $("flashBar").style.width="0%";
+    if(flashQuery){
+      $("fcWord").textContent=fr?"Aucun mot trouvé":"No words found";
+      $("fcHintSub").textContent=fr?"Essayez un autre mot":"Try another search";
+      $("bankCount").innerHTML="没有这个字。";
+    }else if(flashFilter==="dont"){
+      $("fcWord").textContent=fr?"Bravo !":"Great job!";
+      $("fcHintSub").textContent=fr?"Tous les mots sont appris":"You know them all";
+      $("bankCount").innerHTML="太好了！「我不会」没有了。";
+    }else if(flashFilter==="know"){
+      $("fcWord").textContent=fr?"Pas encore":"Not yet";
+      $("fcHintSub").textContent=fr?"Commencez par « Tous »":"Start with All";
+      $("bankCount").innerHTML="还没有「我会了」。先看「全部」。";
+    }else{
+      $("fcWord").textContent=fr?"Aucun mot":"No words";
+      $("fcHintSub").textContent="";
+      $("bankCount").innerHTML="";
+    }
+    return;
+  }
+  $("fcLang").textContent=fr?"Français":"English";
+  $("fcWord").textContent=fr?w.fr:w.en;
+  $("fcHintSub").textContent=fr?"Touchez la carte pour voir le chinois":"Tap the card to see the Chinese";
+  $("fcZh").textContent=w.zh;
+  $("fcPy").textContent=w.py;
+  $("fcMean").textContent=fr?w.fr:w.en;
+  $("flashCount").textContent=(flashIdx+1)+" / "+flashDeck.length;
+  $("flashBar").style.width=((flashIdx+1)/flashDeck.length*100)+"%";
+  $("bankCount").innerHTML="先想中文，再点卡片。我会了 <b>"+counts.know+"</b> 个，我不会 <b>"+counts.dont+"</b> 个。";
+}
+function buildFlashDeck(){
+  var q=flashQuery;
+  flashDeck=FLASH_WORDS.filter(function(w){
+    if(flashFilter==="know" && flashMarks[w.zh]!=="know") return false;
+    if(flashFilter==="dont" && flashMarks[w.zh]!=="dont") return false;
+    if(!q) return true;
+    return w.zh.indexOf(q)>-1 || w.py.toLowerCase().indexOf(q)>-1 ||
+           w.fr.toLowerCase().indexOf(q)>-1 || w.en.toLowerCase().indexOf(q)>-1;
+  });
+}
+function renderBank(filter){
+  flashQuery=(filter||"").trim().toLowerCase();
+  buildFlashDeck();
+  flashIdx=0; flashFlipped=false;
+  renderFlash();
+}
+function gotoFlash(delta){
+  if(!flashDeck.length||flashMoving) return;
+  var move=function(){
+    flashIdx=(flashIdx+delta+flashDeck.length)%flashDeck.length;
+    renderFlash();
+  };
+  if(flashFlipped){ /* flip back to the front first, then swap the word */
+    flashFlipped=false;
+    $("flashInner").classList.remove("flipped");
+    setTimeout(move,240);
+  }else move();
+}
+function markFlash(status,ev){
+  var w=flashWord();
+  if(!w||flashMoving) return;
+  flashMarks[w.zh]=status;
+  saveFlashMarks();
+  if(ev && ev.clientX) burst(ev.clientX,ev.clientY);
+  var staysInDeck=(flashFilter==="all"||flashFilter===status);
+  var advance=function(){
+    flashMoving=false;
+    if(staysInDeck){
+      if(flashDeck.length>1) flashIdx=(flashIdx+1)%flashDeck.length;
+    }else{
+      /* it leaves this list (e.g. learned while reviewing 我不会):
+         the next word slides into its place */
+      flashDeck.splice(flashIdx,1);
+      if(flashIdx>=flashDeck.length) flashIdx=0;
+    }
+    renderFlash();
+  };
+  renderFlash(); /* show the ✓ right away */
+  if(flashFlipped){
+    flashMoving=true;
+    flashFlipped=false;
+    $("flashInner").classList.remove("flipped");
+    setTimeout(advance,300);
+  }else{
+    flashMoving=true;
+    setTimeout(advance,260);
+  }
+}
+$("flashKnow").addEventListener("click",function(ev){ markFlash("know",ev); });
+$("flashDont").addEventListener("click",function(ev){ markFlash("dont",ev); });
+document.querySelectorAll("[data-flash-filter]").forEach(function(b){
+  b.addEventListener("click",function(){
+    flashFilter=b.dataset.flashFilter;
+    buildFlashDeck();
+    flashIdx=0; flashFlipped=false;
+    renderFlash();
+  });
+});
+function flipFlash(){
+  if(!flashWord()||flashMoving) return;
+  flashFlipped=!flashFlipped;
+  $("flashInner").classList.toggle("flipped",flashFlipped);
+}
+$("flashCard").addEventListener("click",function(){ if(!flashSwiped) flipFlash(); });
+/* swipe left / right on the card = next / previous, like the arrows */
+var flashTouchX=null, flashSwiped=false;
+$("flashCard").addEventListener("touchstart",function(ev){
+  flashTouchX=ev.changedTouches[0].clientX;
+},{passive:true});
+$("flashCard").addEventListener("touchend",function(ev){
+  if(flashTouchX===null) return;
+  var dx=ev.changedTouches[0].clientX-flashTouchX;
+  flashTouchX=null;
+  if(Math.abs(dx)>52){
+    flashSwiped=true;
+    gotoFlash(dx<0?1:-1);
+    setTimeout(function(){ flashSwiped=false; },350);
+  }
+},{passive:true});
+$("flashCard").addEventListener("keydown",function(ev){
+  if(ev.key==="Enter"||ev.key===" "){ ev.preventDefault(); flipFlash(); }
+});
+$("fcListen").addEventListener("click",function(ev){
+  ev.stopPropagation();
+  var w=flashWord(); if(w) speak(w.zh);
+});
+$("flashNext").addEventListener("click",function(){ gotoFlash(1); });
+$("flashPrev").addEventListener("click",function(){ gotoFlash(-1); });
+$("flashShuffle").addEventListener("click",function(ev){
+  flashDeck=shuffle(flashDeck);
+  flashIdx=0; flashFlipped=false;
+  renderFlash();
+  burst(ev.clientX||window.innerWidth/2, ev.clientY||window.innerHeight/3);
+});
+$("flashEn").addEventListener("click",function(){ setHint("en"); });
+$("flashFr").addEventListener("click",function(){ setHint("fr"); });
+$("bankSearch").addEventListener("input",function(){ renderBank(this.value); });
+
+/* hint language refresh */
+function refreshHints(){
+  if(currentDoor>=0) openDoor(currentDoor,true);
+  if(raceWord){
+    var keepIdx=raceIdx;
+    /* re-render current race question without advancing */
+    var w=raceWord;
+    $("rqAnswer").innerHTML='<span class="a-zh">'+esc(w.zh)+'</span>'+meaningBoth(w);
+    if(raceDir!=="zh") $("rqMain").textContent=meaning(w);
+    if(pendingOrn) $("opAnswer").innerHTML=$("rqAnswer").innerHTML;
+    raceIdx=keepIdx;
+  }
+  renderGift();
+  renderFlash();
+}
+
+/* ================= finale & reset ================= */
+function showFinale(){
+  $("finaleM").textContent=state.score.M;
+  $("finaleL").textContent=state.score.L;
+  var m=state.score.M,l=state.score.L,title,text;
+  if(m===l){
+    title="平手！你们都赢了！";
+    text="平手！圣诞快乐，明年见！";
+  }else{
+    var win=m>l?"马苏":"莱尼", lose=m>l?"莱尼":"马苏";
+    title="恭喜 "+win+"，你赢了！";
+    text="你们都很棒！圣诞快乐！";
+  }
+  $("finaleTitle").textContent=title;
+  $("finaleText").textContent=text;
+  $("finale").classList.add("on");
+  burst(window.innerWidth/2,window.innerHeight/3);
+}
+$("finaleBtn").addEventListener("click",showFinale);
+$("finaleClose").addEventListener("click",function(){ $("finale").classList.remove("on"); });
+$("finale").addEventListener("click",function(ev){ if(ev.target===this) this.classList.remove("on"); });
+
+function resetAll(){
+  state.score={M:0,L:0}; state.turn="M";
+  doorState=ADVENT.map(function(){ return {done:false,winner:null}; });
+  currentDoor=-1; doorAwarded=false;
+  $("aqTag").textContent="游戏1";
+  $("aqMain").textContent="选一格";
+  $("aqHint").textContent="看拼音，想一想。";
+  $("aqHint").style.display="";
+  $("aqAnswer").className="q-answer";
+  $("aqReveal").style.display="none";
+  $("aqAwardRow").style.display="none";
+  treeCount={M:0,L:0}; treeOrns={M:[],L:[]}; pendingOrn=null; raceWon=false;
+  closeOrnPicker();
+  $("raceWin").classList.remove("on");
+  giftIdx=0; cluesShown=1; giftOpened=false; giftAwarded=false;
+  giftDone={}; giftGalleryShown=false; $("giftGallery").classList.remove("on");
+  stopTimer(); $("timerNum").textContent="--";
+  renderScores(); renderDoors(); renderTrees(); reshuffleDeck(); raceNext(); renderGift();
+  $("finale").classList.remove("on");
+}
+$("resetAll").addEventListener("click",resetAll);
+$("finaleReset").addEventListener("click",resetAll);
+
+/* keyboard shortcuts for teacher */
+document.addEventListener("keydown",function(ev){
+  if(ev.target && (ev.target.tagName==="INPUT"||ev.target.tagName==="TEXTAREA")) return;
+  var k=ev.key.toLowerCase();
+  if(k==="1") setTab("advent");
+  else if(k==="2") setTab("race");
+  else if(k==="3") setTab("gift");
+  else if(k==="4") setTab("bank");
+  else if(k==="m"||k==="l"){
+    var p=k.toUpperCase();
+    if(state.tab==="advent") finishDoor(p,ev);
+    else if(state.tab==="race") raceAward(p,ev);
+    else if(state.tab==="gift") giftAward(p,ev);
+  }
+  else if(k==="r"){
+    if(state.tab==="advent"){ $("aqAnswer").classList.add("on"); $("aqReveal").style.display="none"; }
+    else if(state.tab==="race") $("rqAnswer").classList.add("on");
+    else if(state.tab==="gift"){ openGift(); }
+  }
+  else if(k==="n"){
+    if(state.tab==="race") raceNext();
+    else if(state.tab==="gift") gotoGift(giftIdx+1);
+    else if(state.tab==="bank") gotoFlash(1);
+  }
+  else if(state.tab==="bank" && ev.key==="ArrowRight") gotoFlash(1);
+  else if(state.tab==="bank" && ev.key==="ArrowLeft") gotoFlash(-1);
+});
+
+
+/* ================= pinyin on every character =================
+   Wraps each Chinese character in <ruby> with its pinyin, always on.
+   Phrase readings come from the word bank + common phrases; single
+   characters fall back to CHAR_PINYIN (generated at build time). */
+var CHAR_PINYIN = {"圣":"shèng","诞":"dàn","游":"yóu","戏":"xì","分":"fēn","数":"shù","轮":"lún","到":"dào","快":"kuài","乐":"lè","我":"wǒ","们":"mén","一":"yī","起":"qǐ","玩":"wán","复":"fù","习":"xí","今":"jīn","年":"nián","学":"xué","的":"de","中":"zhōng","文":"wén","不":"bù","用":"yòng","看":"kàn","字":"zì","听":"tīng","说":"shuō","图":"tú","故":"gù","事":"shì","钟":"zhōng","降":"jiàng","临":"lín","历":"lì","雪":"xuě","球":"qiú","抢":"qiāng","答":"dá","猜":"cāi","礼":"lǐ","物":"wù","结":"jié","算":"suàn","小":"xiǎo","矮":"ǎi","人":"rén","老":"lǎo","师":"shī","控":"kòng","制":"zhì","拼":"pīn","音":"yīn","提":"tí","示":"shì","换":"huàn","全":"quán","部":"bù","重":"chóng","来":"lái","抄":"chāo","词":"cí","银":"yín","行":"xíng","和":"hé","片":"piàn","问":"wèn","题":"tí","给":"gěi","客":"kè","厅":"tīng","这":"zhè","样":"yàng","开":"kāi","始":"shǐ","你":"nǐ","过":"guò","得":"dé","好":"hǎo","长":"cháng","句":"jù","子":"zǐ","上":"shàng","张":"zhāng","下":"xià","天":"tiān","格":"gé","回":"huí","选":"xuǎn","按":"àn","对":"duì","也":"yě","可":"kě","以":"yǐ","第":"dì","案":"àn","了":"liǎo","都":"dōu","会":"huì","装":"zhuāng","饰":"shì","树":"shù","马":"mǎ","意":"yì","思":"sī","流":"liú","先":"xiān","个":"gè","品":"pǐn","赢":"yíng","输":"shū","生":"shēng","气":"qì","喔":"wō","出":"chū","方":"fāng","式":"shì","洗":"xǐ","牌":"pái","准":"zhǔn","备":"bèi","吗":"má","计":"jì","时":"shí","秒":"miǎo","停":"tíng","恭":"gōng","喜":"xǐ","再":"zài","局":"jú","继":"jì","续":"xù","加":"jiā","共":"gòng","盒":"hé","条":"tiáo","打":"dǎ","法":"fǎ","国":"guó","面":"miàn","包":"bāo","义":"yì","大":"dà","利":"lì","葡":"pú","萄":"táo","酒":"jiǔ","鸡":"jī","蛋":"dàn","牛":"niú","奶":"nǎi","茉":"mò","莉":"lì","花":"huā","茶":"chá","红":"hóng","绿":"lǜ","乌":"wū","龙":"lóng","颂":"sòng","茄":"qié","公":"gōng","斤":"jīn","荔":"lì","枝":"zhī","壶":"hú","比":"bǐ","较":"jiào","柠":"níng","檬":"méng","木":"mù","瓜":"guā","酪":"lào","梨":"lí","凤":"fèng","芒":"máng","果":"guǒ","香":"xiāng","蕉":"jiāo","餐":"cān","厨":"chú","房":"fáng","书":"shū","卧":"wò","室":"shì","浴":"yù","沙":"shā","发":"fā","窗":"chuāng","户":"hù","电":"diàn","视":"shì","柜":"guì","衣":"yī","机":"jī","碗":"wǎn","脑":"nǎo","冰":"bīng","箱":"xiāng","烤":"kǎo","阳":"yáng","台":"tái","位":"wèi","面":"miàn","左":"zuǒ","边":"biān","右":"yòu","前":"qián","后":"hòu","灯":"dēng","耳":"ěr","环":"huán","太":"tài","云":"yún","脚":"jiǎo","鼻":"bí","眼":"yǎn","睛":"jīng","镜":"jìng","头":"tóu","朵":"duǒ","嘴":"zuǐ","巴":"bā","手":"shǒu","指":"zhǐ","腿":"tuǐ","背":"bèi","高":"gāo","兴":"xīng","外":"wài","带":"dài","内":"nèi","久":"jiǔ","见":"jiàn","胖":"pàng","瘦":"shòu","毛":"máo","套":"tào","衬":"chèn","衫":"shān","裙":"qún","梳":"shū","表":"biǎo","纸":"zhǐ","巾":"jīn","轻":"qīng","健":"jiàn","康":"kāng","聪":"cōng","明":"míng","苹":"pín","汁":"zhī","甜":"tián","辣":"là","雨":"yǔ","麻":"má","将":"jiāng","平":"píng","放":"fàng","口":"kǒu","袋":"dài","肚":"dù","胃":"wèi","菜":"cài","腊":"là","肠":"cháng","豆":"dòu","去":"qù","最":"zuì","近":"jìn","火":"huǒ","什":"shén","么":"mó","候":"hòu","多":"duō","怎":"zěn","司":"sī","地":"dì","铁":"tiě","超":"chāo","市":"shì","笼":"lóng","臭":"chòu","腐":"fǔ","蓝":"lán","丽":"lí","饼":"bǐng","胡":"hú","萝":"luó","卜":"bo","卤":"lǔ","肉":"ròu","饭":"fàn","排":"pái","春":"chūn","卷":"juǎn","葱":"cōng","姜":"jiāng","蒜":"suàn","酱":"jiàng","油":"yóu","糕":"gāo","工":"gōng","作":"zuò","床":"chuáng","干":"qián","妈":"mā","炒":"chǎo","滩":"tān","海":"hǎi","爬":"pá","山":"shān","威":"wēi","士":"shì","忌":"jì","同":"tóng","希":"xī","望":"wàng","梯":"tī","楼":"lóu","星":"xīng","月":"yuè","亮":"liàng","伯":"bó","爵":"jué","黄":"huáng","筷":"kuài","叉":"chā","刀":"dāo","汤":"tāng","匙":"chí","娃":"wá","优":"yōu","感":"gǎn","冒":"mào","派":"pài","跳":"tiào","舞":"wǔ","家":"jiā","烟":"yān","啤":"pí","药":"yào","莓":"méi","潜":"qián","水":"shuǐ","塔":"tǎ","警":"jǐng","察":"chá","政":"zhèng","府":"fǔ","吵":"chǎo","架":"jià","鸟":"niǎo","万":"wàn","节":"jié","樱":"yīng","薯":"shǔ","爆":"bào","米":"mǐ","鬼":"guǐ","坚":"jiān","巫":"wū","博":"bó","馆":"guǎn","罗":"luó","浮":"fú","宫":"gōng","偷":"tōu","动":"dòng","项":"xiàng","链":"liàn","信":"xìn","钱":"qián","护":"hù","照":"zhào","医":"yī","影":"yǐng","卡":"kǎ","通":"tōng","主":"zhǔ","角":"jiǎo","槟":"bīn","毯":"tǎn","集":"jí","搬":"bān","新":"xīn","猫":"māo","狗":"gǒu","围":"wéi","帽":"mào","袜":"wà","巧":"qiǎo","克":"kè","力":"lì","草":"cǎo","橘":"jú","站":"zhàn","坐":"zuò","拿":"ná","笑":"xiào","睡":"shuì","觉":"jué","切":"qiè","造":"zào","黎":"lí","块":"kuài","吃":"chī","十":"shí","二":"èr","有":"yǒu","几":"jī","欢":"huān","哪":"nǎ","里":"lǐ","他":"tā","找":"zhǎo","很":"hěn","心":"xīn","因":"yīn","为":"wéi","在":"zài","难":"nán","谁":"shuí","爸":"bà","每":"měi","是":"shì","早":"zǎo","味":"wèi","道":"dào","做":"zuò","点":"diǎn","颜":"yán","色":"sè","还":"hái","熟":"shú","身":"shēn","体":"tǐ","戴":"dài","想":"xiǎng","等":"děng","像":"xiàng","猪":"zhū","饺":"jiǎo","要":"yào","谢":"xiè","九":"jiǔ","忘":"wàng","记":"jì","现":"xiàn","呢":"ne","冷":"lěng","穿":"chuān","形":"xíng","容":"róng","喝":"hē","没":"méi","声":"shēng","话":"huà","桌":"zhuō","把":"bǎ","湾":"wān","岁":"suì","所":"suǒ","买":"mǎi","真":"zhēn","假":"jiǎ","两":"liǎng","关":"guān","系":"xì","就":"jiù","东":"dōng","南":"nán","西":"xī","北":"běi","能":"néng","朋":"péng","友":"yǒu","女":"nǚ","瓶":"píng","名":"míng","英":"yīng","晚":"wǎn","拍":"pāi","已":"yǐ","完":"wán","成":"chéng","经":"jīng","剩":"shèng","键":"jiàn","挂":"guà","丢":"diū","满":"mǎn","间":"jiàn","翻":"fān","译":"yì","椅":"yǐ","服":"fú","煮":"zhǔ","白":"bái","她":"tā","四":"sì","厉":"lì","害":"hài","棒":"bàng","那":"nà","昨":"zuó","少":"shǎo","紫":"zǐ","黑":"hēi","男":"nán","孩":"hái","裤":"kù","鞋":"xié","发":"fà","班":"bān","课":"kè","知":"zhī","应":"yīng","该":"gāi","旧":"jiù","错":"cuò"};
+var PHRASE_PINYIN = {
+ "圣诞快乐":"shèng dàn kuài lè","游戏":"yóu xì","今年学过的字":"jīn nián xué guò de zì",
+ "看成绩":"kàn chéng jì","成绩":"chéng jì","我会了":"wǒ huì le","我不会":"wǒ bú huì",
+ "圣诞市集":"shèng dàn shì jí","圣诞晚餐":"shèng dàn wǎn cān","什么":"shén mó","怎么":"zěn mó",
+ "为什么":"wéi shén mó","喜欢":"xǐ huān","谢谢":"xiè xiè","没关系":"méi guān xì","长句子":"cháng jù zi",
+ "长裙":"cháng qún","还好":"hái hǎo","还有":"hái yǒu","还是":"hái shì","还没":"hái méi",
+ "好吃":"hǎo chī","好看":"hǎo kàn","好笑":"hǎo xiào","听一听":"tīng yi tīng","一下":"yí xià",
+ "一个":"yí gè","一样":"yí yàng","不是":"bú shì","不会":"bú huì","不要":"bú yào","不用":"bú yòng",
+ "这里":"zhè lǐ","那里":"nà lǐ","哪里":"nǎ lǐ","这张":"zhè zhāng","图片":"tú piàn","问题":"wèn tí",
+ "回答":"huí dá","句子":"jù zi","开始":"kāi shǐ","老师":"lǎo shī","朋友":"péng yǒu","爸爸":"bà ba",
+ "妈妈":"mā mā","东西":"dōng xī","时候":"shí hòu","早上":"zǎo shàng","晚上":"wǎn shàng","今天":"jīn tiān",
+ "明天":"míng tiān","昨天":"zuó tiān","今年":"jīn nián","明年":"míng nián",
+ "装饰":"zhuāng shì","礼物盒":"lǐ wù hé","提示":"tí shì","答案":"dá àn","游戏":"yóu xì",
+ "关键字":"guān jiàn zì","几个人":"jī gè rén","几公斤":"jī gōng jīn","几岁":"jī suì",
+ "多少":"duō shǎo","红色":"hóng sè","绿色":"lǜ sè","蓝色":"lán sè","黄色":"huáng sè","白色":"bái sè",
+ "紫色":"zǐ sè","黑色":"hēi sè","颜色":"yán sè","女生":"nǚ shēng","男生":"nán shēng","女人":"nǚ rén",
+ "男人":"nán rén","小孩":"xiǎo hái","大人":"dà rén","年轻":"nián qīng","左边":"zuǒ biān","右边":"yòu biān",
+ "上面":"shàng miàn","下面":"xià miàn","前面":"qián miàn","后面":"hòu miàn","里面":"lǐ miàn","外面":"wài miàn",
+ "桌子":"zhuō zi","椅子":"yǐ zi","帽子":"mào zi","袜子":"wà zǐ","裙子":"qún zǐ","裤子":"kù zǐ",
+ "鞋子":"xié zǐ","包包":"bāo bāo","袋子":"dài zǐ","口袋":"kǒu dài","星星":"xīng xīng","月亮":"yuè liàng",
+ "太阳":"tài yáng","眼睛":"yǎn jīng","眼镜":"yǎn jìng","耳朵":"ěr duo","鼻子":"bí zi","嘴巴":"zuǐ ba",
+ "肚子":"dù zǐ","手指":"shǒu zhǐ","头发":"tóu fà","睡觉":"shuì jué","起床":"qǐ chuáng","上班":"shàng bān",
+ "下课":"xià kè","上课":"shàng kè","说话":"shuō huà","听力":"tīng lì","发音":"fā yīn","意思":"yì sī",
+ "知道":"zhī dào","觉得":"jué dé","想吃":"xiǎng chī","想喝":"xiǎng hē","可以":"kě yǐ","应该":"yīng gāi",
+ "真的":"zhēn de","假的":"jiǎ de","新的":"xīn de","旧的":"jiù de","大的":"dà de","小的":"xiǎo de",
+ "一起":"yì qǐ","一起玩":"yì qǐ wán","说得好":"shuō dé hǎo","答对":"dá duì","答错":"dá cuò",
+ "猜对":"cāi duì","赢了":"yíng le","输了":"shū le","平手":"píng shǒu","恭喜":"gōng xǐ",
+ "下一张":"xià yì zhāng","上一张":"shàng yì zhāng","下一个":"xià yí gè","上一个":"shàng yí gè",
+ "下一题":"xià yì tí","换人":"huàn rén","给分":"gěi fēn","分数":"fēn shù","太好了":"tài hǎo le","没有":"méi yǒu",
+ "拿著":"ná zhù","坐在":"zuò zài","站在":"zhàn zài","切蛋糕":"qiè dàn gāo","看著":"kàn zhù","听著":"tīng zhù","重来":"chóng lái","全部":"quán bù","准备":"zhǔn bèi","开始了":"kāi shǐ le"
+};
+WORDS.forEach(function(w){
+  var syl=w.py.split(" ");
+  if(syl.length===w.zh.length && !PHRASE_PINYIN[w.zh]) PHRASE_PINYIN[w.zh]=w.py;
+});
+
+var WORD_PINYIN = {">全部重来</button>\n    </div>\n  </div>\n</div>\n\n<script>\n/* ================= word bank: 今年学过的字 =================\n   zh ":"> quán bù chóng lái < / b u t t o n > \n         < / d i v > \n     < / d i v > \n < / d i v > \n \n < s c r i p t > \n / *   = = = = = = = = = = = = = = = = =   w o r d   b a n k :   jīn nián xué guò de zì   = = = = = = = = = = = = = = = = = \n       z h  ","义大利面":"yì dà lì miàn","葡萄酒":"pú táo jiǔ","鸡蛋":"jī dàn","牛奶":"niú nǎi","茉莉花茶":"mò lì huā chá","红茶":"hóng chá","绿茶":"lǜ chá","乌龙茶":"wū lóng chá","可颂":"kě sòng","葡萄":"pú táo","茄子":"qié zi","公斤":"gōng jīn","荔枝":"lì zhī","茶壶":"chá hú","比较":"bǐ jiào","柠檬":"níng méng","木瓜":"mù guā","酪梨":"lào lí","凤梨":"fèng lí","芒果":"máng guǒ","香蕉":"xiāng jiāo","餐厅":"cān tīng","客厅":"kè tīng","厨房":"chú fáng","书房":"shū fáng","卧室":"wò shì","浴室":"yù shì","沙发":"shā fā","窗户":"chuāng hù","电视":"diàn shì","柜子":"guì zǐ","衣柜":"yī guì","洗衣机":"xǐ yī jī","洗碗机":"xǐ wǎn jī","电脑":"diàn nǎo","冰箱":"bīng xiāng","烤箱":"kǎo xiāng","阳台":"yáng tái","方位":"fāng wèi","上面":"shàng miàn","下面":"xià miàn","左边":"zuǒ biān","右边":"yòu biān","前面":"qián miàn","后面":"hòu miàn","灯":"dēng","耳环":"ěr huán","树":"shù","雪":"xuě","太阳":"tài yáng","云":"yún","脚":"jiǎo","鼻子":"bí zi","眼睛":"yǎn jīng","眼镜":"yǎn jìng","头":"tóu","耳朵":"ěr duo","嘴巴":"zuǐ ba","手指":"shǒu zhǐ","腿":"tuǐ","包包":"bāo bāo","背包":"bēi bāo","高兴":"gāo xīng","快乐":"kuài lè","外带":"wài dài","内用":"nèi yòng","好久不见":"hǎo jiǔ bú jiàn","老":"lǎo","胖":"pàng","瘦":"shòu","毛衣":"máo yī","外套":"wài tào","衬衫":"chèn shān","裙子":"qún zǐ","梳子":"shū zǐ","手表":"shǒu biǎo","时钟":"shí zhōng","纸巾":"zhǐ jīn","大":"dà","小":"xiǎo","高":"gāo","矮":"ǎi","年轻":"nián qīng","健康":"jiàn kāng","聪明":"cōng míng","苹果汁":"pín guǒ zhī","甜":"tián","辣":"là","下雨":"xià yǔ","先生":"xiān shēng","太太":"tài tài","恭喜":"gōng xǐ","麻将":"má jiāng","我赢了":"wǒ yíng le","我输了":"wǒ shū le","平手":"píng shǒu","放":"fàng","口袋":"kǒu dài","袋子":"dài zǐ","手机":"shǒu jī","肚子":"dù zǐ","耳机":"ěr jī","开胃菜":"kāi wèi cài","腊肠":"là cháng","豆子":"dòu zǐ","去年":"qù nián","最近":"zuì jìn","火腿":"huǒ tuǐ","一起":"yì qǐ","什么时候":"shén mó shí hòu","多久":"duō jiǔ","怎么样":"zěn mó yàng","起司":"qǐ sī","地铁":"dì tiě","超市":"chāo shì","小笼包":"xiǎo lóng bāo","臭豆腐":"chòu dòu fu","蓝起司":"lán qǐ sī","可丽饼":"kě lí bǐng","胡萝卜":"hú luó bo","卤肉饭":"lǔ ròu fàn","鸡排":"jī pái","牛排":"niú pái","春卷":"chūn juǎn","香菜":"xiāng cài","葱":"cōng","姜":"jiāng","蒜":"suàn","酱油":"jiàng yóu","蛋糕":"dàn gāo","工作":"gōng zuò","床":"chuáng","老干妈":"lǎo qián mā","炒饭":"chǎo fàn","沙滩":"shā tān","海边":"hǎi biān","爬山":"pá shān","威士忌":"wēi shì jì","同事":"tóng shì","希望":"xī wàng","电梯":"diàn tī","楼梯":"lóu tī","星星":"xīng xīng","月亮":"yuè liàng","伯爵红茶":"bó jué hóng chá","蛋黄":"dàn huáng","筷子":"kuài zi","叉子":"chā zi","刀子":"dāo zǐ","汤匙":"tāng chí","娃娃":"wá wa","优格":"yōu gé","感冒":"gǎn mào","派对":"pài duì","游戏":"yóu xì","跳舞":"tiào wǔ","礼物":"lǐ wù","家人":"jiā rén","烟火":"yān huǒ","啤酒":"pí jiǔ","中药":"zhōng yào","蓝莓":"lán méi","潜水":"qián shuǐ","铁塔":"tiě tǎ","警察":"jǐng chá","政府":"zhèng fǔ","吵架":"chǎo jià","瓜子":"guā zǐ","小鸟":"xiǎo niǎo","万圣节":"wàn shèng jié","樱花":"yīng huā","薯条":"shǔ tiáo","爆米花":"bào mǐ huā","鬼":"guǐ","坚果":"jiān guǒ","巫师":"wū shī","博物馆":"bó wù guǎn","罗浮宫":"luó fú gōng","偷":"tōu","动物":"dòng wù","项链":"xiàng liàn","明信片":"míng xìn piàn","钱包":"qián bāo","护照":"hù zhào","医生":"yī shēng","电影":"diàn yǐng","卡通":"kǎ tōng","主角":"zhǔ jué","下雪":"xià xuě","听音乐":"tīng yīn lè","故事":"gù shì","圣诞节":"shèng dàn jié","圣诞树":"shèng dàn shù","香槟":"xiāng bīn","地毯":"dì tǎn","小矮人":"xiǎo ǎi rén","市集":"shì jí","搬家":"bān jiā","新家":"xīn jiā","猫":"māo","狗":"gǒu","围巾":"wéi jīn","帽子":"mào zi","手套":"shǒu tào","袜子":"wà zǐ","巧克力":"qiǎo kè lì","草莓":"cǎo méi","雪人":"xuě rén","橘子":"jú zǐ","老先生":"lǎo xiān shēng","老太太":"lǎo tài tài","站":"zhàn","坐":"zuò","拿":"ná","笑":"xiào","睡觉":"shuì jué","切":"qiè"};
+Object.keys(WORD_PINYIN).forEach(function(k){ PHRASE_PINYIN[k]=WORD_PINYIN[k]; });
+/* Taiwan habitual / neutral-tone overrides */
+Object.assign(PHRASE_PINYIN, {
+ "什么":"shén me","怎么":"zěn me","为什么":"wèi shén me","喜欢":"xǐ huan","谢谢":"xiè xie",
+ "朋友":"péng you","东西":"dōng xi","时候":"shí hou","意思":"yì si","觉得":"jué de",
+ "没关系":"méi guān xi","我们":"wǒ men","你们":"nǐ men","他们":"tā men","她们":"tā men",
+ "好久不见":"hǎo jiǔ bú jiàn","老干妈":"lǎo gān mā","还剩":"hái shèng","记得":"jì de",
+ "得到":"dé dào","了解":"liǎo jiě","故事":"gù shi",
+ "桌子":"zhuō zi","椅子":"yǐ zi","帽子":"mào zi","袜子":"wà zi","裙子":"qún zi","裤子":"kù zi",
+ "鞋子":"xié zi","茄子":"qié zi","包包":"bāo bāo","袋子":"dài zi","星星":"xīng xing",
+ "月亮":"yuè liang","耳朵":"ěr duo","鼻子":"bí zi","嘴巴":"zuǐ bā","肚子":"dù zi","头发":"tóu fa",
+ "爸爸":"bà ba","妈妈":"mā ma","娃娃":"wá wa","没问题":"méi wèn tí","不好意思":"bù hǎo yì si",
+ "一点":"yì diǎn","一下":"yí xià","一起":"yì qǐ","一样":"yí yàng","一个":"yí gè",
+ "红球":"hóng qiú","蓝球":"lán qiú","粉红球":"fěn hóng qiú","雪花":"xuě huā","铃铛":"líng dāng",
+ "糖果":"táng guǒ","再给一个":"zài gěi yí gè","选一个":"xuǎn yí gè","挂在":"guà zài","树上":"shù shàng",
+ "不是":"bú shì","不会":"bú huì","不要":"bú yào","不用":"bú yòng","这里":"zhè lǐ","那里":"nà lǐ",
+ "哪里":"nǎ lǐ","里面":"lǐ miàn","外面":"wài miàn","上面":"shàng miàn","下面":"xià miàn",
+ "左边":"zuǒ biān","右边":"yòu biān","前面":"qián miàn","后面":"hòu miàn","臭豆腐":"chòu dòu fu",
+ "胡萝卜":"hú luó bo","小矮人":"xiǎo ǎi rén","关键字":"guān jiàn zì","句子":"jù zi","长句子":"cháng jù zi","什么时候":"shén me shí hou","怎么样":"zěn me yàng",
+ "柜子":"guì zi","梳子":"shū zi","豆子":"dòu zi","刀子":"dāo zi","叉子":"chā zi","筷子":"kuài zi",
+ "瓜子":"guā zi","橘子":"jú zi","先生":"xiān sheng","太太":"tài tai","小姐":"xiǎo jiě",
+ "巴黎铁塔":"bā lí tiě tǎ","政治":"zhèng zhì","老先生":"lǎo xiān sheng",
+ "老太太":"lǎo tài tai","学生":"xué sheng","哥哥":"gē ge","姐姐":"jiě jie","妹妹":"mèi mei","弟弟":"dì di","因为":"yīn wèi","说得好":"shuō de hǎo","音乐":"yīn yuè","听音乐":"tīng yīn yuè",
+ "二手":"èr shǒu","中国菜":"zhōng guó cài","房间":"fáng jiān","打算":"dǎ suàn","水果":"shuǐ guǒ","加拿大":"jiā ná dà",
+ "巴黎":"bā lí","旁边":"páng biān","东南西北":"dōng nán xī běi","什么牌":"shén me pái","好吃的":"hǎo chī de",
+ "不一样":"bù yí yàng","以下":"yǐ xià","不用钱":"bú yòng qián","看电影":"kàn diàn yǐng","下雪了吗":"xià xuě le ma",
+ "真的":"zhēn de","假的":"jiǎ de","在哪里":"zài nǎ lǐ","去哪里":"qù nǎ lǐ","做什么工作":"zuò shén me gōng zuò",
+ "会做":"huì zuò","吃过":"chī guò","新家":"xīn jiā","沙发":"shā fā","颜色":"yán sè","厨房":"chú fáng",
+ "圣诞节":"shèng dàn jié","圣诞树":"shèng dàn shù","罗浮宫":"luó fú gōng","爆米花":"bào mǐ huā",
+ "小矮人":"xiǎo ǎi rén","臭豆腐":"chòu dòu fu","卤肉饭":"lǔ ròu fàn","好久不见":"hǎo jiǔ bú jiàn",
+ "眼睛":"yǎn jīng","眼镜":"yǎn jìng","手机":"shǒu jī","麻将":"má jiàng","毛衣":"máo yī","蛋糕":"dàn gāo",
+ "白板":"bái bǎn","几乎":"jī hū","有几个人":"yǒu jǐ gè rén","几个人":"jǐ gè rén","几公斤":"jǐ gōng jīn","几岁":"jǐ suì","几天":"jǐ tiān","切蛋糕":"qiē dàn gāo","切":"qiē","马苏":"mǎ sū","莱尼":"lái ní",
+ "麻婆豆腐":"má pó dòu fu","豆腐":"dòu fu","包子":"bāo zi","买卖":"mǎi mài",
+ "咖啡色":"kā fēi sè","咖啡":"kā fēi","但是":"dàn shì","桌上":"zhuō shàng",
+ "马赛":"mǎ sài","红中":"hóng zhōng","花牌":"huā pái","游戏说明":"yóu xì shuō míng",
+ "选一格":"xuǎn yí gé","一格":"yí gé","不知道":"bù zhī dào","中文":"zhōng wén",
+ "苹果汁":"píng guǒ zhī","苹果":"píng guǒ","高兴":"gāo xìng","回家":"huí jiā",
+ "最喜欢":"zuì xǐ huan","都喜欢":"dōu xǐ huan","不喜欢":"bù xǐ huan",
+ "公司":"gōng sī","离公司":"lí gōng sī","有一点":"yǒu yì diǎn","蛋糕卷":"dàn gāo juǎn"
+});
+var CHAR_OVERRIDE = {"绩":"jì","重":"chóng","算":"suàn","牌":"pái","巴":"bā","加":"jiā","旁":"páng","发":"fā","白":"bái","板":"bǎn","间":"jiān","房":"fáng","菜":"cài","水":"shuǐ","茶":"chá","果":"guǒ","喝":"hē","穿":"chuān","谁":"shuí","岁":"suì","钱":"qián","们":"men","么":"me","吗":"ma","呢":"ne","吧":"ba","啊":"a","的":"de",
+ "了":"le","著":"zhe","子":"zi","还":"hái","干":"gān","得":"de","里":"lǐ","几":"jǐ","切":"qiē","马":"mǎ","苏":"sū","莱":"lái","尼":"ní","次":"cì","图":"tú","片":"piàn","看":"kàn",
+ "婆":"pó","卖":"mài","赛":"sài","咖":"kā","啡":"fēi","但":"dàn","明":"míng","苹":"píng","兴":"xìng","离":"lí","远":"yuǎn"};
+var HAN_RE=/[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]/;
+function rubyFor(text){
+  var frag=document.createDocumentFragment(), buf="", i=0;
+  function flush(){ if(buf){ frag.appendChild(document.createTextNode(buf)); buf=""; } }
+  while(i<text.length){
+    var ch=text[i];
+    if(!HAN_RE.test(ch)){ buf+=ch; i++; continue; }
+    var matched=null;
+    for(var len=Math.min(6,text.length-i); len>=2; len--){
+      var phrase=text.substr(i,len);
+      if(PHRASE_PINYIN[phrase]){ matched={phrase:phrase,syl:PHRASE_PINYIN[phrase].split(" ")}; break; }
+    }
+    flush();
+    if(matched && matched.syl.length===matched.phrase.length){
+      for(var j=0;j<matched.phrase.length;j++){
+        var r=document.createElement("ruby");
+        r.appendChild(document.createTextNode(matched.phrase[j]));
+        var rt=document.createElement("rt"); rt.textContent=matched.syl[j];
+        r.appendChild(rt); frag.appendChild(r);
+      }
+      i+=matched.phrase.length;
+    }else{
+      var r2=document.createElement("ruby");
+      r2.appendChild(document.createTextNode(ch));
+      var rt2=document.createElement("rt"); rt2.textContent=CHAR_OVERRIDE[ch]||CHAR_PINYIN[ch]||"";
+      r2.appendChild(rt2); frag.appendChild(r2);
+      i++;
+    }
+  }
+  flush();
+  return frag;
+}
+function annotatePinyin(root){
+  if(!root) return;
+  var nodes=[];
+  if(root.nodeType===3){ nodes=[root]; }
+  else{
+    var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{
+      acceptNode:function(node){
+        if(!HAN_RE.test(node.nodeValue)) return NodeFilter.FILTER_REJECT;
+        var el=node.parentElement;
+        while(el){
+          var tag=el.tagName;
+          if(tag==="SCRIPT"||tag==="STYLE"||tag==="TEXTAREA"||tag==="INPUT"||tag==="RUBY"||tag==="RT")
+            return NodeFilter.FILTER_REJECT;
+          if(el.classList && (el.classList.contains("no-ruby"))) return NodeFilter.FILTER_REJECT;
+          el=el.parentElement;
+        }
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var n; while((n=walker.nextNode())) nodes.push(n);
+  }
+  nodes.forEach(function(node){
+    if(!node.parentNode || !HAN_RE.test(node.nodeValue)) return;
+    var el=node.parentElement;
+    while(el){
+      if(el.tagName==="SCRIPT"||el.tagName==="STYLE"||el.tagName==="RUBY"||el.tagName==="RT") return;
+      el=el.parentElement;
+    }
+    node.parentNode.replaceChild(rubyFor(node.nodeValue),node);
+  });
+}
+var pinyinObserver=null;
+function startPinyinObserver(){
+  if(!window.MutationObserver) return;
+  pinyinObserver=new MutationObserver(function(mutations){
+    pinyinObserver.disconnect();
+    mutations.forEach(function(m){
+      m.addedNodes.forEach(function(node){
+        if(node.nodeType===1 || node.nodeType===3) annotatePinyin(node);
+      });
+    });
+    pinyinObserver.observe(document.body,{childList:true,subtree:true});
+  });
+  pinyinObserver.observe(document.body,{childList:true,subtree:true});
+}
+
+/* init */
+renderScores();
+renderDoors();
+renderTrees();
+reshuffleDeck();
+raceNext();
+renderGift();
+renderBank("");
+applyPinyin();
+annotatePinyin(document.body);
+startPinyinObserver();
+</script>
+</body>
+</html>
