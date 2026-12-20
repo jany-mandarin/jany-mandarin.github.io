@@ -509,6 +509,21 @@ html{scroll-padding-top:78px}
 .flash-progress{max-width:660px;margin:12px auto 0;height:9px;background:var(--cream2);border:1px solid var(--line);border-radius:999px;overflow:hidden}
 .flash-progress i{display:block;height:100%;background:linear-gradient(90deg,var(--red),var(--gold));border-radius:999px;transition:width .3s ease}
 #bankCount{text-align:center}
+/* ---------- flashcards: 我会了 / 我不会 (remembered on this device) ---------- */
+.flash-filter{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 auto 14px}
+.flash-filter button{border:2px solid var(--line);background:#fff;border-radius:999px;padding:8px 20px;font-weight:900;font-size:17px;color:var(--ink);line-height:1.55}
+.flash-filter button:hover{border-color:var(--gold-d)}
+.flash-filter button.on{background:var(--pine2);border-color:var(--pine2);color:var(--cream)}
+.flash-filter button .f-count{font-variant-numeric:tabular-nums;opacity:.75;font-size:15px;margin-left:5px}
+.flash-mark{max-width:660px;margin:16px auto 0;display:flex;gap:12px}
+.flash-mark .btn{flex:1;padding:16px 10px;font-size:clamp(20px,3.4vw,25px);border-radius:18px}
+.btn-dont{background:#fff;color:var(--red-d);border:3px solid #f0b9bc}
+.btn-dont:hover{border-color:var(--red)}
+.btn-dont.on{background:var(--red);border-color:var(--red);color:#fff}
+.btn-know{background:#fff;color:#146c5c;border:3px solid #a9dcd2}
+.btn-know:hover{border-color:var(--leni)}
+.btn-know.on{background:var(--leni);border-color:var(--leni);color:#fff}
+.flash-mark .btn[disabled]{opacity:.4;cursor:not-allowed}
 @media (max-width:560px){
   .flash-card{height:300px}
   .flash-face{padding:22px 18px}
@@ -527,7 +542,7 @@ html{scroll-padding-top:78px}
       <span class="dot m"></span><span class="who"><span class="name-lat">Margot</span> <span class="name-zh">马苏</span></span>
       <span class="pts" id="scoreM">0</span>
     </div>
-    <div class="vs"><span class="star">★</span><span class="turn" id="turnLabel">轮到 <b>马苏</b></span></div>
+    <div class="vs"><span class="star">★</span><span class="turn" id="turnLabel">换 <b>马苏</b></span></div>
     <div class="player right" id="playerL">
       <span class="pts" id="scoreL">0</span>
       <span class="who"><span class="name-lat">Léni</span> <span class="name-zh">莱尼</span></span><span class="dot l"></span>
@@ -561,33 +576,33 @@ html{scroll-padding-top:78px}
     <button class="pill" id="hintFr" type="button">Français</button>
     <button class="pill" id="swapTurn" type="button">换人</button>
     <span class="spacer"></span>
-    <button class="pill" id="finaleBtn" type="button">★ 结算</button>
+    <button class="pill" id="finaleBtn" type="button">★ 看成绩</button>
     <button class="pill danger" id="resetAll" type="button">重来</button>
   </div>
   </div>
 
   <nav class="tabs" aria-label="上课流程 class flow">
-    <button class="tab on" type="button" data-tab="advent"><span class="t-no">1</span><span class="t-zh zh">降临历</span></button>
+    <button class="tab on" type="button" data-tab="advent"><span class="t-zh zh">游戏1</span></button>
     <span class="flow-arrow" aria-hidden="true">→</span>
-    <button class="tab" type="button" data-tab="race"><span class="t-no">2</span><span class="t-zh zh">雪球抢答</span></button>
+    <button class="tab" type="button" data-tab="race"><span class="t-zh zh">游戏2</span></button>
     <span class="flow-arrow" aria-hidden="true">→</span>
-    <button class="tab" type="button" data-tab="gift"><span class="t-no">3</span><span class="t-zh zh">猜圣诞礼物</span></button>
+    <button class="tab" type="button" data-tab="gift"><span class="t-zh zh">游戏3</span></button>
     <span class="flow-arrow" aria-hidden="true">→</span>
-    <button class="tab" type="button" data-tab="bank"><span class="t-no">♪</span><span class="t-zh zh">字卡复习</span></button>
+    <button class="tab" type="button" data-tab="bank"><span class="t-zh zh">今年学过的字</span></button>
   </nav>
 
 
   <!-- ============ STEP 1 ADVENT ============ -->
   <section class="panel on" id="panel-advent">
     <div class="card">
-      <h2 class="zh">降临历</h2>
+      <h2 class="zh">游戏1</h2>
       <div class="advent-layout">
         <div>
           <div class="doors" id="doors"></div>
           <div class="progress-line" id="adventProgress"></div>
         </div>
         <div class="qbox on" id="adventQ" aria-live="polite">
-          <span class="q-tag" id="aqTag">降临历</span>
+          <span class="q-tag" id="aqTag">游戏1</span>
           <p class="q-main" id="aqMain">选一格</p>
           <div class="q-hint" id="aqHint">看拼音，想一想。</div>
           <div class="btn-row" id="aqAwardRow" style="display:none">
@@ -607,22 +622,22 @@ html{scroll-padding-top:78px}
   <!-- ============ GAME 2 RACE ============ -->
   <section class="panel" id="panel-race">
     <div class="card">
-      <h2 class="zh">雪球抢答</h2>
+      <h2 class="zh">游戏2</h2>
 
       <div class="race-grid">
         <div class="tree-card m" id="treeCardM">
           <div class="t-name">马苏的树</div>
-          <div class="t-count" id="treeCountM">0 / 10 个装饰品</div>
+          <div class="t-count" id="treeCountM">0 / 10</div>
           <div id="treeM"></div>
         </div>
 
         <div class="race-center">
           <div class="mode-row" role="group" aria-label="出题方式">
-            <button class="mode-btn on" type="button" data-mode="fr">看提示，说中文</button>
-            <button class="mode-btn" type="button" data-mode="zh">看字，说意思</button>
+            <button class="mode-btn on" type="button" data-mode="fr">说中文</button>
+            <button class="mode-btn" type="button" data-mode="zh">说意思</button>
             <button class="mode-btn" type="button" id="raceReshuffle">洗牌 mélanger</button>
             <span class="race-timer">
-              <button class="btn btn-ghost" id="timer30" type="button">计时 30 秒</button>
+              <button class="btn btn-ghost" id="timer30" type="button">30 秒</button>
               <span class="t-num" id="timerNum">--</span>
               <button class="btn btn-ghost" id="timerStop" type="button">停</button>
             </span>
@@ -631,11 +646,11 @@ html{scroll-padding-top:78px}
             <div class="rq-tag" id="rqTag">准备好了吗？</div>
             <div class="rq-main zh" id="rqMain">圣诞快乐</div>
             <div class="rq-py" id="rqPinyin">Shèngdàn kuàilè</div>
-            <div class="rq-ask" id="rqAsk">按「下一题」开始。</div>
+            <div class="rq-ask" id="rqAsk">点「下一题」。</div>
             <div class="race-answer" id="rqAnswer"></div>
             <div class="orn-picker" id="ornPicker" aria-live="polite">
               <div class="op-answer" id="opAnswer"></div>
-              <div class="op-title" id="opTitle">选一个装饰品</div>
+              <div class="op-title" id="opTitle">选一个</div>
               <div class="orn-grid" id="ornGrid"></div>
             </div>
           </div>
@@ -651,8 +666,8 @@ html{scroll-padding-top:78px}
             <div class="w-big zh" id="raceWinText">恭喜！</div>
             <p id="raceWinSub"></p>
             <div class="btn-row" style="justify-content:center">
-              <button class="btn btn-dark" id="raceReset" type="button">再玩一局</button>
-              <button class="btn btn-ghost" id="raceContinue" type="button">继续加分</button>
+              <button class="btn btn-dark" id="raceReset" type="button">再玩一次</button>
+              <button class="btn btn-ghost" id="raceContinue" type="button">继续玩</button>
             </div>
           </div>
           <p class="progress-line" id="raceProgress"></p>
@@ -660,7 +675,7 @@ html{scroll-padding-top:78px}
 
         <div class="tree-card l" id="treeCardL">
           <div class="t-name">莱尼的树</div>
-          <div class="t-count" id="treeCountL">0 / 10 个装饰品</div>
+          <div class="t-count" id="treeCountL">0 / 10</div>
           <div id="treeL"></div>
         </div>
       </div>
@@ -670,7 +685,7 @@ html{scroll-padding-top:78px}
   <!-- ============ GAME 3 GIFT ============ -->
   <section class="panel" id="panel-gift">
     <div class="card">
-      <h2 class="zh">猜圣诞礼物</h2>
+      <h2 class="zh">游戏3</h2>
 
       <div class="gift-grid">
         <div class="gift-stage">
@@ -690,7 +705,7 @@ html{scroll-padding-top:78px}
             <circle cx="160" cy="118" r="5" fill="#fff8ec" opacity=".6"/>
           </svg>
           <div class="gift-reveal" id="giftReveal"><div class="g-q">？</div></div>
-          <div class="gift-meta" id="giftMeta">第 1 个礼物 / 共 10 个</div>
+          <div class="gift-meta" id="giftMeta">1 / 10 个礼物</div>
         </div>
 
         <div>
@@ -712,11 +727,11 @@ html{scroll-padding-top:78px}
       </div>
 
       <div class="gift-gallery" id="giftGallery" aria-live="polite">
-        <h3 class="zh">恭喜你们，<span class="gold">十个礼物</span>都猜完了！</h3>
+        <h3 class="zh">恭喜你们！<span class="gold">十个礼物</span>都打开了！</h3>
         <div class="gift-gallery-grid" id="giftGalleryGrid"></div>
         <div class="btn-row">
           <button class="btn btn-gold" id="giftReplay" type="button">再玩一次</button>
-          <button class="btn btn-ghost" id="giftFinale" type="button">★ 结算</button>
+          <button class="btn btn-ghost" id="giftFinale" type="button">★ 看成绩</button>
         </div>
       </div>
     </div>
@@ -725,7 +740,7 @@ html{scroll-padding-top:78px}
   <!-- ============ FLASHCARDS ============ -->
   <section class="panel" id="panel-bank">
     <div class="card">
-      <h2 class="zh">字卡复习</h2>
+      <h2 class="zh">今年学过的字</h2>
       <div class="flash-controls">
         <div class="flash-lang" role="group" aria-label="正面语言 front language">
           <button type="button" id="flashEn">English</button>
@@ -734,15 +749,20 @@ html{scroll-padding-top:78px}
         <button class="flash-shuffle" id="flashShuffle" type="button">洗牌 Shuffle</button>
         <input class="search" id="bankSearch" type="search" placeholder="Search: mango / mangguo / mangue…" aria-label="Search words">
       </div>
+      <div class="flash-filter" role="group" aria-label="看哪些字">
+        <button type="button" data-flash-filter="all">全部<span class="f-count" id="filterCountAll"></span></button>
+        <button type="button" data-flash-filter="dont">我不会的<span class="f-count" id="filterCountDont"></span></button>
+        <button type="button" data-flash-filter="know">我会了的<span class="f-count" id="filterCountKnow"></span></button>
+      </div>
 
       <div class="flash-stage">
-        <div class="flash-card" id="flashCard" role="button" tabindex="0" aria-label="字卡，点一下翻面 flashcard, tap to flip">
+        <div class="flash-card" id="flashCard" role="button" tabindex="0" aria-label="点一下，看中文 flashcard, tap to flip">
           <div class="flash-inner" id="flashInner">
             <div class="flash-face front">
               <span class="fc-corner tl" aria-hidden="true">★</span>
               <span class="fc-lang" id="fcLang">English</span>
               <div class="fc-word" id="fcWord"></div>
-              <div class="fc-hint"><span class="flip-ico" aria-hidden="true">↻</span> 点卡片翻面<br><span id="fcHintSub">Tap to flip</span></div>
+              <div class="fc-hint"><span class="flip-ico" aria-hidden="true">↻</span> 点一下，看中文<br><span id="fcHintSub">Tap to flip</span></div>
               <span class="fc-corner br" aria-hidden="true">❄</span>
             </div>
             <div class="flash-face back">
@@ -758,6 +778,11 @@ html{scroll-padding-top:78px}
         </div>
       </div>
 
+      <div class="flash-mark">
+        <button class="btn btn-dont" id="flashDont" type="button">我不会</button>
+        <button class="btn btn-know" id="flashKnow" type="button">我会了</button>
+      </div>
+
       <div class="flash-nav">
         <button class="btn btn-ghost" id="flashPrev" type="button">← 上一张</button>
         <span class="flash-count" id="flashCount"></span>
@@ -770,7 +795,7 @@ html{scroll-padding-top:78px}
 </div>
 
 <!-- finale -->
-<div class="finale" id="finale" role="dialog" aria-modal="true" aria-label="结算">
+<div class="finale" id="finale" role="dialog" aria-modal="true" aria-label="看成绩">
   <div class="finale-card">
     <div class="f-star">★</div>
     <h2 class="zh" id="finaleTitle">恭喜！</h2>
@@ -781,7 +806,7 @@ html{scroll-padding-top:78px}
     <p id="finaleText"></p>
     <div class="btn-row" style="justify-content:center">
       <button class="btn btn-gold" id="finaleClose" type="button">继续玩</button>
-      <button class="btn btn-ghost" id="finaleReset" type="button">全部重来</button>
+      <button class="btn btn-ghost" id="finaleReset" type="button">重来</button>
     </div>
   </div>
 </div>
@@ -1033,29 +1058,29 @@ function W(zh){ return BY_ZH[zh]; }
    type: meaning 看字说意思 / say 看提示说中文 / listen 听一听 / talk 回答・造句 */
 var ADVENT = [
  {type:"talk", word:"中国菜", q:"你会做什么中国菜？", qen:"What Chinese dish can you cook?", qfr:"Quel plat chinois sais-tu cuisiner ?", note:"马苏会炒茄子猪肉、水饺；莱尼喜欢做蛋糕。"},
- {type:"talk", word:"房间", q:"你们的新家有几个房间？", qen:"How many rooms does your new home have?", qfr:"Combien de pièces a votre nouvelle maison ?", note:"听他们说：卧室、客厅、厨房、浴室……"},
- {type:"talk", word:"工作", q:"马苏的爸爸做什么工作？", qen:"What does Margot's dad do for work?", qfr:"Quel est le travail du papa de Margot ?", note:"莱尼抽到也可以答马苏的爸爸。"},
+ {type:"talk", word:"房间", q:"你们的新家有几个房间？", qen:"How many rooms does your new home have?", qfr:"Combien de pièces a votre nouvelle maison ?", note:"卧室、客厅、厨房、浴室……"},
+ {type:"talk", word:"工作", q:"马苏的爸爸做什么工作？", qen:"What does Margot's dad do for work?", qfr:"Quel est le travail du papa de Margot ?", note:"莱尼也可以说。"},
  {type:"say", word:"可颂", prompt:"croissant", qen:"How do you say croissant in Chinese?", qfr:"Comment dit-on croissant en chinois ?", note:"一个可颂 1 块。你们早餐吃可颂吗？"},
- {type:"talk", word:"芒果", q:"你们最喜欢的水果是什么？", qen:"What is your favourite fruit?", qfr:"Quel est votre fruit préféré ?", note:"芒果！马苏不喜欢香蕉的味道。"},
- {type:"talk", word:"厨房", q:"厨房在哪里？", qen:"Where is the kitchen?", qfr:"Où est la cuisine ?", note:"用方位说：上面／下面／左边／右边／前面／后面／旁边。"},
- {type:"talk", word:"沙发", q:"你们新家的沙发是什么颜色？", qen:"What colour is the sofa in your new home?", qfr:"De quelle couleur est le canapé de votre nouvelle maison ?", note:"听他们说颜色。"},
- {type:"talk", word:"圣诞节", q:"圣诞节你打算去哪里？", qen:"Where do you plan to go for Christmas?", qfr:"Où comptes-tu aller pour Noël ?", note:"去家人家、在家、去市集……都可以。"},
- {type:"talk", word:"眼镜", q:"眼睛和眼镜有什么不一样？", qen:"What is the difference between 眼睛 and 眼镜?", qfr:"Quelle est la différence entre 眼睛 et 眼镜 ?", note:"眼睛在头上；眼镜是戴的。戴眼镜！"},
- {type:"talk", word:"蛋糕", q:"圣诞节你们想做什么好吃的？", qen:"What do you want to cook for Christmas?", qfr:"Que voulez-vous cuisiner pour Noël ?", note:"莱尼喜欢做蛋糕；马苏喜欢做中国菜，像炒茄子猪肉、水饺、麻辣豆腐。"},
+ {type:"talk", word:"芒果", q:"你们最喜欢的水果是什么？", qen:"What is your favourite fruit?", qfr:"Quel est votre fruit préféré ?", note:"芒果！马苏不喜欢香蕉。"},
+ {type:"talk", word:"厨房", q:"厨房在哪里？", qen:"Where is the kitchen?", qfr:"Où est la cuisine ?", note:"上面／下面／左边／右边／前面／后面／旁边。"},
+ {type:"talk", word:"沙发", q:"你们新家的沙发是什么颜色？", qen:"What colour is the sofa in your new home?", qfr:"De quelle couleur est le canapé de votre nouvelle maison ?", note:"说什么颜色？"},
+ {type:"talk", word:"圣诞节", q:"圣诞节你打算去哪里？", qen:"Where do you plan to go for Christmas?", qfr:"Où comptes-tu aller pour Noël ?", note:"去家人家、在家、去市集，都可以。"},
+ {type:"talk", word:"眼镜", q:"眼睛、眼镜，一样吗？", qen:"What is the difference between 眼睛 and 眼镜?", qfr:"Quelle est la différence entre 眼睛 et 眼镜 ?", note:"眼睛在头上。眼镜是戴的。"},
+ {type:"talk", word:"蛋糕", q:"圣诞节，你们想吃什么？", qen:"What do you want to cook for Christmas?", qfr:"Que voulez-vous cuisiner pour Noël ?", note:"莱尼做蛋糕。马苏做中国菜：炒茄子猪肉、水饺、麻辣豆腐。"},
  {type:"talk", word:"茶", q:"你喜欢喝什么茶？", qen:"What tea do you like to drink?", qfr:"Quel thé aimes-tu boire ?", note:"茉莉花茶、红茶、绿茶、乌龙茶、伯爵红茶。"},
  {type:"say", word:"好久不见", prompt:"long time no see", qen:"How do you say 'long time no see' in Chinese?", qfr:"Comment dit-on « ça fait longtemps » en chinois ?", note:"好久不见！"},
  {type:"talk", word:"毛衣", q:"你今天穿什么？", qen:"What are you wearing today?", qfr:"Que portes-tu aujourd'hui ?", note:"穿毛衣、穿外套、穿衬衫、穿裙子。"},
  {type:"talk", word:"水果", q:"你喜欢吃什么水果？", qen:"What fruit do you like to eat?", qfr:"Quel fruit aimes-tu manger ?", note:"芒果、葡萄、荔枝、木瓜、凤梨、柠檬……"},
  {type:"talk", word:"麻将", q:"麻将有东、南、西、北，还有什么牌？", qen:"Mahjong has east, south, west and north. What other tiles are there?", qfr:"Au mahjong, il y a l'est, le sud, l'ouest et le nord. Quelles autres tuiles ?", note:"中、发、白板。"},
- {type:"talk", word:"手机", q:"你的手机现在在哪里？", qen:"Where is your phone now?", qfr:"Où est ton téléphone maintenant ?", note:"手机放在口袋里／桌子上面。不要放在冰箱里喔！"},
- {type:"talk", word:"加拿大", q:"你们在加拿大吃过什么？", qen:"What did you eat in Canada?", qfr:"Qu'avez-vous mangé au Canada ?", note:"他们在加拿大吃过小笼包。"},
- {type:"talk", word:"臭豆腐", q:"谁不喜欢吃臭豆腐？", qen:"Who dislikes stinky tofu?", qfr:"Qui n'aime pas le tofu puant ?", note:"马苏不喜欢臭豆腐，莱尼觉得还好。可是你们都喜欢蓝起司！"},
+ {type:"talk", word:"手机", q:"你的手机现在在哪里？", qen:"Where is your phone now?", qfr:"Où est ton téléphone maintenant ?", note:"在口袋里／桌子上面。不要放在冰箱里！"},
+ {type:"talk", word:"加拿大", q:"你们在加拿大吃过什么？", qen:"What did you eat in Canada?", qfr:"Qu'avez-vous mangé au Canada ?", note:"在加拿大吃过小笼包。"},
+ {type:"talk", word:"臭豆腐", q:"谁不喜欢吃臭豆腐？", qen:"Who dislikes stinky tofu?", qfr:"Qui n'aime pas le tofu puant ?", note:"马苏不喜欢，莱尼还好。你们都喜欢蓝起司！"},
  {type:"say", word:"卤肉饭", prompt:"braised pork rice", qen:"How do you say 'braised pork rice' in Chinese?", qfr:"Comment dit-on « riz au porc braisé » en chinois ?", note:"台湾的卤肉饭！你们吃过。"},
- {type:"talk", word:"罗浮宫", q:"罗浮宫几岁以下不用钱？", qen:"At the Louvre, free under what age?", qfr:"Au Louvre, gratuit jusqu'à quel âge ?", note:"26 岁以下不用钱。马苏因为工作，所以不用钱。"},
- {type:"talk", word:"爆米花", q:"看电影的时候你们吃什么？", qen:"When you watch a movie, what do you eat?", qfr:"Quand vous regardez un film, que mangez-vous ?", note:"看电影的时候吃爆米花！"},
- {type:"talk", word:"下雪", q:"今年巴黎下雪了吗？", qen:"Has it snowed in Paris this year?", qfr:"A-t-il neigé à Paris cette année ?", note:"下雪、雪、太阳、云、星星、月亮。希望圣诞节下雪！"},
- {type:"talk", word:"小矮人", q:"你们在哪里买小矮人？", qen:"Where do you buy your gnome?", qfr:"Où achetez-vous votre gnome ?", note:"在圣诞市集买，放在桌子上面。今年的小矮人买了吗？"},
- {type:"talk", word:"圣诞树", big:true, q:"你喜欢真的圣诞树还是假的？", qen:"Do you like a real Christmas tree or a fake one?", qfr:"Vrai sapin ou faux sapin ?", note:"你们两个意见不一样，没关系！说了就给分。圣诞快乐！"}
+ {type:"talk", word:"罗浮宫", q:"罗浮宫，几岁不用钱？", qen:"At the Louvre, free under what age?", qfr:"Au Louvre, gratuit jusqu'à quel âge ?", note:"26 岁以下不用钱。马苏工作，也不用钱。"},
+ {type:"talk", word:"爆米花", q:"看电影的时候你们吃什么？", qen:"When you watch a movie, what do you eat?", qfr:"Quand vous regardez un film, que mangez-vous ?", note:"吃爆米花！"},
+ {type:"talk", word:"下雪", q:"今年巴黎下雪了吗？", qen:"Has it snowed in Paris this year?", qfr:"A-t-il neigé à Paris cette année ?", note:"雪、太阳、云、星星、月亮。希望圣诞节下雪！"},
+ {type:"talk", word:"小矮人", q:"你们在哪里买小矮人？", qen:"Where do you buy your gnome?", qfr:"Où achetez-vous votre gnome ?", note:"在圣诞市集买。今年买了吗？"},
+ {type:"talk", word:"圣诞树", big:true, q:"你喜欢真的圣诞树还是假的？", qen:"Do you like a real Christmas tree or a fake one?", qfr:"Vrai sapin ou faux sapin ?", note:"你们不一样，没关系！说了就有分。圣诞快乐！"}
 ];
 
 /* ================= gifts: guess with Chinese clues ================= */
@@ -1063,12 +1088,12 @@ var GIFTS = [
  {word:"小矮人", clues:[
    ["我很小。","Je suis petit.","I am small."],
    ["我在桌子上面。","Je suis sur la table.","I am on the table."],
-   ["你们每一年买一个新的我。","Chaque année, vous en achetez un nouveau.","Every year you buy a new one of me."],
+   ["你们每年买一个我。","Chaque année, vous en achetez un nouveau.","Every year you buy a new one of me."],
    ["你们在圣诞市集买我。","Vous m'achetez au marché de Noël.","You buy me at the Christmas market."]]},
  {word:"麻将", clues:[
    ["我们一起玩这个游戏。","Nous jouons à ce jeu ensemble.","We play this game together."],
    ["我有东、南、西、北。","J'ai l'est, le sud, l'ouest et le nord.","I have east, south, west and north."],
-   ["有人赢，有人输，也可能平手。","Quelqu'un gagne, quelqu'un perd, ou c'est nul.","Someone wins, someone loses, or it is a tie."],
+   ["有人赢，有人输。平手也可以。","Quelqu'un gagne, quelqu'un perd, ou c'est nul.","Someone wins, someone loses, or it is a tie."],
    ["你们和中国朋友一起玩我。","Vous jouez avec vos amis chinois.","You play me with your Chinese friends."]]},
  {word:"芒果", clues:[
    ["我是水果。","Je suis un fruit.","I am a fruit."],
@@ -1078,8 +1103,8 @@ var GIFTS = [
  {word:"茶壶", clues:[
    ["我在厨房里。","Je suis dans la cuisine.","I am in the kitchen."],
    ["茶在我的里面。","Le thé est à l'intérieur de moi.","Tea is inside me."],
-   ["茉莉花茶、乌龙茶都可以放在我里面。","On peut y mettre du thé au jasmin ou du oolong.","Jasmine or oolong tea can go in me."],
-   ["你们家有一个我，是在法国买的。","Vous en avez un, acheté en France.","You have one, bought in France."]]},
+   ["茶可以放在我里面。","On peut y mettre du thé au jasmin ou du oolong.","Jasmine or oolong tea can go in me."],
+   ["你们在法国买了我。","Vous en avez un, acheté en France.","You have one, bought in France."]]},
  {word:"耳环", clues:[
    ["我很小。","Je suis petit.","I am small."],
    ["我在耳朵上面。","Je suis sur l'oreille.","I am on the ear."],
@@ -1093,7 +1118,7 @@ var GIFTS = [
  {word:"老干妈", clues:[
    ["我很辣。","Je suis très piquant.","I am very spicy."],
    ["我在瓶子里面。","Je suis dans un bocal.","I am in a jar."],
-   ["炒饭的时候放一点我，很好吃。","Un peu de moi dans le riz sauté, c'est délicieux.","A little of me in fried rice is delicious."],
+   ["炒饭放一点我，很好吃。","Un peu de moi dans le riz sauté, c'est délicieux.","A little of me in fried rice is delicious."],
    ["我的名字里有「妈」。","Il y a « maman » dans mon nom.","My name has 'mom' in it."]]},
  {word:"威士忌", clues:[
    ["我是酒，在瓶子里面。","Je suis un alcool, dans une bouteille.","I am a spirit, in a bottle."],
@@ -1104,11 +1129,11 @@ var GIFTS = [
    ["我很高。","Je suis très haut.","I am very tall."],
    ["我在巴黎。","Je suis à Paris.","I am in Paris."],
    ["晚上我有很多灯，很好看。","Le soir, j'ai beaucoup de lumières.","At night I have many lights."],
-   ["很多人来看我，也拍我。","Beaucoup de gens viennent me voir.","Many people come to see me."]]},
+   ["很多人看我、拍我。","Beaucoup de gens viennent me voir.","Many people come to see me."]]},
  {word:"圣诞树", clues:[
    ["我是树，我是绿色的。","Je suis un arbre, je suis vert.","I am a tree, I am green."],
    ["礼物在我的下面。","Les cadeaux sont sous moi.","The gifts are under me."],
-   ["我上面有很多装饰品和灯。","J'ai beaucoup de décorations et de lumières.","I have many decorations and lights."],
+   ["我上面有很多灯。","J'ai beaucoup de décorations et de lumières.","I have many decorations and lights."],
    ["有人喜欢真的我，有人喜欢假的我。你们呢？","Vrai ou faux ? Et vous ?","Real or fake? What about you?"]]}
 ];
 </script>
@@ -1154,7 +1179,7 @@ function renderScores(){
   $("playerM").classList.toggle("active",state.turn==="M");
   $("playerL").classList.toggle("active",state.turn==="L");
   var name=state.turn==="M"?"马苏":"莱尼";
-  $("turnLabel").innerHTML="轮到 <b>"+name+"</b>";
+  $("turnLabel").innerHTML="换 <b>"+name+"</b>";
 }
 function burst(x,y){
   var glyphs=["★","❄","●","★","❄"];
@@ -1221,9 +1246,9 @@ function renderDoors(){
     var st=doorState[i];
     if(st.done){
       b.className="door done "+(st.winner==="M"?"wm":st.winner==="L"?"wl":"wn")+(item.big?" big":"");
-      var who=st.winner==="M"?'<span class="d-who m">马苏 +1</span>':st.winner==="L"?'<span class="d-who l">莱尼 +1</span>':'<span class="d-who n">一起学</span>';
+      var who=st.winner==="M"?'<span class="d-who m">马苏 +1</span>':st.winner==="L"?'<span class="d-who l">莱尼 +1</span>':'<span class="d-who n">都不会</span>';
       b.innerHTML='<span class="d-num-sm">第 '+(i+1)+' 格</span><span class="d-word">'+esc(item.word)+'</span>'+who;
-      b.setAttribute("aria-label","第"+(i+1)+"格 "+item.word+" 已完成");
+      b.setAttribute("aria-label","第"+(i+1)+"格 "+item.word);
     }else{
       b.className="door c"+(i%5)+(item.big?" big":"");
       b.innerHTML='<span class="d-star">★</span><span>'+(i+1)+'</span>'+(item.big?'<span class="d-note">大礼物 GRAND CADEAU</span>':'');
@@ -1233,7 +1258,7 @@ function renderDoors(){
     box.appendChild(b);
   });
   var done=doorState.filter(function(d){return d.done;}).length;
-  $("adventProgress").innerHTML="已经开了 <b>"+done+" / 24</b> 格。"+(done===24?"全部开完了，恭喜！":"还剩 "+(24-done)+" 格。");
+  $("adventProgress").innerHTML="开了 <b>"+done+" / 24</b>。"+(done===24?"都开了，恭喜！":"还有 "+(24-done)+" 格。");
 }
 function answerHTML(w,note){
   return '<span class="a-zh">'+esc(w.zh)+'</span>'+
@@ -1246,7 +1271,7 @@ function openDoor(i,keep){
   var item=ADVENT[i], w=W(item.word);
   var tag=$("aqTag"), main=$("aqMain"), hint=$("aqHint");
   tag.className="q-tag"+(item.big?" gold":"");
-  tag.textContent="第 "+(i+1)+" 格 · 轮到 "+(state.turn==="M"?"马苏":"莱尼");
+  tag.textContent="第 "+(i+1)+" 格 · 换 "+(state.turn==="M"?"马苏":"莱尼");
   if(item.type==="say"){
     main.innerHTML=esc(item.prompt)+' 中文怎么说？';
   }else{
@@ -1343,8 +1368,8 @@ function treeSVG(player){
 function renderTrees(popPlayer){
   $("treeM").innerHTML=treeSVG("M");
   $("treeL").innerHTML=treeSVG("L");
-  $("treeCountM").textContent=treeCount.M+" / 10 个装饰品";
-  $("treeCountL").textContent=treeCount.L+" / 10 个装饰品";
+  $("treeCountM").textContent=treeCount.M+" / 10";
+  $("treeCountL").textContent=treeCount.L+" / 10";
   if(popPlayer){
     var card=$(popPlayer==="M"?"treeM":"treeL");
     var idx=Math.min(treeCount[popPlayer],10)-1;
@@ -1356,7 +1381,7 @@ function renderTrees(popPlayer){
 var SNOWBALL_ZH=["葡萄","茄子","公斤","茶壶","客厅","厨房","浴室","窗户","柜子","电脑","洗衣机","烤箱","冰箱","上面","下面","左边","右边","前面","后面","耳环","树","下雪","太阳","眼镜","胖","瘦","外套","高","矮","先生","太太","小姐","恭喜","平手","最近","胡萝卜","春卷","电梯","筷子","叉子","感冒","巴黎铁塔","警察","政治","爆米花","香槟","地毯","帽子","房间","旁边"];
 function reshuffleDeck(){
   raceDeck=shuffle(SNOWBALL_ZH.map(function(zh){ return W(zh); }).filter(Boolean)); raceIdx=-1;
-  $("raceProgress").innerHTML="单字有 <b>"+raceDeck.length+"</b> 个字，已经洗牌。";
+  $("raceProgress").innerHTML="有 <b>"+raceDeck.length+"</b> 个字。";
 }
 document.querySelectorAll("[data-mode]").forEach(function(b){
   b.addEventListener("click",function(){
@@ -1388,7 +1413,7 @@ function showRaceWin(player){
   var name=player==="M"?"马苏":"莱尼";
   var other=player==="M"?"莱尼":"马苏";
   $("raceWinText").textContent="恭喜 "+name+"，你赢了！";
-  $("raceWinSub").textContent=name+" 的树先挂满 10 个装饰品。"+other+" 说「我输了」，没关系，下一局再来！ Félicitations !";
+  $("raceWinSub").textContent=name+" 的树有 10 个了！"+other+"，没关系，再玩一次！ Félicitations !";
   $("raceWin").classList.add("on");
   burst(window.innerWidth/2,window.innerHeight/2.6);
 }
@@ -1427,17 +1452,17 @@ function raceNext(){
   $("rqAnswer").className="race-answer";
   $("rqAnswer").innerHTML='<span class="a-zh">'+esc(raceWord.zh)+'</span>'+meaningBoth(raceWord);
   if(raceDir==="zh"){
-    tag.textContent="第 "+(raceIdx+1)+" 题 · 看字，说意思";
+    tag.textContent="第 "+(raceIdx+1)+" 题 · 说意思";
     main.className="rq-main zh"; main.textContent=raceWord.zh;
     py.textContent="";
     ask.textContent="What does this mean? Answer fast!";
   }else{
-    tag.textContent="第 "+(raceIdx+1)+" 题 · 看提示，说中文";
+    tag.textContent="第 "+(raceIdx+1)+" 题 · 说中文";
     main.className="rq-main"; main.textContent=meaning(raceWord);
     py.textContent="";
     ask.textContent="How do you say it in Chinese? Answer fast!";
   }
-  $("raceProgress").innerHTML="第 <b>"+(raceIdx+1)+"</b> 题 / "+raceDeck.length+" 个字。答对的人选一个装饰品挂在树上，还可以丢雪球！";
+  $("raceProgress").innerHTML="第 <b>"+(raceIdx+1)+"</b> / "+raceDeck.length+" 个字";
 }
 $("raceNext").addEventListener("click",function(){ raceNext(); });
 $("raceReveal").addEventListener("click",function(){ $("rqAnswer").classList.add("on"); });
@@ -1467,7 +1492,7 @@ function raceAward(player,ev){
   $("raceAwardL").disabled=true;
   var name=player==="M"?"马苏":"莱尼";
   $("opAnswer").innerHTML=$("rqAnswer").innerHTML;
-  $("opTitle").innerHTML='<span class="who-'+player.toLowerCase()+'">'+name+'</span>答对了！选一个装饰品';
+  $("opTitle").innerHTML='<span class="who-'+player.toLowerCase()+'">'+name+'</span>对了！选一个';
   $("ornPicker").classList.add("on");
 }
 $("raceAwardM").addEventListener("click",function(ev){ raceAward("M",ev); });
@@ -1534,15 +1559,15 @@ function renderGift(){
   $("giftReveal").innerHTML = giftOpened
     ? '<div class="g-zh no-ruby">'+esc(w.zh)+'</div><div class="g-py">'+esc(w.py)+'</div>'
     : '<div class="g-q">？</div>';
-  $("giftMeta").textContent="第 "+(giftIdx+1)+" 个礼物 / 共 "+GIFTS.length+" 个";
+  $("giftMeta").textContent=(giftIdx+1)+" / "+GIFTS.length+" 个礼物";
   $("giftPoints").textContent = giftAwarded
-    ? "这个礼物已经给分了。下一个礼物！"
-    : "现在猜对得 "+giftPoints()+" 分。已经给了 "+cluesShown+" 条提示。";
+    ? "好了！下一个礼物！"
+    : "猜对得 "+giftPoints()+" 分。提示："+cluesShown;
   $("giftMoreClue").disabled = cluesShown>=g.clues.length || giftOpened;
-  $("giftMoreClue").textContent = cluesShown>=g.clues.length ? "提示都给完了" : "再给一个提示";
+  $("giftMoreClue").textContent = cluesShown>=g.clues.length ? "没有提示了" : "再给一个提示";
   $("giftAwardM").disabled=giftAwarded;
   $("giftAwardL").disabled=giftAwarded;
-  $("giftNext").textContent = giftIdx===GIFTS.length-1 ? "看全部礼物图片 ★" : "下一个礼物 →";
+  $("giftNext").textContent = giftIdx===GIFTS.length-1 ? "看礼物图片 ★" : "下一个礼物 →";
 }
 function showGiftGallery(scroll){
   var grid=$("giftGalleryGrid");
@@ -1608,47 +1633,105 @@ $("giftReplay").addEventListener("click",function(){
 $("giftFinale").addEventListener("click",showFinale);
 
 
-/* ================= flashcards: front EN/FR, back 中文+pinyin ================= */
-var flashDeck=WORDS.slice(), flashIdx=0, flashFlipped=false;
+/* ================= flashcards: 今年学过的字 =================
+   Front EN/FR, back 中文+pinyin. 我会了 / 我不会 is remembered on
+   this device (same phone/computer + browser), so next time they
+   can start from 我不会的. */
+var FLASH_KEY="margot-leni-flash-v1";
+var flashMarks={};
+try{
+  var savedMarks=JSON.parse(localStorage.getItem(FLASH_KEY)||"{}");
+  if(savedMarks && typeof savedMarks==="object") flashMarks=savedMarks;
+}catch(e){ flashMarks={}; }
+function saveFlashMarks(){
+  try{ localStorage.setItem(FLASH_KEY,JSON.stringify(flashMarks)); }catch(e){}
+}
+function flashCounts(){
+  var know=0,dont=0;
+  WORDS.forEach(function(w){
+    if(flashMarks[w.zh]==="know") know++;
+    else if(flashMarks[w.zh]==="dont") dont++;
+  });
+  return {know:know,dont:dont};
+}
+/* coming back with words still to learn: start on 我不会的 */
+var flashDeck=WORDS.slice(), flashIdx=0, flashFlipped=false, flashQuery="";
+var flashFilter=flashCounts().dont>0 ? "dont" : "all";
+var flashMoving=false;
 function flashWord(){ return flashDeck[flashIdx]||null; }
 function renderFlash(){
-  var w=flashWord(), fr=state.hint==="fr";
+  var w=flashWord(), fr=state.hint==="fr", counts=flashCounts();
   $("flashEn").classList.toggle("on",!fr);
   $("flashFr").classList.toggle("on",fr);
   $("flashShuffle").textContent=fr?"洗牌 Mélanger":"洗牌 Shuffle";
   $("flashInner").classList.toggle("flipped",flashFlipped);
+  document.querySelectorAll("[data-flash-filter]").forEach(function(b){
+    b.classList.toggle("on",b.dataset.flashFilter===flashFilter);
+  });
+  $("filterCountAll").textContent=WORDS.length;
+  $("filterCountDont").textContent=counts.dont;
+  $("filterCountKnow").textContent=counts.know;
+  var mark=w?flashMarks[w.zh]:null;
+  $("flashKnow").classList.toggle("on",mark==="know");
+  $("flashDont").classList.toggle("on",mark==="dont");
+  $("flashKnow").textContent=(mark==="know"?"✓ ":"")+"我会了";
+  $("flashDont").textContent=(mark==="dont"?"✓ ":"")+"我不会";
+  $("flashKnow").disabled=!w;
+  $("flashDont").disabled=!w;
+  $("flashPrev").disabled=!w;
+  $("flashNext").disabled=!w;
   if(!w){
     $("fcLang").textContent=fr?"Français":"English";
-    $("fcWord").textContent=fr?"Aucun mot trouvé":"No words found";
-    $("fcHintSub").textContent=fr?"Essayez un autre mot":"Try another search";
     $("fcZh").textContent=""; $("fcPy").textContent=""; $("fcMean").textContent="";
     $("flashCount").textContent="0 / 0";
     $("flashBar").style.width="0%";
-    $("bankCount").innerHTML="没有这个字，换一个试试。";
+    if(flashQuery){
+      $("fcWord").textContent=fr?"Aucun mot trouvé":"No words found";
+      $("fcHintSub").textContent=fr?"Essayez un autre mot":"Try another search";
+      $("bankCount").innerHTML="没有这个字。";
+    }else if(flashFilter==="dont"){
+      $("fcWord").textContent=fr?"Bravo !":"Great job!";
+      $("fcHintSub").textContent=fr?"Tous les mots sont appris":"You know them all";
+      $("bankCount").innerHTML="太好了！没有「我不会」的字了。";
+    }else if(flashFilter==="know"){
+      $("fcWord").textContent=fr?"Pas encore":"Not yet";
+      $("fcHintSub").textContent=fr?"Commencez par « Tous »":"Start with All";
+      $("bankCount").innerHTML="还没有「我会了」的字。先看「全部」。";
+    }else{
+      $("fcWord").textContent=fr?"Aucun mot":"No words";
+      $("fcHintSub").textContent="";
+      $("bankCount").innerHTML="";
+    }
     return;
   }
   $("fcLang").textContent=fr?"Français":"English";
   $("fcWord").textContent=fr?w.fr:w.en;
-  $("fcHintSub").textContent=fr?"Touchez la carte pour la retourner":"Tap the card to flip it";
+  $("fcHintSub").textContent=fr?"Touchez la carte pour voir le chinois":"Tap the card to see the Chinese";
   $("fcZh").textContent=w.zh;
   $("fcPy").textContent=w.py;
   $("fcMean").textContent=fr?w.fr:w.en;
   $("flashCount").textContent=(flashIdx+1)+" / "+flashDeck.length;
   $("flashBar").style.width=((flashIdx+1)/flashDeck.length*100)+"%";
-  $("bankCount").innerHTML="共 <b>"+flashDeck.length+"</b> 张字卡 · 先想一想中文，再翻面看答案，点 ♪ 听发音。";
+  $("bankCount").innerHTML="先想中文，再点卡片。我会了 <b>"+counts.know+"</b> 个，我不会 <b>"+counts.dont+"</b> 个。";
 }
-function renderBank(filter){
-  var q=(filter||"").trim().toLowerCase();
+function buildFlashDeck(){
+  var q=flashQuery;
   flashDeck=WORDS.filter(function(w){
+    if(flashFilter==="know" && flashMarks[w.zh]!=="know") return false;
+    if(flashFilter==="dont" && flashMarks[w.zh]!=="dont") return false;
     if(!q) return true;
     return w.zh.indexOf(q)>-1 || w.py.toLowerCase().indexOf(q)>-1 ||
            w.fr.toLowerCase().indexOf(q)>-1 || w.en.toLowerCase().indexOf(q)>-1;
   });
+}
+function renderBank(filter){
+  flashQuery=(filter||"").trim().toLowerCase();
+  buildFlashDeck();
   flashIdx=0; flashFlipped=false;
   renderFlash();
 }
 function gotoFlash(delta){
-  if(!flashDeck.length) return;
+  if(!flashDeck.length||flashMoving) return;
   var move=function(){
     flashIdx=(flashIdx+delta+flashDeck.length)%flashDeck.length;
     renderFlash();
@@ -1659,8 +1742,48 @@ function gotoFlash(delta){
     setTimeout(move,240);
   }else move();
 }
+function markFlash(status,ev){
+  var w=flashWord();
+  if(!w||flashMoving) return;
+  flashMarks[w.zh]=status;
+  saveFlashMarks();
+  if(ev && ev.clientX) burst(ev.clientX,ev.clientY);
+  var staysInDeck=(flashFilter==="all"||flashFilter===status);
+  var advance=function(){
+    flashMoving=false;
+    if(staysInDeck){
+      if(flashDeck.length>1) flashIdx=(flashIdx+1)%flashDeck.length;
+    }else{
+      /* it leaves this list (e.g. learned while reviewing 我不会的):
+         the next word slides into its place */
+      flashDeck.splice(flashIdx,1);
+      if(flashIdx>=flashDeck.length) flashIdx=0;
+    }
+    renderFlash();
+  };
+  renderFlash(); /* show the ✓ right away */
+  if(flashFlipped){
+    flashMoving=true;
+    flashFlipped=false;
+    $("flashInner").classList.remove("flipped");
+    setTimeout(advance,300);
+  }else{
+    flashMoving=true;
+    setTimeout(advance,260);
+  }
+}
+$("flashKnow").addEventListener("click",function(ev){ markFlash("know",ev); });
+$("flashDont").addEventListener("click",function(ev){ markFlash("dont",ev); });
+document.querySelectorAll("[data-flash-filter]").forEach(function(b){
+  b.addEventListener("click",function(){
+    flashFilter=b.dataset.flashFilter;
+    buildFlashDeck();
+    flashIdx=0; flashFlipped=false;
+    renderFlash();
+  });
+});
 function flipFlash(){
-  if(!flashWord()) return;
+  if(!flashWord()||flashMoving) return;
   flashFlipped=!flashFlipped;
   $("flashInner").classList.toggle("flipped",flashFlipped);
 }
@@ -1706,12 +1829,12 @@ function showFinale(){
   $("finaleL").textContent=state.score.L;
   var m=state.score.M,l=state.score.L,title,text;
   if(m===l){
-    title="平手！两个人都赢了";
+    title="平手！你们都赢了！";
     text="平手！圣诞快乐，明年见！";
   }else{
     var win=m>l?"马苏":"莱尼", lose=m>l?"莱尼":"马苏";
     title="恭喜 "+win+"，你赢了！";
-    text="两个人都很棒。圣诞快乐！";
+    text="你们都很棒！圣诞快乐！";
   }
   $("finaleTitle").textContent=title;
   $("finaleText").textContent=text;
@@ -1726,7 +1849,7 @@ function resetAll(){
   state.score={M:0,L:0}; state.turn="M";
   doorState=ADVENT.map(function(){ return {done:false,winner:null}; });
   currentDoor=-1; doorAwarded=false;
-  $("aqTag").textContent="降临历";
+  $("aqTag").textContent="游戏1";
   $("aqMain").textContent="选一格";
   $("aqHint").textContent="看拼音，想一想。";
   $("aqHint").style.display="";
@@ -1778,10 +1901,10 @@ document.addEventListener("keydown",function(ev){
    Wraps each Chinese character in <ruby> with its pinyin, always on.
    Phrase readings come from the word bank + common phrases; single
    characters fall back to CHAR_PINYIN (generated at build time). */
-var CHAR_PINYIN = {"圣":"shèng","诞":"dàn","游":"yóu","戏":"xì","分":"fēn","数":"shù","轮":"lún","到":"dào","快":"kuài","乐":"lè","我":"wǒ","们":"mén","一":"yī","起":"qǐ","玩":"wán","复":"fù","习":"xí","今":"jīn","年":"nián","学":"xué","的":"de","中":"zhōng","文":"wén","不":"bù","用":"yòng","看":"kàn","字":"zì","听":"tīng","说":"shuō","图":"tú","故":"gù","事":"shì","钟":"zhōng","降":"jiàng","临":"lín","历":"lì","雪":"xuě","球":"qiú","抢":"qiāng","答":"dá","猜":"cāi","礼":"lǐ","物":"wù","结":"jié","算":"suàn","小":"xiǎo","矮":"ǎi","人":"rén","老":"lǎo","师":"shī","控":"kòng","制":"zhì","拼":"pīn","音":"yīn","提":"tí","示":"shì","换":"huàn","全":"quán","部":"bù","重":"zhòng","来":"lái","抄":"chāo","词":"cí","银":"yín","行":"xíng","和":"hé","片":"piàn","问":"wèn","题":"tí","给":"gěi","客":"kè","厅":"tīng","这":"zhè","样":"yàng","开":"kāi","始":"shǐ","你":"nǐ","过":"guò","得":"dé","好":"hǎo","长":"cháng","句":"jù","子":"zǐ","上":"shàng","张":"zhāng","下":"xià","天":"tiān","格":"gé","回":"huí","选":"xuǎn","按":"àn","对":"duì","也":"yě","可":"kě","以":"yǐ","第":"dì","案":"àn","了":"liǎo","都":"dōu","会":"huì","装":"zhuāng","饰":"shì","树":"shù","马":"mǎ","意":"yì","思":"sī","流":"liú","先":"xiān","个":"gè","品":"pǐn","赢":"yíng","输":"shū","生":"shēng","气":"qì","喔":"wō","出":"chū","方":"fāng","式":"shì","洗":"xǐ","牌":"pái","准":"zhǔn","备":"bèi","吗":"má","计":"jì","时":"shí","秒":"miǎo","停":"tíng","恭":"gōng","喜":"xǐ","再":"zài","局":"jú","继":"jì","续":"xù","加":"jiā","共":"gòng","盒":"hé","条":"tiáo","打":"dǎ","法":"fǎ","国":"guó","面":"miàn","包":"bāo","义":"yì","大":"dà","利":"lì","葡":"pú","萄":"táo","酒":"jiǔ","鸡":"jī","蛋":"dàn","牛":"niú","奶":"nǎi","茉":"mò","莉":"lì","花":"huā","茶":"chá","红":"hóng","绿":"lǜ","乌":"wū","龙":"lóng","颂":"sòng","茄":"qié","公":"gōng","斤":"jīn","荔":"lì","枝":"zhī","壶":"hú","比":"bǐ","较":"jiào","柠":"níng","檬":"méng","木":"mù","瓜":"guā","酪":"lào","梨":"lí","凤":"fèng","芒":"máng","果":"guǒ","香":"xiāng","蕉":"jiāo","餐":"cān","厨":"chú","房":"fáng","书":"shū","卧":"wò","室":"shì","浴":"yù","沙":"shā","发":"fā","窗":"chuāng","户":"hù","电":"diàn","视":"shì","柜":"guì","衣":"yī","机":"jī","碗":"wǎn","脑":"nǎo","冰":"bīng","箱":"xiāng","烤":"kǎo","阳":"yáng","台":"tái","位":"wèi","面":"miàn","左":"zuǒ","边":"biān","右":"yòu","前":"qián","后":"hòu","灯":"dēng","耳":"ěr","环":"huán","太":"tài","云":"yún","脚":"jiǎo","鼻":"bí","眼":"yǎn","睛":"jīng","镜":"jìng","头":"tóu","朵":"duǒ","嘴":"zuǐ","巴":"bā","手":"shǒu","指":"zhǐ","腿":"tuǐ","背":"bèi","高":"gāo","兴":"xīng","外":"wài","带":"dài","内":"nèi","久":"jiǔ","见":"jiàn","胖":"pàng","瘦":"shòu","毛":"máo","套":"tào","衬":"chèn","衫":"shān","裙":"qún","梳":"shū","表":"biǎo","纸":"zhǐ","巾":"jīn","轻":"qīng","健":"jiàn","康":"kāng","聪":"cōng","明":"míng","苹":"pín","汁":"zhī","甜":"tián","辣":"là","雨":"yǔ","麻":"má","将":"jiāng","平":"píng","放":"fàng","口":"kǒu","袋":"dài","肚":"dù","胃":"wèi","菜":"cài","腊":"là","肠":"cháng","豆":"dòu","去":"qù","最":"zuì","近":"jìn","火":"huǒ","什":"shén","么":"mó","候":"hòu","多":"duō","怎":"zěn","司":"sī","地":"dì","铁":"tiě","超":"chāo","市":"shì","笼":"lóng","臭":"chòu","腐":"fǔ","蓝":"lán","丽":"lí","饼":"bǐng","胡":"hú","萝":"luó","卜":"bo","卤":"lǔ","肉":"ròu","饭":"fàn","排":"pái","春":"chūn","卷":"juǎn","葱":"cōng","姜":"jiāng","蒜":"suàn","酱":"jiàng","油":"yóu","糕":"gāo","工":"gōng","作":"zuò","床":"chuáng","干":"qián","妈":"mā","炒":"chǎo","滩":"tān","海":"hǎi","爬":"pá","山":"shān","威":"wēi","士":"shì","忌":"jì","同":"tóng","希":"xī","望":"wàng","梯":"tī","楼":"lóu","星":"xīng","月":"yuè","亮":"liàng","伯":"bó","爵":"jué","黄":"huáng","筷":"kuài","叉":"chā","刀":"dāo","汤":"tāng","匙":"chí","娃":"wá","优":"yōu","感":"gǎn","冒":"mào","派":"pài","跳":"tiào","舞":"wǔ","家":"jiā","烟":"yān","啤":"pí","药":"yào","莓":"méi","潜":"qián","水":"shuǐ","塔":"tǎ","警":"jǐng","察":"chá","政":"zhèng","府":"fǔ","吵":"chǎo","架":"jià","鸟":"niǎo","万":"wàn","节":"jié","樱":"yīng","薯":"shǔ","爆":"bào","米":"mǐ","鬼":"guǐ","坚":"jiān","巫":"wū","博":"bó","馆":"guǎn","罗":"luó","浮":"fú","宫":"gōng","偷":"tōu","动":"dòng","项":"xiàng","链":"liàn","信":"xìn","钱":"qián","护":"hù","照":"zhào","医":"yī","影":"yǐng","卡":"kǎ","通":"tōng","主":"zhǔ","角":"jiǎo","槟":"bīn","毯":"tǎn","集":"jí","搬":"bān","新":"xīn","猫":"māo","狗":"gǒu","围":"wéi","帽":"mào","袜":"wà","巧":"qiǎo","克":"kè","力":"lì","草":"cǎo","橘":"jú","站":"zhàn","坐":"zuò","拿":"ná","笑":"xiào","睡":"shuì","觉":"jué","切":"qiè","造":"zào","黎":"lí","块":"kuài","吃":"chī","十":"shí","二":"èr","有":"yǒu","几":"jī","欢":"huān","哪":"nǎ","里":"lǐ","他":"tā","找":"zhǎo","很":"hěn","心":"xīn","因":"yīn","为":"wéi","在":"zài","难":"nán","谁":"shuí","爸":"bà","每":"měi","是":"shì","早":"zǎo","味":"wèi","道":"dào","做":"zuò","点":"diǎn","颜":"yán","色":"sè","还":"hái","熟":"shú","身":"shēn","体":"tǐ","戴":"dài","想":"xiǎng","等":"děng","像":"xiàng","猪":"zhū","饺":"jiǎo","要":"yào","谢":"xiè","九":"jiǔ","忘":"wàng","记":"jì","现":"xiàn","呢":"ne","冷":"lěng","穿":"chuān","形":"xíng","容":"róng","喝":"hē","没":"méi","声":"shēng","话":"huà","桌":"zhuō","把":"bǎ","湾":"wān","岁":"suì","所":"suǒ","买":"mǎi","真":"zhēn","假":"jiǎ","两":"liǎng","关":"guān","系":"xì","就":"jiù","东":"dōng","南":"nán","西":"xī","北":"běi","能":"néng","朋":"péng","友":"yǒu","女":"nǚ","瓶":"píng","名":"míng","英":"yīng","晚":"wǎn","拍":"pāi","已":"yǐ","完":"wán","成":"chéng","经":"jīng","剩":"shèng","键":"jiàn","挂":"guà","丢":"diū","满":"mǎn","间":"jiàn","翻":"fān","译":"yì","椅":"yǐ","服":"fú","煮":"zhǔ","白":"bái","她":"tā","四":"sì","厉":"lì","害":"hài","棒":"bàng","那":"nà","昨":"zuó","少":"shǎo","紫":"zǐ","黑":"hēi","男":"nán","孩":"hái","裤":"kù","鞋":"xié","发":"fà","班":"bān","课":"kè","知":"zhī","应":"yīng","该":"gāi","旧":"jiù","错":"cuò"};
+var CHAR_PINYIN = {"圣":"shèng","诞":"dàn","游":"yóu","戏":"xì","分":"fēn","数":"shù","轮":"lún","到":"dào","快":"kuài","乐":"lè","我":"wǒ","们":"mén","一":"yī","起":"qǐ","玩":"wán","复":"fù","习":"xí","今":"jīn","年":"nián","学":"xué","的":"de","中":"zhōng","文":"wén","不":"bù","用":"yòng","看":"kàn","字":"zì","听":"tīng","说":"shuō","图":"tú","故":"gù","事":"shì","钟":"zhōng","降":"jiàng","临":"lín","历":"lì","雪":"xuě","球":"qiú","抢":"qiāng","答":"dá","猜":"cāi","礼":"lǐ","物":"wù","结":"jié","算":"suàn","小":"xiǎo","矮":"ǎi","人":"rén","老":"lǎo","师":"shī","控":"kòng","制":"zhì","拼":"pīn","音":"yīn","提":"tí","示":"shì","换":"huàn","全":"quán","部":"bù","重":"chóng","来":"lái","抄":"chāo","词":"cí","银":"yín","行":"xíng","和":"hé","片":"piàn","问":"wèn","题":"tí","给":"gěi","客":"kè","厅":"tīng","这":"zhè","样":"yàng","开":"kāi","始":"shǐ","你":"nǐ","过":"guò","得":"dé","好":"hǎo","长":"cháng","句":"jù","子":"zǐ","上":"shàng","张":"zhāng","下":"xià","天":"tiān","格":"gé","回":"huí","选":"xuǎn","按":"àn","对":"duì","也":"yě","可":"kě","以":"yǐ","第":"dì","案":"àn","了":"liǎo","都":"dōu","会":"huì","装":"zhuāng","饰":"shì","树":"shù","马":"mǎ","意":"yì","思":"sī","流":"liú","先":"xiān","个":"gè","品":"pǐn","赢":"yíng","输":"shū","生":"shēng","气":"qì","喔":"wō","出":"chū","方":"fāng","式":"shì","洗":"xǐ","牌":"pái","准":"zhǔn","备":"bèi","吗":"má","计":"jì","时":"shí","秒":"miǎo","停":"tíng","恭":"gōng","喜":"xǐ","再":"zài","局":"jú","继":"jì","续":"xù","加":"jiā","共":"gòng","盒":"hé","条":"tiáo","打":"dǎ","法":"fǎ","国":"guó","面":"miàn","包":"bāo","义":"yì","大":"dà","利":"lì","葡":"pú","萄":"táo","酒":"jiǔ","鸡":"jī","蛋":"dàn","牛":"niú","奶":"nǎi","茉":"mò","莉":"lì","花":"huā","茶":"chá","红":"hóng","绿":"lǜ","乌":"wū","龙":"lóng","颂":"sòng","茄":"qié","公":"gōng","斤":"jīn","荔":"lì","枝":"zhī","壶":"hú","比":"bǐ","较":"jiào","柠":"níng","檬":"méng","木":"mù","瓜":"guā","酪":"lào","梨":"lí","凤":"fèng","芒":"máng","果":"guǒ","香":"xiāng","蕉":"jiāo","餐":"cān","厨":"chú","房":"fáng","书":"shū","卧":"wò","室":"shì","浴":"yù","沙":"shā","发":"fā","窗":"chuāng","户":"hù","电":"diàn","视":"shì","柜":"guì","衣":"yī","机":"jī","碗":"wǎn","脑":"nǎo","冰":"bīng","箱":"xiāng","烤":"kǎo","阳":"yáng","台":"tái","位":"wèi","面":"miàn","左":"zuǒ","边":"biān","右":"yòu","前":"qián","后":"hòu","灯":"dēng","耳":"ěr","环":"huán","太":"tài","云":"yún","脚":"jiǎo","鼻":"bí","眼":"yǎn","睛":"jīng","镜":"jìng","头":"tóu","朵":"duǒ","嘴":"zuǐ","巴":"bā","手":"shǒu","指":"zhǐ","腿":"tuǐ","背":"bèi","高":"gāo","兴":"xīng","外":"wài","带":"dài","内":"nèi","久":"jiǔ","见":"jiàn","胖":"pàng","瘦":"shòu","毛":"máo","套":"tào","衬":"chèn","衫":"shān","裙":"qún","梳":"shū","表":"biǎo","纸":"zhǐ","巾":"jīn","轻":"qīng","健":"jiàn","康":"kāng","聪":"cōng","明":"míng","苹":"pín","汁":"zhī","甜":"tián","辣":"là","雨":"yǔ","麻":"má","将":"jiāng","平":"píng","放":"fàng","口":"kǒu","袋":"dài","肚":"dù","胃":"wèi","菜":"cài","腊":"là","肠":"cháng","豆":"dòu","去":"qù","最":"zuì","近":"jìn","火":"huǒ","什":"shén","么":"mó","候":"hòu","多":"duō","怎":"zěn","司":"sī","地":"dì","铁":"tiě","超":"chāo","市":"shì","笼":"lóng","臭":"chòu","腐":"fǔ","蓝":"lán","丽":"lí","饼":"bǐng","胡":"hú","萝":"luó","卜":"bo","卤":"lǔ","肉":"ròu","饭":"fàn","排":"pái","春":"chūn","卷":"juǎn","葱":"cōng","姜":"jiāng","蒜":"suàn","酱":"jiàng","油":"yóu","糕":"gāo","工":"gōng","作":"zuò","床":"chuáng","干":"qián","妈":"mā","炒":"chǎo","滩":"tān","海":"hǎi","爬":"pá","山":"shān","威":"wēi","士":"shì","忌":"jì","同":"tóng","希":"xī","望":"wàng","梯":"tī","楼":"lóu","星":"xīng","月":"yuè","亮":"liàng","伯":"bó","爵":"jué","黄":"huáng","筷":"kuài","叉":"chā","刀":"dāo","汤":"tāng","匙":"chí","娃":"wá","优":"yōu","感":"gǎn","冒":"mào","派":"pài","跳":"tiào","舞":"wǔ","家":"jiā","烟":"yān","啤":"pí","药":"yào","莓":"méi","潜":"qián","水":"shuǐ","塔":"tǎ","警":"jǐng","察":"chá","政":"zhèng","府":"fǔ","吵":"chǎo","架":"jià","鸟":"niǎo","万":"wàn","节":"jié","樱":"yīng","薯":"shǔ","爆":"bào","米":"mǐ","鬼":"guǐ","坚":"jiān","巫":"wū","博":"bó","馆":"guǎn","罗":"luó","浮":"fú","宫":"gōng","偷":"tōu","动":"dòng","项":"xiàng","链":"liàn","信":"xìn","钱":"qián","护":"hù","照":"zhào","医":"yī","影":"yǐng","卡":"kǎ","通":"tōng","主":"zhǔ","角":"jiǎo","槟":"bīn","毯":"tǎn","集":"jí","搬":"bān","新":"xīn","猫":"māo","狗":"gǒu","围":"wéi","帽":"mào","袜":"wà","巧":"qiǎo","克":"kè","力":"lì","草":"cǎo","橘":"jú","站":"zhàn","坐":"zuò","拿":"ná","笑":"xiào","睡":"shuì","觉":"jué","切":"qiè","造":"zào","黎":"lí","块":"kuài","吃":"chī","十":"shí","二":"èr","有":"yǒu","几":"jī","欢":"huān","哪":"nǎ","里":"lǐ","他":"tā","找":"zhǎo","很":"hěn","心":"xīn","因":"yīn","为":"wéi","在":"zài","难":"nán","谁":"shuí","爸":"bà","每":"měi","是":"shì","早":"zǎo","味":"wèi","道":"dào","做":"zuò","点":"diǎn","颜":"yán","色":"sè","还":"hái","熟":"shú","身":"shēn","体":"tǐ","戴":"dài","想":"xiǎng","等":"děng","像":"xiàng","猪":"zhū","饺":"jiǎo","要":"yào","谢":"xiè","九":"jiǔ","忘":"wàng","记":"jì","现":"xiàn","呢":"ne","冷":"lěng","穿":"chuān","形":"xíng","容":"róng","喝":"hē","没":"méi","声":"shēng","话":"huà","桌":"zhuō","把":"bǎ","湾":"wān","岁":"suì","所":"suǒ","买":"mǎi","真":"zhēn","假":"jiǎ","两":"liǎng","关":"guān","系":"xì","就":"jiù","东":"dōng","南":"nán","西":"xī","北":"běi","能":"néng","朋":"péng","友":"yǒu","女":"nǚ","瓶":"píng","名":"míng","英":"yīng","晚":"wǎn","拍":"pāi","已":"yǐ","完":"wán","成":"chéng","经":"jīng","剩":"shèng","键":"jiàn","挂":"guà","丢":"diū","满":"mǎn","间":"jiàn","翻":"fān","译":"yì","椅":"yǐ","服":"fú","煮":"zhǔ","白":"bái","她":"tā","四":"sì","厉":"lì","害":"hài","棒":"bàng","那":"nà","昨":"zuó","少":"shǎo","紫":"zǐ","黑":"hēi","男":"nán","孩":"hái","裤":"kù","鞋":"xié","发":"fà","班":"bān","课":"kè","知":"zhī","应":"yīng","该":"gāi","旧":"jiù","错":"cuò"};
 var PHRASE_PINYIN = {
- "圣诞快乐":"shèng dàn kuài lè","降临历":"jiàng lín lì",
- "雪球抢答":"xuě qiú qiāng dá","猜圣诞礼物":"cāi shèng dàn lǐ wù","单字":"zì cí yín xíng",
+ "圣诞快乐":"shèng dàn kuài lè","游戏":"yóu xì","今年学过的字":"jīn nián xué guò de zì",
+ "看成绩":"kàn chéng jì","成绩":"chéng jì","我会了":"wǒ huì le","我不会":"wǒ bú huì",
  "圣诞市集":"shèng dàn shì jí","圣诞晚餐":"shèng dàn wǎn cān","什么":"shén mó","怎么":"zěn mó",
  "为什么":"wéi shén mó","喜欢":"xǐ huān","谢谢":"xiè xiè","没关系":"méi guān xì","长句子":"cháng jù zi",
  "长裙":"cháng qún","还好":"hái hǎo","还有":"hái yǒu","还是":"hái shì","还没":"hái méi",
@@ -1790,7 +1913,7 @@ var PHRASE_PINYIN = {
  "这里":"zhè lǐ","那里":"nà lǐ","哪里":"nǎ lǐ","这张":"zhè zhāng","图片":"tú piàn","问题":"wèn tí",
  "回答":"huí dá","句子":"jù zi","开始":"kāi shǐ","老师":"lǎo shī","朋友":"péng yǒu","爸爸":"bà ba",
  "妈妈":"mā mā","东西":"dōng xī","时候":"shí hòu","早上":"zǎo shàng","晚上":"wǎn shàng","今天":"jīn tiān",
- "明天":"míng tiān","昨天":"zuó tiān","今年":"jīn nián","明年":"míng nián","装饰品":"zhuāng shì pǐn",
+ "明天":"míng tiān","昨天":"zuó tiān","今年":"jīn nián","明年":"míng nián",
  "装饰":"zhuāng shì","礼物盒":"lǐ wù hé","提示":"tí shì","答案":"dá àn","游戏":"yóu xì",
  "关键字":"guān jiàn zì","几个人":"jī gè rén","几公斤":"jī gōng jīn","几岁":"jī suì",
  "多少":"duō shǎo","红色":"hóng sè","绿色":"lǜ sè","蓝色":"lán sè","黄色":"huáng sè","白色":"bái sè",
@@ -1807,15 +1930,15 @@ var PHRASE_PINYIN = {
  "一起":"yì qǐ","一起玩":"yì qǐ wán","说得好":"shuō dé hǎo","答对":"dá duì","答错":"dá cuò",
  "猜对":"cāi duì","赢了":"yíng le","输了":"shū le","平手":"píng shǒu","恭喜":"gōng xǐ",
  "下一张":"xià yì zhāng","上一张":"shàng yì zhāng","下一个":"xià yí gè","上一个":"shàng yí gè",
- "下一题":"xià yì tí","换人":"huàn rén","轮到":"lún dào","给分":"gěi fēn","分数":"fēn shù",
- "结算":"jié suàn","拿著":"ná zhù","坐在":"zuò zài","站在":"zhàn zài","切蛋糕":"qiè dàn gāo","看著":"kàn zhù","听著":"tīng zhù","重来":"zhòng lái","全部":"quán bù","准备":"zhǔn bèi","开始了":"kāi shǐ le"
+ "下一题":"xià yì tí","换人":"huàn rén","给分":"gěi fēn","分数":"fēn shù","太好了":"tài hǎo le","没有":"méi yǒu",
+ "拿著":"ná zhù","坐在":"zuò zài","站在":"zhàn zài","切蛋糕":"qiè dàn gāo","看著":"kàn zhù","听著":"tīng zhù","重来":"chóng lái","全部":"quán bù","准备":"zhǔn bèi","开始了":"kāi shǐ le"
 };
 WORDS.forEach(function(w){
   var syl=w.py.split(" ");
   if(syl.length===w.zh.length && !PHRASE_PINYIN[w.zh]) PHRASE_PINYIN[w.zh]=w.py;
 });
 
-var WORD_PINYIN = {">全部重来</button>\n    </div>\n  </div>\n</div>\n\n<script>\n/* ================= word bank: 今年学过的字 =================\n   zh ":"> quán bù zhòng lái < / b u t t o n > \n         < / d i v > \n     < / d i v > \n < / d i v > \n \n < s c r i p t > \n / *   = = = = = = = = = = = = = = = = =   w o r d   b a n k :   jīn nián xué guò de zì   = = = = = = = = = = = = = = = = = \n       z h  ","义大利面":"yì dà lì miàn","葡萄酒":"pú táo jiǔ","鸡蛋":"jī dàn","牛奶":"niú nǎi","茉莉花茶":"mò lì huā chá","红茶":"hóng chá","绿茶":"lǜ chá","乌龙茶":"wū lóng chá","可颂":"kě sòng","葡萄":"pú táo","茄子":"qié zi","公斤":"gōng jīn","荔枝":"lì zhī","茶壶":"chá hú","比较":"bǐ jiào","柠檬":"níng méng","木瓜":"mù guā","酪梨":"lào lí","凤梨":"fèng lí","芒果":"máng guǒ","香蕉":"xiāng jiāo","餐厅":"cān tīng","客厅":"kè tīng","厨房":"chú fáng","书房":"shū fáng","卧室":"wò shì","浴室":"yù shì","沙发":"shā fā","窗户":"chuāng hù","电视":"diàn shì","柜子":"guì zǐ","衣柜":"yī guì","洗衣机":"xǐ yī jī","洗碗机":"xǐ wǎn jī","电脑":"diàn nǎo","冰箱":"bīng xiāng","烤箱":"kǎo xiāng","阳台":"yáng tái","方位":"fāng wèi","上面":"shàng miàn","下面":"xià miàn","左边":"zuǒ biān","右边":"yòu biān","前面":"qián miàn","后面":"hòu miàn","灯":"dēng","耳环":"ěr huán","树":"shù","雪":"xuě","太阳":"tài yáng","云":"yún","脚":"jiǎo","鼻子":"bí zi","眼睛":"yǎn jīng","眼镜":"yǎn jìng","头":"tóu","耳朵":"ěr duo","嘴巴":"zuǐ ba","手指":"shǒu zhǐ","腿":"tuǐ","包包":"bāo bāo","背包":"bēi bāo","高兴":"gāo xīng","快乐":"kuài lè","外带":"wài dài","内用":"nèi yòng","好久不见":"hǎo jiǔ bú jiàn","老":"lǎo","胖":"pàng","瘦":"shòu","毛衣":"máo yī","外套":"wài tào","衬衫":"chèn shān","裙子":"qún zǐ","梳子":"shū zǐ","手表":"shǒu biǎo","时钟":"shí zhōng","纸巾":"zhǐ jīn","大":"dà","小":"xiǎo","高":"gāo","矮":"ǎi","年轻":"nián qīng","健康":"jiàn kāng","聪明":"cōng míng","苹果汁":"pín guǒ zhī","甜":"tián","辣":"là","下雨":"xià yǔ","先生":"xiān shēng","太太":"tài tài","恭喜":"gōng xǐ","麻将":"má jiāng","我赢了":"wǒ yíng le","我输了":"wǒ shū le","平手":"píng shǒu","放":"fàng","口袋":"kǒu dài","袋子":"dài zǐ","手机":"shǒu jī","肚子":"dù zǐ","耳机":"ěr jī","开胃菜":"kāi wèi cài","腊肠":"là cháng","豆子":"dòu zǐ","去年":"qù nián","最近":"zuì jìn","火腿":"huǒ tuǐ","一起":"yì qǐ","什么时候":"shén mó shí hòu","多久":"duō jiǔ","怎么样":"zěn mó yàng","起司":"qǐ sī","地铁":"dì tiě","超市":"chāo shì","小笼包":"xiǎo lóng bāo","臭豆腐":"chòu dòu fu","蓝起司":"lán qǐ sī","可丽饼":"kě lí bǐng","胡萝卜":"hú luó bo","卤肉饭":"lǔ ròu fàn","鸡排":"jī pái","牛排":"niú pái","春卷":"chūn juǎn","香菜":"xiāng cài","葱":"cōng","姜":"jiāng","蒜":"suàn","酱油":"jiàng yóu","蛋糕":"dàn gāo","工作":"gōng zuò","床":"chuáng","老干妈":"lǎo qián mā","炒饭":"chǎo fàn","沙滩":"shā tān","海边":"hǎi biān","爬山":"pá shān","威士忌":"wēi shì jì","同事":"tóng shì","希望":"xī wàng","电梯":"diàn tī","楼梯":"lóu tī","星星":"xīng xīng","月亮":"yuè liàng","伯爵红茶":"bó jué hóng chá","蛋黄":"dàn huáng","筷子":"kuài zi","叉子":"chā zi","刀子":"dāo zǐ","汤匙":"tāng chí","娃娃":"wá wa","优格":"yōu gé","感冒":"gǎn mào","派对":"pài duì","游戏":"yóu xì","跳舞":"tiào wǔ","礼物":"lǐ wù","家人":"jiā rén","烟火":"yān huǒ","啤酒":"pí jiǔ","中药":"zhōng yào","蓝莓":"lán méi","潜水":"qián shuǐ","铁塔":"tiě tǎ","警察":"jǐng chá","政府":"zhèng fǔ","吵架":"chǎo jià","瓜子":"guā zǐ","小鸟":"xiǎo niǎo","万圣节":"wàn shèng jié","樱花":"yīng huā","薯条":"shǔ tiáo","爆米花":"bào mǐ huā","鬼":"guǐ","坚果":"jiān guǒ","巫师":"wū shī","博物馆":"bó wù guǎn","罗浮宫":"luó fú gōng","偷":"tōu","动物":"dòng wù","项链":"xiàng liàn","明信片":"míng xìn piàn","钱包":"qián bāo","护照":"hù zhào","医生":"yī shēng","电影":"diàn yǐng","卡通":"kǎ tōng","主角":"zhǔ jué","下雪":"xià xuě","听音乐":"tīng yīn lè","故事":"gù shì","圣诞节":"shèng dàn jié","圣诞树":"shèng dàn shù","香槟":"xiāng bīn","地毯":"dì tǎn","小矮人":"xiǎo ǎi rén","市集":"shì jí","搬家":"bān jiā","新家":"xīn jiā","猫":"māo","狗":"gǒu","围巾":"wéi jīn","帽子":"mào zi","手套":"shǒu tào","袜子":"wà zǐ","巧克力":"qiǎo kè lì","草莓":"cǎo méi","雪人":"xuě rén","橘子":"jú zǐ","老先生":"lǎo xiān shēng","老太太":"lǎo tài tài","站":"zhàn","坐":"zuò","拿":"ná","笑":"xiào","睡觉":"shuì jué","切":"qiè"};
+var WORD_PINYIN = {">全部重来</button>\n    </div>\n  </div>\n</div>\n\n<script>\n/* ================= word bank: 今年学过的字 =================\n   zh ":"> quán bù chóng lái < / b u t t o n > \n         < / d i v > \n     < / d i v > \n < / d i v > \n \n < s c r i p t > \n / *   = = = = = = = = = = = = = = = = =   w o r d   b a n k :   jīn nián xué guò de zì   = = = = = = = = = = = = = = = = = \n       z h  ","义大利面":"yì dà lì miàn","葡萄酒":"pú táo jiǔ","鸡蛋":"jī dàn","牛奶":"niú nǎi","茉莉花茶":"mò lì huā chá","红茶":"hóng chá","绿茶":"lǜ chá","乌龙茶":"wū lóng chá","可颂":"kě sòng","葡萄":"pú táo","茄子":"qié zi","公斤":"gōng jīn","荔枝":"lì zhī","茶壶":"chá hú","比较":"bǐ jiào","柠檬":"níng méng","木瓜":"mù guā","酪梨":"lào lí","凤梨":"fèng lí","芒果":"máng guǒ","香蕉":"xiāng jiāo","餐厅":"cān tīng","客厅":"kè tīng","厨房":"chú fáng","书房":"shū fáng","卧室":"wò shì","浴室":"yù shì","沙发":"shā fā","窗户":"chuāng hù","电视":"diàn shì","柜子":"guì zǐ","衣柜":"yī guì","洗衣机":"xǐ yī jī","洗碗机":"xǐ wǎn jī","电脑":"diàn nǎo","冰箱":"bīng xiāng","烤箱":"kǎo xiāng","阳台":"yáng tái","方位":"fāng wèi","上面":"shàng miàn","下面":"xià miàn","左边":"zuǒ biān","右边":"yòu biān","前面":"qián miàn","后面":"hòu miàn","灯":"dēng","耳环":"ěr huán","树":"shù","雪":"xuě","太阳":"tài yáng","云":"yún","脚":"jiǎo","鼻子":"bí zi","眼睛":"yǎn jīng","眼镜":"yǎn jìng","头":"tóu","耳朵":"ěr duo","嘴巴":"zuǐ ba","手指":"shǒu zhǐ","腿":"tuǐ","包包":"bāo bāo","背包":"bēi bāo","高兴":"gāo xīng","快乐":"kuài lè","外带":"wài dài","内用":"nèi yòng","好久不见":"hǎo jiǔ bú jiàn","老":"lǎo","胖":"pàng","瘦":"shòu","毛衣":"máo yī","外套":"wài tào","衬衫":"chèn shān","裙子":"qún zǐ","梳子":"shū zǐ","手表":"shǒu biǎo","时钟":"shí zhōng","纸巾":"zhǐ jīn","大":"dà","小":"xiǎo","高":"gāo","矮":"ǎi","年轻":"nián qīng","健康":"jiàn kāng","聪明":"cōng míng","苹果汁":"pín guǒ zhī","甜":"tián","辣":"là","下雨":"xià yǔ","先生":"xiān shēng","太太":"tài tài","恭喜":"gōng xǐ","麻将":"má jiāng","我赢了":"wǒ yíng le","我输了":"wǒ shū le","平手":"píng shǒu","放":"fàng","口袋":"kǒu dài","袋子":"dài zǐ","手机":"shǒu jī","肚子":"dù zǐ","耳机":"ěr jī","开胃菜":"kāi wèi cài","腊肠":"là cháng","豆子":"dòu zǐ","去年":"qù nián","最近":"zuì jìn","火腿":"huǒ tuǐ","一起":"yì qǐ","什么时候":"shén mó shí hòu","多久":"duō jiǔ","怎么样":"zěn mó yàng","起司":"qǐ sī","地铁":"dì tiě","超市":"chāo shì","小笼包":"xiǎo lóng bāo","臭豆腐":"chòu dòu fu","蓝起司":"lán qǐ sī","可丽饼":"kě lí bǐng","胡萝卜":"hú luó bo","卤肉饭":"lǔ ròu fàn","鸡排":"jī pái","牛排":"niú pái","春卷":"chūn juǎn","香菜":"xiāng cài","葱":"cōng","姜":"jiāng","蒜":"suàn","酱油":"jiàng yóu","蛋糕":"dàn gāo","工作":"gōng zuò","床":"chuáng","老干妈":"lǎo qián mā","炒饭":"chǎo fàn","沙滩":"shā tān","海边":"hǎi biān","爬山":"pá shān","威士忌":"wēi shì jì","同事":"tóng shì","希望":"xī wàng","电梯":"diàn tī","楼梯":"lóu tī","星星":"xīng xīng","月亮":"yuè liàng","伯爵红茶":"bó jué hóng chá","蛋黄":"dàn huáng","筷子":"kuài zi","叉子":"chā zi","刀子":"dāo zǐ","汤匙":"tāng chí","娃娃":"wá wa","优格":"yōu gé","感冒":"gǎn mào","派对":"pài duì","游戏":"yóu xì","跳舞":"tiào wǔ","礼物":"lǐ wù","家人":"jiā rén","烟火":"yān huǒ","啤酒":"pí jiǔ","中药":"zhōng yào","蓝莓":"lán méi","潜水":"qián shuǐ","铁塔":"tiě tǎ","警察":"jǐng chá","政府":"zhèng fǔ","吵架":"chǎo jià","瓜子":"guā zǐ","小鸟":"xiǎo niǎo","万圣节":"wàn shèng jié","樱花":"yīng huā","薯条":"shǔ tiáo","爆米花":"bào mǐ huā","鬼":"guǐ","坚果":"jiān guǒ","巫师":"wū shī","博物馆":"bó wù guǎn","罗浮宫":"luó fú gōng","偷":"tōu","动物":"dòng wù","项链":"xiàng liàn","明信片":"míng xìn piàn","钱包":"qián bāo","护照":"hù zhào","医生":"yī shēng","电影":"diàn yǐng","卡通":"kǎ tōng","主角":"zhǔ jué","下雪":"xià xuě","听音乐":"tīng yīn lè","故事":"gù shì","圣诞节":"shèng dàn jié","圣诞树":"shèng dàn shù","香槟":"xiāng bīn","地毯":"dì tǎn","小矮人":"xiǎo ǎi rén","市集":"shì jí","搬家":"bān jiā","新家":"xīn jiā","猫":"māo","狗":"gǒu","围巾":"wéi jīn","帽子":"mào zi","手套":"shǒu tào","袜子":"wà zǐ","巧克力":"qiǎo kè lì","草莓":"cǎo méi","雪人":"xuě rén","橘子":"jú zǐ","老先生":"lǎo xiān shēng","老太太":"lǎo tài tài","站":"zhàn","坐":"zuò","拿":"ná","笑":"xiào","睡觉":"shuì jué","切":"qiè"};
 Object.keys(WORD_PINYIN).forEach(function(k){ PHRASE_PINYIN[k]=WORD_PINYIN[k]; });
 /* Taiwan habitual / neutral-tone overrides */
 Object.assign(PHRASE_PINYIN, {
@@ -1849,7 +1972,7 @@ Object.assign(PHRASE_PINYIN, {
  "眼睛":"yǎn jīng","眼镜":"yǎn jìng","手机":"shǒu jī","麻将":"má jiàng","毛衣":"máo yī","蛋糕":"dàn gāo",
  "白板":"bái bǎn","几乎":"jī hū","有几个人":"yǒu jǐ gè rén","几个人":"jǐ gè rén","几公斤":"jǐ gōng jīn","几岁":"jǐ suì","几天":"jǐ tiān","切蛋糕":"qiē dàn gāo","切":"qiē","马苏":"mǎ sū","莱尼":"lái ní"
 });
-var CHAR_OVERRIDE = {"算":"suàn","牌":"pái","巴":"bā","加":"jiā","旁":"páng","发":"fā","白":"bái","板":"bǎn","间":"jiān","房":"fáng","菜":"cài","水":"shuǐ","茶":"chá","果":"guǒ","喝":"hē","穿":"chuān","谁":"shuí","岁":"suì","钱":"qián","们":"men","么":"me","吗":"ma","呢":"ne","吧":"ba","啊":"a","的":"de",
+var CHAR_OVERRIDE = {"绩":"jì","重":"chóng","算":"suàn","牌":"pái","巴":"bā","加":"jiā","旁":"páng","发":"fā","白":"bái","板":"bǎn","间":"jiān","房":"fáng","菜":"cài","水":"shuǐ","茶":"chá","果":"guǒ","喝":"hē","穿":"chuān","谁":"shuí","岁":"suì","钱":"qián","们":"men","么":"me","吗":"ma","呢":"ne","吧":"ba","啊":"a","的":"de",
  "了":"le","著":"zhe","子":"zi","还":"hái","干":"gān","得":"de","里":"lǐ","几":"jǐ","切":"qiē","马":"mǎ","苏":"sū","莱":"lái","尼":"ní","次":"cì","图":"tú","片":"piàn","看":"kàn"};
 var HAN_RE=/[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]/;
 function rubyFor(text){
