@@ -545,6 +545,53 @@ html{scroll-padding-top:78px}
   .flash-count{min-width:82px;font-size:15.5px}
   .flash-nav .btn{font-size:16px}
 }
+
+/* ---------- game 2 fix: trees stay on both sides at every width,
+   English/French prompt smaller (long words smaller still) ---------- */
+.race-q .rq-main{font-size:clamp(20px,2.6vw,30px);overflow-wrap:break-word}
+.race-q .rq-main.long{font-size:clamp(18px,2.2vw,25px)}
+.race-q .rq-main.xlong{font-size:clamp(16px,1.9vw,21px);line-height:1.4}
+.race-q .rq-main.zh{font-size:clamp(30px,4vw,44px)}
+.race-q .rq-ask{font-size:14.5px}
+.race-answer .a-mean{font-size:15.5px}
+@media (max-width:880px){
+  /* was: question full-width on top, both trees pushed below it.
+     Now the trees shrink but stay left and right of the question. */
+  .race-grid{grid-template-columns:minmax(0,.6fr) minmax(0,1.75fr) minmax(0,.6fr);gap:9px}
+  .race-center{grid-column:auto;order:0;min-width:0}
+  .tree-card{padding:10px 4px 8px;min-width:0}
+  .tree-card .t-name{font-size:17px}
+  .tree-card .t-count{font-size:13.5px}
+  .tree-svg{max-width:132px}
+  .race-q{min-height:232px;padding:12px 12px}
+  .orn-picker .op-title{white-space:normal}
+}
+@media (max-width:560px){
+  .race-grid{grid-template-columns:minmax(0,62px) minmax(0,1fr) minmax(0,62px);gap:6px}
+  .tree-card{padding:8px 2px 6px;border-width:2px;border-radius:16px}
+  .tree-card .t-name{font-size:13px;line-height:1.5;white-space:nowrap}
+  .tree-card .t-count{font-size:12px}
+  .tree-svg{max-width:100%}
+  .race-q{min-height:224px;padding:10px 9px;border-radius:18px}
+  .race-q .rq-main{font-size:19px}
+  .race-q .rq-main.long{font-size:17px}
+  .race-q .rq-main.xlong{font-size:15.5px}
+  .race-q .rq-main.zh{font-size:29px}
+  .mode-btn{padding:5px 10px;font-size:13.5px;min-height:36px}
+  .race-timer .btn{padding:5px 9px;font-size:13px;min-height:36px}
+  .race-timer .t-num{font-size:18px;min-width:34px}
+  #raceAwardRow .btn{font-size:16px;padding:10px 4px}
+  #raceNextRow .btn{padding:8px 10px;font-size:15px}
+  .orn-picker{padding:8px}
+  .orn-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+  .orn-choice{padding:3px 1px 1px;border-radius:12px;min-width:0;overflow:hidden}
+  .orn-choice rt{display:none}
+  .orn-choice svg{width:22px;height:22px}
+  .orn-choice .oc-name{font-size:11.5px;white-space:nowrap;line-height:1.45}
+  .orn-picker .op-title{font-size:16px}
+  .orn-picker .op-answer .a-zh{font-size:19px}
+  .orn-picker .op-answer .a-mean{font-size:13.5px;margin-left:5px}
+}
 </style>
 </head>
 <body>
@@ -1577,7 +1624,9 @@ function raceNext(){
     ask.textContent="What does this mean? Answer fast!";
   }else{
     tag.textContent="第 "+(raceIdx+1)+" 题 · 说中文";
-    main.className="rq-main"; main.textContent=meaning(raceWord);
+    var promptText=meaning(raceWord);
+    main.className="rq-main"+(promptText.length>22?" xlong":promptText.length>13?" long":"");
+    main.textContent=promptText;
     py.textContent="";
     ask.textContent="How do you say it in Chinese? Answer fast!";
   }
