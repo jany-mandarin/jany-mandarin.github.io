@@ -592,9 +592,77 @@ html{scroll-padding-top:78px}
   .orn-picker .op-answer .a-zh{font-size:19px}
   .orn-picker .op-answer .a-mean{font-size:13.5px;margin-left:5px}
 }
+
+/* ---------- game 2 one screen: big trees, +1 under each tree ----------
+   The award buttons used to sit under the question, below the fold.
+   Now each +1 lives at the foot of that player's tree card, so the
+   trees can grow tall and question + trees + both +1 buttons all
+   fit one screen with no scrolling. */
+body[data-tab="race"] .toprow .hero{display:none}
+body[data-tab="race"] .toprow{margin:6px 0}
+body[data-tab="race"] .toprow .controls{flex:1;margin:0}
+#panel-race .card{padding:12px 14px}
+#panel-race .mode-row{margin-bottom:10px}
+.race-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr);gap:14px;align-items:stretch}
+.tree-card{display:flex;flex-direction:column;align-items:center;padding:10px 10px 12px;min-width:0}
+.t-head{display:flex;align-items:baseline;justify-content:center;gap:9px;flex-wrap:wrap;line-height:1.55}
+.tree-card .t-name{font-size:21px;white-space:nowrap}
+#treeM,#treeL{width:100%;display:flex;justify-content:center}
+.tree-svg{width:min(100%,40dvh);max-width:340px;height:auto;margin:2px auto 0}
+.tree-award{width:100%;margin-top:auto;padding:13px 6px;font-size:20px;white-space:nowrap;
+  position:sticky;bottom:10px;z-index:5;box-shadow:0 8px 18px rgba(38,49,43,.28)}
+.race-center{min-width:0}
+.race-q{flex:1;min-height:clamp(190px,36dvh,300px)}
+#raceNextRow{margin-top:10px}
+#raceProgress{display:none}
+@media (max-width:880px){
+  .race-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr);gap:10px}
+  .tree-card{padding:8px 6px 10px}
+  .tree-card .t-name{font-size:18px}
+  .tree-svg{max-width:340px}
+  .race-q{min-height:clamp(185px,34dvh,280px);padding:12px}
+  .tree-award{font-size:18px;padding:12px 4px}
+}
+@media (max-width:640px){
+  /* phone: the two trees stand side by side on top, big, each with
+     its +1 underneath; the question gets the full width below */
+  body[data-tab="race"] .controls{flex-wrap:nowrap;gap:4px}
+  body[data-tab="race"] .controls .spacer{display:none}
+  body[data-tab="race"] .pill{padding:4px 6px;font-size:12.5px;white-space:nowrap}
+  body[data-tab="race"] .tabs{flex-wrap:nowrap;gap:5px}
+  body[data-tab="race"] .tab{flex:1 1 0;padding:5px 2px;min-width:0}
+  body[data-tab="race"] .tab:last-child{flex:1.7 1 0}
+  body[data-tab="race"] .tab .t-zh{font-size:14px;white-space:nowrap}
+  #panel-race .card{padding:10px}
+  #panel-race .mode-row{gap:6px;margin-bottom:8px}
+  .race-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    grid-template-areas:"treem treel" "center center";gap:10px}
+  #treeCardM{grid-area:treem}
+  #treeCardL{grid-area:treel}
+  .race-center{grid-area:center}
+  .tree-card{border-radius:18px}
+  .tree-card .t-name{font-size:17px}
+  .tree-card .t-count{font-size:13px}
+  .tree-svg{width:min(100%,30dvh)}
+  .tree-award{font-size:18px;padding:12px 4px}
+  .race-q{min-height:clamp(165px,24dvh,225px);padding:12px}
+  .race-q .rq-main{font-size:21px}
+  .race-q .rq-main.long{font-size:19px}
+  .race-q .rq-main.xlong{font-size:17px}
+  .race-q .rq-main.zh{font-size:32px}
+  .orn-picker{padding:10px 14px}
+  .orn-grid{gap:7px}
+  .orn-choice{padding:4px 4px 2px;border-radius:16px}
+  .orn-choice rt{display:revert}
+  .orn-choice svg{width:30px;height:30px}
+  .orn-choice .oc-name{font-size:14.5px}
+  .orn-picker .op-title{font-size:19px}
+  .orn-picker .op-answer .a-zh{font-size:22px}
+  .orn-picker .op-answer .a-mean{font-size:15px;margin-left:8px}
+}
 </style>
 </head>
-<body>
+<body data-tab="advent">
 <div id="snow" aria-hidden="true"></div>
 <div class="wrap">
 
@@ -686,24 +754,25 @@ html{scroll-padding-top:78px}
     <div class="card">
       <h2 class="zh">游戏2</h2>
 
+      <div class="mode-row" role="group" aria-label="出题方式">
+        <button class="mode-btn on" type="button" data-mode="fr">说中文</button>
+        <button class="mode-btn" type="button" data-mode="zh">说意思</button>
+        <button class="mode-btn" type="button" id="raceReshuffle">洗牌 mélanger</button>
+        <span class="race-timer">
+          <button class="btn btn-ghost" id="timer30" type="button">30 秒</button>
+          <span class="t-num" id="timerNum">--</span>
+          <button class="btn btn-ghost" id="timerStop" type="button">停</button>
+        </span>
+      </div>
+
       <div class="race-grid">
         <div class="tree-card m" id="treeCardM">
-          <div class="t-name">马苏的树</div>
-          <div class="t-count" id="treeCountM">0 / 10</div>
+          <div class="t-head"><span class="t-name">马苏的树</span><span class="t-count" id="treeCountM">0 / 10</span></div>
           <div id="treeM"></div>
+          <button class="btn btn-m tree-award" id="raceAwardM" type="button">马苏+1</button>
         </div>
 
         <div class="race-center">
-          <div class="mode-row" role="group" aria-label="出题方式">
-            <button class="mode-btn on" type="button" data-mode="fr">说中文</button>
-            <button class="mode-btn" type="button" data-mode="zh">说意思</button>
-            <button class="mode-btn" type="button" id="raceReshuffle">洗牌 mélanger</button>
-            <span class="race-timer">
-              <button class="btn btn-ghost" id="timer30" type="button">30 秒</button>
-              <span class="t-num" id="timerNum">--</span>
-              <button class="btn btn-ghost" id="timerStop" type="button">停</button>
-            </span>
-          </div>
           <div class="race-q" id="raceQ">
             <div class="rq-tag" id="rqTag">准备好了吗？</div>
             <div class="rq-main zh" id="rqMain">圣诞快乐</div>
@@ -715,10 +784,6 @@ html{scroll-padding-top:78px}
               <div class="op-title" id="opTitle">选一个</div>
               <div class="orn-grid" id="ornGrid"></div>
             </div>
-          </div>
-          <div class="btn-row" id="raceAwardRow">
-            <button class="btn btn-m grow" id="raceAwardM" type="button">马苏+1</button>
-            <button class="btn btn-l grow" id="raceAwardL" type="button">莱尼+1</button>
           </div>
           <div class="btn-row" id="raceNextRow">
             <button class="btn btn-gold grow" id="raceNext" type="button">下一题 →</button>
@@ -736,9 +801,9 @@ html{scroll-padding-top:78px}
         </div>
 
         <div class="tree-card l" id="treeCardL">
-          <div class="t-name">莱尼的树</div>
-          <div class="t-count" id="treeCountL">0 / 10</div>
+          <div class="t-head"><span class="t-name">莱尼的树</span><span class="t-count" id="treeCountL">0 / 10</span></div>
           <div id="treeL"></div>
+          <button class="btn btn-l tree-award" id="raceAwardL" type="button">莱尼+1</button>
         </div>
       </div>
     </div>
@@ -1387,8 +1452,10 @@ $("swapTurn").addEventListener("click",nextTurn);
 /* tabs */
 function setTab(name){
   state.tab=name;
+  document.body.dataset.tab=name;
   document.querySelectorAll(".tab").forEach(function(t){ t.classList.toggle("on",t.dataset.tab===name); });
   document.querySelectorAll(".panel").forEach(function(p){ p.classList.toggle("on",p.id==="panel-"+name); });
+  window.scrollTo({top:0,behavior:"instant"});
 }
 document.querySelectorAll(".tab").forEach(function(t){
   t.addEventListener("click",function(){ setTab(t.dataset.tab); });
