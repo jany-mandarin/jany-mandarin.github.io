@@ -471,6 +471,50 @@ html{scroll-padding-top:78px}
   .orn-choice svg{width:32px;height:32px}
   .orn-choice .oc-name{font-size:13.5px}
 }
+
+/* ---------- flashcards: front EN/FR, back 中文+pinyin ---------- */
+.flash-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.flash-controls .search{flex:1 1 220px;width:auto;margin:0;padding:10px 16px;font-size:16px;border-radius:999px}
+.flash-lang{display:flex;background:#fff;border:2px solid var(--line);border-radius:999px;padding:3px;gap:3px}
+.flash-lang button{border:none;background:transparent;border-radius:999px;padding:7px 18px;font-weight:900;font-size:16px;color:var(--muted);min-height:40px}
+.flash-lang button.on{background:var(--red);color:#fff}
+.flash-shuffle{border:2px solid var(--line);background:#fff;border-radius:999px;padding:8px 18px;font-weight:900;font-size:16px;color:var(--ink)}
+.flash-shuffle:hover{border-color:var(--gold-d)}
+.flash-stage{max-width:660px;margin:0 auto;perspective:1200px}
+.flash-card{position:relative;height:clamp(300px,46vh,380px);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.flash-card:focus-visible{outline:3px solid var(--gold);outline-offset:4px;border-radius:26px}
+.flash-inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.34,1.3,.5,1)}
+.flash-inner.flipped{transform:rotateY(180deg)}
+.flash-face{position:absolute;inset:0;border-radius:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px 30px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.flash-face::before{content:"";position:absolute;inset:12px;border:2px dashed rgba(201,143,31,.45);border-radius:19px;pointer-events:none}
+.flash-face.front{background:linear-gradient(160deg,#fff,#fdf0d8);border:3px solid var(--line);box-shadow:0 12px 26px rgba(38,49,43,.16)}
+.flash-face.back{background:linear-gradient(160deg,var(--pine3),var(--pine2));border:3px solid rgba(233,180,76,.55);color:var(--cream);transform:rotateY(180deg);box-shadow:0 12px 26px rgba(38,49,43,.22)}
+.flash-face.back::before{border-color:rgba(233,180,76,.4)}
+.fc-corner{position:absolute;font-size:20px;color:var(--gold-d);opacity:.75;line-height:1}
+.flash-face.back .fc-corner{color:var(--gold)}
+.fc-corner.tl{top:20px;left:24px}.fc-corner.br{bottom:20px;right:24px}
+.fc-lang{font-weight:900;letter-spacing:.14em;text-transform:uppercase;font-size:13.5px;color:var(--red-d);background:#fbe3e4;border-radius:999px;padding:4px 16px}
+.flash-face.back .fc-lang{color:#3a2a08;background:var(--gold)}
+.fc-word{font-size:clamp(34px,6.4vw,56px);font-weight:900;line-height:1.22;margin-top:18px;color:var(--ink);overflow-wrap:break-word;max-width:100%}
+.fc-hint{margin-top:20px;color:var(--muted);font-weight:800;font-size:16px;line-height:1.6}
+.fc-hint .flip-ico{display:inline-block;color:var(--gold-d);font-size:19px}
+.fc-zh{font-family:"Noto Serif SC",serif;font-size:clamp(52px,10vw,84px);font-weight:900;line-height:1.5;color:var(--gold);margin-top:10px}
+.fc-py{font-size:clamp(20px,3.6vw,27px);font-weight:800;color:#bcd6c9;letter-spacing:.02em}
+.fc-mean{margin-top:8px;font-weight:800;font-size:17px;color:#e9dfc9}
+.fc-listen{margin-top:18px;border:2px solid rgba(255,248,236,.45);background:rgba(255,248,236,.1);color:var(--cream);border-radius:999px;padding:9px 24px;font-weight:900;font-size:17px;position:relative;z-index:2;line-height:1.55}
+.fc-listen:hover{border-color:var(--gold);color:var(--gold)}
+.flash-nav{max-width:660px;margin:16px auto 0;display:flex;align-items:center;gap:10px}
+.flash-nav .btn{flex:1;padding:12px 10px;white-space:nowrap}
+.flash-count{font-weight:900;font-size:17px;color:var(--ink);min-width:104px;text-align:center;font-variant-numeric:tabular-nums;line-height:1.55}
+.flash-progress{max-width:660px;margin:12px auto 0;height:9px;background:var(--cream2);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.flash-progress i{display:block;height:100%;background:linear-gradient(90deg,var(--red),var(--gold));border-radius:999px;transition:width .3s ease}
+#bankCount{text-align:center}
+@media (max-width:560px){
+  .flash-card{height:300px}
+  .flash-face{padding:22px 18px}
+  .flash-count{min-width:82px;font-size:15.5px}
+  .flash-nav .btn{font-size:16px}
+}
 </style>
 </head>
 <body>
@@ -529,7 +573,7 @@ html{scroll-padding-top:78px}
     <span class="flow-arrow" aria-hidden="true">→</span>
     <button class="tab" type="button" data-tab="gift"><span class="t-no">3</span><span class="t-zh zh">猜圣诞礼物</span></button>
     <span class="flow-arrow" aria-hidden="true">→</span>
-    <button class="tab" type="button" data-tab="bank"><span class="t-no">♪</span><span class="t-zh zh">单字</span></button>
+    <button class="tab" type="button" data-tab="bank"><span class="t-no">♪</span><span class="t-zh zh">字卡复习</span></button>
   </nav>
 
 
@@ -678,12 +722,48 @@ html{scroll-padding-top:78px}
     </div>
   </section>
 
-  <!-- ============ WORD BANK ============ -->
+  <!-- ============ FLASHCARDS ============ -->
   <section class="panel" id="panel-bank">
     <div class="card">
-      <h2 class="zh">单字</h2>
-      <input class="search" id="bankSearch" type="search" placeholder="Search: mango / mangguo / mangue…" aria-label="Search words">
-      <div class="bank" id="bankGrid"></div>
+      <h2 class="zh">字卡复习</h2>
+      <div class="flash-controls">
+        <div class="flash-lang" role="group" aria-label="正面语言 front language">
+          <button type="button" id="flashEn">English</button>
+          <button type="button" id="flashFr">Français</button>
+        </div>
+        <button class="flash-shuffle" id="flashShuffle" type="button">洗牌 Shuffle</button>
+        <input class="search" id="bankSearch" type="search" placeholder="Search: mango / mangguo / mangue…" aria-label="Search words">
+      </div>
+
+      <div class="flash-stage">
+        <div class="flash-card" id="flashCard" role="button" tabindex="0" aria-label="字卡，点一下翻面 flashcard, tap to flip">
+          <div class="flash-inner" id="flashInner">
+            <div class="flash-face front">
+              <span class="fc-corner tl" aria-hidden="true">★</span>
+              <span class="fc-lang" id="fcLang">English</span>
+              <div class="fc-word" id="fcWord"></div>
+              <div class="fc-hint"><span class="flip-ico" aria-hidden="true">↻</span> 点卡片翻面<br><span id="fcHintSub">Tap to flip</span></div>
+              <span class="fc-corner br" aria-hidden="true">❄</span>
+            </div>
+            <div class="flash-face back">
+              <span class="fc-corner tl" aria-hidden="true">❄</span>
+              <span class="fc-lang">中文</span>
+              <div class="fc-zh zh no-ruby" id="fcZh"></div>
+              <div class="fc-py" id="fcPy"></div>
+              <div class="fc-mean" id="fcMean"></div>
+              <button class="fc-listen" id="fcListen" type="button">♪ 听一听</button>
+              <span class="fc-corner br" aria-hidden="true">★</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flash-nav">
+        <button class="btn btn-ghost" id="flashPrev" type="button">← 上一张</button>
+        <span class="flash-count" id="flashCount"></span>
+        <button class="btn btn-gold" id="flashNext" type="button">下一张 →</button>
+      </div>
+      <div class="flash-progress" aria-hidden="true"><i id="flashBar" style="width:0%"></i></div>
       <p class="progress-line" id="bankCount"></p>
     </div>
   </section>
@@ -1528,25 +1608,80 @@ $("giftReplay").addEventListener("click",function(){
 $("giftFinale").addEventListener("click",showFinale);
 
 
-/* ================= word bank ================= */
+/* ================= flashcards: front EN/FR, back 中文+pinyin ================= */
+var flashDeck=WORDS.slice(), flashIdx=0, flashFlipped=false;
+function flashWord(){ return flashDeck[flashIdx]||null; }
+function renderFlash(){
+  var w=flashWord(), fr=state.hint==="fr";
+  $("flashEn").classList.toggle("on",!fr);
+  $("flashFr").classList.toggle("on",fr);
+  $("flashShuffle").textContent=fr?"洗牌 Mélanger":"洗牌 Shuffle";
+  $("flashInner").classList.toggle("flipped",flashFlipped);
+  if(!w){
+    $("fcLang").textContent=fr?"Français":"English";
+    $("fcWord").textContent=fr?"Aucun mot trouvé":"No words found";
+    $("fcHintSub").textContent=fr?"Essayez un autre mot":"Try another search";
+    $("fcZh").textContent=""; $("fcPy").textContent=""; $("fcMean").textContent="";
+    $("flashCount").textContent="0 / 0";
+    $("flashBar").style.width="0%";
+    $("bankCount").innerHTML="没有这个字，换一个试试。";
+    return;
+  }
+  $("fcLang").textContent=fr?"Français":"English";
+  $("fcWord").textContent=fr?w.fr:w.en;
+  $("fcHintSub").textContent=fr?"Touchez la carte pour la retourner":"Tap the card to flip it";
+  $("fcZh").textContent=w.zh;
+  $("fcPy").textContent=w.py;
+  $("fcMean").textContent=fr?w.fr:w.en;
+  $("flashCount").textContent=(flashIdx+1)+" / "+flashDeck.length;
+  $("flashBar").style.width=((flashIdx+1)/flashDeck.length*100)+"%";
+  $("bankCount").innerHTML="共 <b>"+flashDeck.length+"</b> 张字卡 · 先想一想中文，再翻面看答案，点 ♪ 听发音。";
+}
 function renderBank(filter){
   var q=(filter||"").trim().toLowerCase();
-  var list=WORDS.filter(function(w){
+  flashDeck=WORDS.filter(function(w){
     if(!q) return true;
     return w.zh.indexOf(q)>-1 || w.py.toLowerCase().indexOf(q)>-1 ||
            w.fr.toLowerCase().indexOf(q)>-1 || w.en.toLowerCase().indexOf(q)>-1;
   });
-  $("bankGrid").innerHTML=list.map(function(w){
-    return '<button type="button" class="bank-item" data-zh="'+esc(w.zh)+'">'+
-      '<span class="b-play">♪</span><span class="b-zh">'+esc(w.zh)+'</span>'+
-      ''+
-      '<span class="b-mean">EN: '+esc(w.en)+'</span><span class="b-mean-fr">FR: '+esc(w.fr)+'</span></button>';
-  }).join("");
-  $("bankCount").innerHTML="<b>"+list.length+"</b> 个字 · 点了听 ♪";
-  document.querySelectorAll(".bank-item").forEach(function(b){
-    b.addEventListener("click",function(){ speak(b.dataset.zh); });
-  });
+  flashIdx=0; flashFlipped=false;
+  renderFlash();
 }
+function gotoFlash(delta){
+  if(!flashDeck.length) return;
+  var move=function(){
+    flashIdx=(flashIdx+delta+flashDeck.length)%flashDeck.length;
+    renderFlash();
+  };
+  if(flashFlipped){ /* flip back to the front first, then swap the word */
+    flashFlipped=false;
+    $("flashInner").classList.remove("flipped");
+    setTimeout(move,240);
+  }else move();
+}
+function flipFlash(){
+  if(!flashWord()) return;
+  flashFlipped=!flashFlipped;
+  $("flashInner").classList.toggle("flipped",flashFlipped);
+}
+$("flashCard").addEventListener("click",flipFlash);
+$("flashCard").addEventListener("keydown",function(ev){
+  if(ev.key==="Enter"||ev.key===" "){ ev.preventDefault(); flipFlash(); }
+});
+$("fcListen").addEventListener("click",function(ev){
+  ev.stopPropagation();
+  var w=flashWord(); if(w) speak(w.zh);
+});
+$("flashNext").addEventListener("click",function(){ gotoFlash(1); });
+$("flashPrev").addEventListener("click",function(){ gotoFlash(-1); });
+$("flashShuffle").addEventListener("click",function(ev){
+  flashDeck=shuffle(flashDeck);
+  flashIdx=0; flashFlipped=false;
+  renderFlash();
+  burst(ev.clientX||window.innerWidth/2, ev.clientY||window.innerHeight/3);
+});
+$("flashEn").addEventListener("click",function(){ setHint("en"); });
+$("flashFr").addEventListener("click",function(){ setHint("fr"); });
 $("bankSearch").addEventListener("input",function(){ renderBank(this.value); });
 
 /* hint language refresh */
@@ -1562,7 +1697,7 @@ function refreshHints(){
     raceIdx=keepIdx;
   }
   renderGift();
-  renderBank($("bankSearch").value);
+  renderFlash();
 }
 
 /* ================= finale & reset ================= */
@@ -1632,7 +1767,10 @@ document.addEventListener("keydown",function(ev){
   else if(k==="n"){
     if(state.tab==="race") raceNext();
     else if(state.tab==="gift") gotoGift(giftIdx+1);
+    else if(state.tab==="bank") gotoFlash(1);
   }
+  else if(state.tab==="bank" && ev.key==="ArrowRight") gotoFlash(1);
+  else if(state.tab==="bank" && ev.key==="ArrowLeft") gotoFlash(-1);
 });
 
 
