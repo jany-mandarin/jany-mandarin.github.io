@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chad's Mandarin Lesson 212</title>
+    <style>
+        :root { --bg: #FDFBF7; --primary: #D4A373; --text: #4a4a4a; --white: #fff; --sidebar-width: 280px; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Helvetica Neue', Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; margin: 0; padding: 0; display: flex; transition: margin-left 0.3s ease; }
+
+        /* Navigation */
+        .top-nav { position: fixed; top: 0; left: 0; width: 100%; background: #FFF9F0; border-bottom: 1px solid #E6D5B8; padding: 10px 20px; box-sizing: border-box; text-align: right; z-index: 1200; display: flex; justify-content: flex-end; align-items: center; }
+        .top-nav a { color: var(--primary); font-weight: bold; text-decoration: none; margin-left: 20px; font-size: 15px; }
+        .top-nav a:hover { text-decoration: underline; color: #8C6239; }
+
+        /* Sidebar */
+        .sidebar { width: var(--sidebar-width); background: #FFF9F0; border-right: 1px solid #E6D5B8; height: 100vh; position: fixed; top: 0; left: 0; overflow-y: auto; padding: 60px 20px 20px 20px; box-sizing: border-box; transition: transform 0.3s ease; z-index: 1000; }
+        .sidebar.collapsed { transform: translateX(-100%); }
+        .sidebar h3 { margin-top: 0; color: #8C6239; font-size: 18px; border-bottom: 2px solid var(--primary); padding-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+        .sidebar ol { padding-left: 20px; margin: 10px 0; color: #555; }
+        .sidebar li { margin-bottom: 8px; font-size: 15px; font-weight: bold; color: #8C6239; }
+        .sidebar ul { padding-left: 15px; list-style-type: circle; margin-top: 5px; margin-bottom: 15px; font-weight: normal; }
+        .sidebar ul li { font-size: 13.5px; margin-bottom: 6px; color: #555; }
+        .sidebar a { color: #555; text-decoration: none; display: block; }
+        .sidebar a:hover { color: #D4A373; font-weight: bold; }
+
+        .sidebar-toggle { position: fixed; top: 50px; left: 15px; z-index: 1100; background: var(--primary); color: white; border: none; padding: 8px 12px; border-radius: 6px; cursor: pointer; font-size: 14px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+
+        /* Main Content */
+        .main-content { margin-top: 40px; margin-left: var(--sidebar-width); width: calc(100% - var(--sidebar-width)); padding: 20px 40px; box-sizing: border-box; max-width: 900px; transition: margin-left 0.3s ease, width 0.3s ease; }
+        .main-content.expanded { margin-left: 0; width: 100%; }
+        .header { text-align: center; border-bottom: 2px solid var(--primary); padding-bottom: 10px; margin-bottom: 20px; margin-top: 20px; }
+
+        /* Controls */
+        .controls { position: sticky; top: 40px; background: var(--bg); padding: 15px; text-align: center; border-bottom: 1px solid #ccc; z-index: 100; margin-bottom: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+        button.control-btn { background: var(--primary); color: white; border: none; padding: 10px 15px; margin: 5px; border-radius: 6px; cursor: pointer; font-size: 14px; font-weight: bold; }
+        button.control-btn:hover { background: #B5835A; }
+
+        /* Audio Circle Buttons */
+        .btn-group { display: flex; align-items: center; margin-right: 15px; margin-bottom: 5px; flex-shrink: 0; gap: 8px; }
+        .audio-btn, .rec-btn, .play-rec-btn {
+            background: #EFEFEF;
+            color: #4A4A4A;
+            font-size: 16px;
+            border-radius: 50%;
+            width: 42px;
+            height: 42px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+            padding: 0;
+            line-height: 1;
+        }
+        .audio-btn:hover { background: #E2E2E2; transform: scale(1.05); }
+        .rec-btn:hover { background: #E2E2E2; transform: scale(1.05); }
+        .rec-btn.recording { background: #FFD1D1; color: #D90429; animation: pulse 1.5s infinite; }
+        .play-rec-btn { background: #EFEFEF; color: #4A4A4A; }
+        .play-rec-btn:enabled:hover { background: #E2E2E2; transform: scale(1.05); }
+        .play-rec-btn:disabled { background: #F5F5F5; color: #CCC; cursor: not-allowed; box-shadow: none; }
+
+        @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.5; } 100% { opacity: 1; } }
+
+        /* Content Blocks */
+        h2 { color: #8C6239; border-left: 5px solid var(--primary); padding-left: 10px; margin-top: 30px; }
+        .section { margin-bottom: 30px; background: var(--white); padding: 20px; border-radius: 12px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); scroll-margin-top: 130px; }
+        .grammar-box { background: #FFF9F0; border: 1px solid #E6D5B8; border-radius: 8px; padding: 15px; margin: 15px 0; scroll-margin-top: 140px; }
+        .item-content { display: flex; align-items: flex-start; margin-top: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+
+        /* Bopomofo (Zhuyin) Vertical Formatting */
+        .zy-text { display: inline-block; line-height: 2.4; font-size: 18px; }
+        .zy-char-wrap { display: inline-flex; align-items: center; margin-right: 2px; }
+        .zy-char { font-size: 26px; font-family: "DFKai-SB", "BiauKai", serif; }
+        .zy-box { display: inline-flex; flex-direction: column; justify-content: center; position: relative; margin-left: 2px; padding-right: 8px; }
+        .zy-symbols { writing-mode: vertical-rl; text-orientation: upright; font-size: 11px; letter-spacing: -2px; }
+        .zy-tone { position: absolute; right: 0px; top: 50%; transform: translateY(-50%); font-size: 11px; }
+        .zy-neutral { position: absolute; top: -11px; left: 50%; transform: translateX(-50%); font-size: 11px; }
+
+        .en-trans { color: #666; font-size: 15px; font-style: italic; margin-top: 5px; margin-left: 0; width: 100%; display:block;}
+        .note { font-size: 14px; color: #555; margin-top: 10px; margin-bottom: 10px; line-height: 1.5; background: #fdfaf6; padding: 8px 12px; border-left: 3px solid #D4A373; border-radius: 4px; }
+        .vocab-img { max-width: 100%; height: auto; border-radius: 8px; border: 1px solid #E6D5B8; display: block; margin: 10px 0; max-height: 220px; }
+
+        .hw-review-block { background: #fff; border: 1px solid #E6D5B8; border-radius: 8px; padding: 12px 15px; margin: 12px 0; }
+        .wrong-line { color: #B54848; font-size: 16px; margin: 6px 0; }
+
+        .homework-q { font-size: 17px; font-weight: bold; color: #8C6239; margin-bottom: 8px; }
+        .hw-textarea { width: 100%; height: 60px; margin-top: 5px; border-radius: 6px; border: 1px solid #E6D5B8; padding: 10px; font-family: inherit; font-size:16px; box-sizing: border-box; background: #fff; }
+        .hw-textarea:focus { border-color: var(--primary); outline: none; box-shadow: 0 0 5px rgba(212, 163, 115, 0.5); }
+
+        .quiz-card { background: #fff; border: 1px solid #E6D5B8; border-radius: 8px; padding: 15px; margin-bottom: 15px; }
+        .reading-paragraph { font-size: 18px; line-height: 2.2; margin-bottom: 15px; background: #FFFDF9; padding: 15px; border-radius: 8px; border: 1px solid #E6D5B8; }
+
+        .custom-table { width: 100%; border-collapse: collapse; margin: 12px 0; }
+        .custom-table th, .custom-table td { border: 1px solid #E6D5B8; padding: 10px; text-align: left; vertical-align: top; font-size: 18px; }
+        .custom-table th { background: #FFF9F0; color: #8C6239; font-size: 20px; text-align: center; }
+        .custom-table td.row-label { background: #FFFDF9; color: #8C6239; font-weight: bold; font-size: 15px; text-align: center; white-space: nowrap; }
+
+        .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 12px 0; }
+        .table-scroll .custom-table { margin: 0; min-width: 600px; }
+
+        .practice-item { background: #fff; border: 1px solid #E6D5B8; border-radius: 8px; padding: 12px 15px; margin: 10px 0; }
+        .reveal-btn { font-size: 14px; padding: 8px 14px; margin: 0; }
+
+        .choice-btn { background: #fff; color: #8C6239; border: 1px solid var(--primary); padding: 8px 16px; margin: 4px 6px 4px 0; border-radius: 6px; cursor: pointer; font-size: 15px; font-weight: bold; }
+        .choice-btn:disabled { cursor: not-allowed; opacity: 0.9; }
+
+        .cloze-passage { font-size: 18px; line-height: 2.4; background: #FFFDF9; padding: 15px; border-radius: 8px; border: 1px solid #E6D5B8; margin: 12px 0; }
+        .cloze-blank { display: inline-block; min-width: 70px; border: none; border-bottom: 2px solid var(--primary); background: transparent; text-align: center; font-size: 17px; font-family: inherit; padding: 2px 4px; margin: 0 2px; }
+        .word-bank { background: #FFF9F0; border: 1px dashed #D4A373; border-radius: 8px; padding: 10px 15px; margin: 12px 0; font-size: 17px; color: #8C6239; }
+
+        @media (max-width: 900px) {
+            .sidebar { transform: translateX(-100%); }
+            .sidebar.active { transform: translateX(0); }
+            .main-content { margin-left: 0; width: 100%; padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-nav">
+        <a href="https://jany-mandarin.github.io/Chad.html">Index</a>
+        <a href="https://jany-mandarin.github.io/Chad.lesson211.html">Lesson 211</a>
+    </div>
+
+    <button class="sidebar-toggle" onclick="toggleSidebar()">☰ Outline</button>
+
+    <div class="sidebar" id="sidebar">
+        <h3>📖 Outline <button style="background:none; border:none; color:#8C6239; font-weight:bold; cursor:pointer; font-size:16px;" onclick="toggleSidebar()">×</button></h3>
+        <ol>
+            <li><a href="#sec-1">Warm-up</a>
+                <ul>
+                    <li><a href="#w-1">1. American Football</a></li>
+                    <li><a href="#w-2">2. Hot Pot Restaurant</a></li>
+                </ul>
+            </li>
+            <li><a href="#sec-2">Homework Review</a>
+                <ul>
+                    <li><a href="#hw-1">1. The Food Has Gone Cold</a></li>
+                    <li><a href="#hw-2">2. The Bus Is Here</a></li>
+                    <li><a href="#hw-3">3. It's Started Raining</a></li>
+                    <li><a href="#hw-4">4. Time Is Up</a></li>
+                </ul>
+            </li>
+            <li><a href="#sec-3">Lesson 1</a>
+                <ul>
+                    <li><a href="#l1-1">1. Indefinite Pronouns</a></li>
+                    <li><a href="#l1-2">2. 快要...了 vs. 就要...了</a></li>
+                </ul>
+            </li>
+            <li><a href="#sec-4">Translation Practice</a></li>
+            <li><a href="#sec-5">Reading Comprehension</a></li>
+        </ol>
+    </div>
+
+    <div class="main-content" id="mainContent">
+        <div class="header">
+            <h1>Chad's Mandarin Lesson 212</h1>
+            <p>Date: <span id="currentDate">2026/12/21</span></p>
+        </div>
+
+        <div class="controls">
+            <button class="control-btn" onclick="toggleZhuyin()">Toggle Bopomofo</button>
+            <button class="control-btn" onclick="toggleEnglish()">Toggle English</button>
+        </div>
+
+        <!-- Section 1: Warm-up -->
+        <div class="section" id="sec-1">
+            <h2>Warm-up</h2>
+
+            <!-- 1. American Football -->
+            <div id="w-1" class="grammar-box">
+                <h3>1. American Football</h3>
+                <div class="note">When Team A is the home team playing against Team B, use 對 (versus) between the two team names.</div>
+                <div class="item-content">
+                    <div class="btn-group">
+                        <button class="audio-btn" onclick="playAudioText(this)">🔊</button>
+                        <button class="rec-btn" onclick="toggleRecord(this)">🎤</button>
+                        <button class="play-rec-btn" disabled>▶️</button>
+                    </div>
+                    <div>
+                        <span class="zy-text">昨(ㄗㄨㄛˊ)天(ㄊㄧㄢ)我(ㄨㄛˇ)在(ㄗㄞˋ)看(ㄎㄢˋ)足(ㄗㄨˊ)球(ㄑㄧㄡˊ)比(ㄅㄧˇ)賽(ㄙㄞˋ)，芝(ㄓ)加(ㄐㄧㄚ)哥(ㄍㄜ)隊(ㄉㄨㄟˋ)對(ㄉㄨㄟˋ)紐(ㄋㄧㄡˇ)約(ㄩㄝ)隊(ㄉㄨㄟˋ)，紐(ㄋㄧㄡˇ)約(ㄩㄝ)隊(ㄉㄨㄟˋ)贏(ㄧㄥˊ)了(ㄌㄜ˙)！今(ㄐㄧㄣ)天(ㄊㄧㄢ)有(ㄧㄡˇ)明(ㄇㄧㄥˊ)尼(ㄋㄧˊ)蘇(ㄙㄨ)達(ㄉㄚˊ)隊(ㄉㄨㄟˋ)的(ㄉㄜ˙)比(ㄅㄧˇ)賽(ㄙㄞˋ)，我(ㄨㄛˇ)要(ㄧㄠˋ)去(ㄑㄩˋ)球(ㄑㄧㄡˊ)場(ㄔㄤˇ)幫(ㄅㄤ)他(ㄊㄚ)們(ㄇㄣ˙)加(ㄐㄧㄚ)油(ㄧㄡˊ)。</span>
+                        <span class="en-trans">Yesterday I was watching a football game, Chicago versus New York, and New York won! Today there's a Minnesota game, and I'm going to the stadium to cheer for them.</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. Hot Pot Restaurant -->
+            <div id="w-2" class="grammar-box">
+                <h3>2. Hot Pot Restaurant</h3>
+                <div class="item-content">
+                    <div class="btn-group">
+                        <button class="audio-btn" onclick="playAudioText(this)">🔊</button>
+                        <button class="rec-btn" onclick="toggleRecord(this)">🎤</button>
+                        <button class="play-rec-btn" disabled>▶️</button>
+                    </div>
+                    <div>
+                        <span class="zy-text">你(ㄋㄧˇ)去(ㄑㄩˋ)過(ㄍㄨㄛˋ)火(ㄏㄨㄛˇ)鍋(ㄍㄨㄛ)店(ㄉㄧㄢˋ)嗎(ㄇㄚ˙)？我(ㄨㄛˇ)去(ㄑㄩˋ)過(ㄍㄨㄛˋ)好(ㄏㄠˇ)幾(ㄐㄧˇ)次(ㄘˋ)，我(ㄨㄛˇ)沒(ㄇㄟˊ)看(ㄎㄢˋ)到(ㄉㄠˋ)冰(ㄅㄧㄥ)淇(ㄑㄧˊ)淋(ㄌㄧㄣˊ)。</span>
+                        <span class="en-trans">Have you been to a hot pot restaurant before? I've been quite a few times, and I didn't see any ice cream.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 2: Homework Review -->
+        <div class="section" id="sec-2">
+            <h2>Homework Review</h2>
+            <div class="note">Here are the correct translations for last lesson's homework. Try to think of your own answer first, then press "Show Answer" to check.</div>
+
+            <!-- 1. The food has gone cold. -->
+            <div id="hw-1" class="grammar-box">
+                <h3><span class="zy-text">1. The food has gone cold.</span></h3>
+                <div class="wrong-line">❌ 錯誤：這份菜冷了。</div>
+                <button class="control-btn reveal-btn" onclick="toggleReveal('ans-hw1')">Show Answer</button>
+                <div id="ans-hw1" style="display:none; margin-top:10px;">
+                    <div class="item-content">
+                        <div class="btn-group">
+                            <button class="audio-btn" onclick="playAudioText(this)">🔊</button>
+                            <button class="rec-btn" onclick="toggleRecord(this)">🎤</button>
+                            <button class="play-rec-btn" disabled>▶️</button>
+                        </div>
+                        <div>
+                            <span class="zy-text">✅ 菜(ㄘㄞˋ)冷(ㄌㄥˇ)了(ㄌㄜ˙)。</span>
+                        </div>
+                    </div>
+                    <div class="note">Note: 這份 ("this portion") is only added when the English sentence specifically says "this." Since the original sentence doesn't point to a particular dish, we leave it out.</div>
+                </div>
+            </div>
+
+            <!-- 2. The bus is here. -->
+            <div id="hw-2" class="grammar-box">
+                <h3><span class="zy-text">2. The bus is here.</span></h3>
+                <div class="wrong-line">❌ 錯誤：這輛公車來了。</div>
+                <button class="control-btn reveal-btn" onclick="toggleReveal('ans-hw2')">Show Answer</button>
+                <div id="ans-hw2" style="display:none; margin-top:10px;">
+                    <div class="item-content">
+                        <div class="btn-group">
+                            <button class="audio-btn" onclick="playAudioText(this)">🔊</button>
+                            <button class="rec-btn" onclick="toggleRecord(this)">🎤</button>
+                            <button class="play-rec-btn" disabled>▶️</button>
+                        </div>
+                        <div>
+                            <span class="zy-text">✅ 公(ㄍㄨㄥ)車(ㄔㄜ)來(ㄌㄞˊ)了(ㄌㄜ˙)。</span>
+                        </div>
+                    </div>
+                    <div class="note">Note: 這輛 ("this one," used for vehicles) is only added when the English sentence specifically says "this." Without that, we leave it out.</div>
+                </div>
+            </div>
+
+            <!-- 3. It's started raining. -->
+            <div id="hw-3" class="grammar-box">
+                <h3><span class="zy-text">3. It's started raining.</span></h3>
+                <button class="control-btn reveal-btn" onclick="toggleReveal('ans-hw3')">Show Answer</button>
+                <div id="ans-hw3" style="display:none; margin-top:10px;">
+                    <div class="item-content">
+                        <div class="btn-group">
+                            <button class="audio-btn" onclick="playAudioText(this)">🔊</button>
+                            <button class="rec-btn" onclick="toggleRecord(this)">🎤</button>
+                            <button class="play-rec-btn" disabled>▶️</button>
+                        </div>
+                        <div>
+                            <span class="zy-text">✅ 開(ㄎㄞ)始(ㄕˇ)下(ㄒㄧㄚˋ)雨(ㄩˇ)了(ㄌㄜ˙)。</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. Time is up. -->
+            <div id="hw-4" class="grammar-box">
+                <h3><span class="zy-text">4. Time is up.</span></h3>
+                <div class="wrong-line">❌ 錯誤：時間來了。</div>
+                <button class="control-btn reveal-btn" onclick="toggleReveal('ans-hw4')">Show Answer</button>
+                <div id="ans-hw4" style="display:none; margin-top:10px;">
+                    <div class="item-content">
+                        <div class="btn-group">
+                            <button class="audio-btn" onclick="playAudioText(this)">🔊</button>
+                            <button class="rec-btn" onclick="toggleRecord(this)">🎤</button>
+                            <button class="play-rec-btn" disabled>▶️</button>
+                        </div>
+                        <div>
+                            <span class="zy-text">✅ 時(ㄕˊ)間(ㄐㄧㄢ)到(ㄉㄠˋ)了(ㄌㄜ˙)。</span>
+                        </div>
+                    </div>
+                    <div class="note">Note: 來了 is used for living things that can walk over on their own. Time has no legs, so we can't say 時間來了, and we say 時間到了 (time has arrived) instead.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 3: Lesson 1 -->
+        <div class="section" id="sec-3">
+            <h2>Lesson 1</h2>
+
+            <!-- 1. Indefinite Pronouns -->
+            <div id="l1-1" class="grammar-box">
+                <h3>1. Indefinite Pronouns</h3>
+
+                <h4 style="color:#8C6239;">1) 什麼 / 哪裡 / 多少 as "something" / "somewhere" / "some"</h4>
+                <div class="note">Sometimes we don't know exactly what something is, or we don't want to count every single one. It's like guessing what's in a "secret box."</div>
+                <img class="vocab-img" src="https://cdn.phototourl.com/member/2026-12-20-2e752762-08dd-4dd2-8739-7cb63778b38d.png" alt="secret box">
+                <div class="note">Formula: 什麼 = something, 哪裡 = somewhere, 多少 = some / a few</div>
+
+                <div class="practice-item">
+                    <div class="homework-q">I think I forgot something!</div>
+                    <button class="control-btn reveal-btn" onclick="toggleReveal('ip-1')">Show Answer</button>
+                    <div id="ip-1" style="display:none; margin-top:10px;">
+                        <div class="item-content">
+                            <div class="btn-group"><button class="audio-btn" onclick="playAudioText(this)">🔊</button><button class="rec-btn" onclick="toggleRecord(this)">🎤</button><button class="play-rec-btn" disabled>▶️</button></div>
+                            <div><span class="zy-text">我(ㄨㄛˇ)想(ㄒㄧㄤˇ)我(ㄨㄛˇ)忘(ㄨㄤˋ)了(ㄌㄜ˙)什(ㄕㄣˊ)麼(ㄇㄜ˙)！</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="practice-item">
+                    <div class="homework-q">I feel like I've seen him somewhere before.</div>
+                    <button class="control-btn reveal-btn" onclick="toggleReveal('ip-2')">Show Answer</button>
+                    <div id="ip-2" style="display:none; margin-top:10px;">
+                        <div class="item-content">
+                            <div class="btn-group"><button class="audio-btn" onclick="playAudioText(this)">🔊</button><button class="rec-btn" onclick="toggleRecord(this)">🎤</button><button class="play-rec-btn" disabled>▶️</button></div>
+                            <div><span class="zy-text">我(ㄨㄛˇ)想(ㄒㄧㄤˇ)我(ㄨㄛˇ)以(ㄧˇ)前(ㄑㄧㄢˊ)在(ㄗㄞˋ)哪(ㄋㄚˇ)裡(ㄌㄧˇ)看(ㄎㄢˋ)過(ㄍㄨㄛˋ)他(ㄊㄚ)。</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="practice-item">
+                    <div class="homework-q">I didn't go anywhere yesterday.</div>
+                    <button class="control-btn reveal-btn" onclick="toggleReveal('ip-3')">Show Answer</button>
+                    <div id="ip-3" style="display:none; margin-top:10px;">
+                        <div class="item-content">
+                            <div class="btn-group"><button class="audio-btn" onclick="playAudioText(this)">🔊</button><button class="rec-btn" onclick="toggleRecord(this)">🎤</button><button class="play-rec-btn" disabled>▶️</button></div>
+                            <div><span class="zy-text">我(ㄨㄛˇ)昨(ㄗㄨㄛˊ)天(ㄊㄧㄢ)沒(ㄇㄟˊ)去(ㄑㄩˋ)哪(ㄋㄚˇ)裡(ㄌㄧˇ)。</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="practice-item">
+                    <div class="homework-q">I feel like I've seen this puppy somewhere before.</div>
+                    <button class="control-btn reveal-btn" onclick="toggleReveal('ip-4')">Show Answer</button>
+                    <div id="ip-4" style="display:none; margin-top:10px;">
+                        <div class="item-content">
+                            <div class="btn-group"><button class="audio-btn" onclick="playAudioText(this)">🔊</button><button class="rec-btn" onclick="toggleRecord(this)">🎤</button><button class="play-rec-btn" disabled>▶️</button></div>
+                            <div><span class="zy-text">我(ㄨㄛˇ)想(ㄒㄧㄤˇ)我(ㄨㄛˇ)以(ㄧˇ)前(ㄑㄧㄢˊ)在(ㄗㄞˋ)哪(ㄋㄚˇ)裡(ㄌㄧˇ)看(ㄎㄢˋ)過(ㄍㄨㄛˋ)這(ㄓㄜˋ)隻(ㄓ)小(ㄒㄧㄠˊ)狗(ㄍㄡˇ)。</span></div>
+                        </div>
+                        <div class="note">Note: 小狗 is two 3rd tones in a row, so the first 3rd tone (小) changes to a 2nd tone when spoken.</div>
+                    </div>
+                </div>
+
+                <table class="custom-table">
+                    <tr><th>幾個 (a countable number, 1 to 9)</th><th>多少 (an amount that's hard to pin down)</th></tr>
+                    <tr>
+                        <td style="text-align:center;"><img class="vocab-img" src="https://cdn.phototourl.com/member/2026-12-20-50d759dd-7ef9-4038-ab49-ecd077b6615b.png" alt="幾個"></td>
+                        <td style="text-align:center;"><img class="vocab-img" src="https://cdn.phototourl.com/member/2026-12-20-82a94ad1-8a9b-4e62-a648-55372fccd770.png" alt="多少"></td>
+                    </tr>
+                </table>
+
+                <div class="item-content">
+                    <div class="btn-group">
+                        <button class="audio-btn" onclick="playAudioText(this)">🔊</button>
+                        <button class="rec-btn" onclick="toggleRecord(this)">🎤</button>
+                        <button class="play-rec-btn" disabled>▶️</button>
+                    </div>
+                    <div>
+                        <span class="zy-text">桌(ㄓㄨㄛ)上(ㄕㄤˋ)有(ㄧㄡˇ)幾(ㄐㄧˇ)本(ㄅㄣˇ)書(ㄕㄨ)。</span>
+                        <span class="en-trans">There are a few books on the table.</span>
+                    </div>
+                </div>
+
+                <div class="table-scroll">
+                <table class="custom-table">
+                    <tr><th>沒多少 (a vague, hard-to-pin-down amount)</th><th>沒幾瓶 (1 to 9 bottles)</th></tr>
+                    <tr>
+                        <td>
+                            <img class="vocab-img" src="https://cdn.phototourl.com/member/2026-12-20-1bf25920-389b-43ee-bc5c-3f5f18994d92.png" alt="沒多少牛奶">
+                            <div class="item-content">
+                                <div class="btn-group"><button class="audio-btn" onclick="playAudioText(this)">🔊</button><button class="rec-btn" onclick="toggleRecord(this)">🎤</button><button class="play-rec-btn" disabled>▶️</button></div>
+                                <div><span class="zy-text">家(ㄐㄧㄚ)裡(ㄌㄧˇ)沒(ㄇㄟˊ)多(ㄉㄨㄛ)少(ㄕㄠˇ)牛(ㄋㄧㄡˊ)奶(ㄋㄞˇ)。</span><span class="en-trans">There isn't much milk left at home.</span></div>
+                            </div>
+                            <div class="note">This could mean there's one bottle with just a little bit of milk left inside.</div>
+                        </td>
+                        <td>
+                            <img class="vocab-img" src="https://cdn.phototourl.com/member/2026-12-20-baf5686a-f4eb-4dff-a35c-d3577da57a74.png" alt="沒幾瓶牛奶">
+                            <div class="item-content">
+                                <div class="btn-group"><button class="audio-btn" onclick="playAudioText(this)">🔊</button><button class="rec-btn" onclick="toggleRecord(this)">🎤</button><button class="play-rec-btn" disabled>▶️</button></div>
+                                <div><span class="zy-text">家(ㄐㄧㄚ)裡(ㄌㄧˇ)沒(ㄇㄟˊ)幾(ㄐㄧˇ)瓶(ㄆㄧㄥˊ)牛(ㄋㄧㄡˊ)奶(ㄋㄞˇ)。</span><span class="en-trans">There aren't many bottles of milk left at home.</span></div>
+                            </div>
+                            <div class="note">This means there are probably 1 to 9 bottles in the house. Remember, 幾 is always 1 to 9, never a fraction of one.</div>
+                        </td>
+                    </tr>
+                </table>
+                </div>
+
+                <h4 style="color:#8C6239; margin-top:20px;">2) Indefinite Pronouns + 都 ("everything" / "no matter what")</h4>
+                <div class="note">
+                    Formula: 什麼+都 = everything, 哪裡+都 = every place, 什麼時候+都 = every moment, 怎麼+V.+都 = any method works, 多少+N.+都 = no matter how much is given.<br>
+                    Negative form: put 不 or 沒 right before the verb, after 都: 什麼/哪裡/什麼時候/怎麼+V./多少+N. + 都 + 不/沒 + V.
+                </div>
+
+                <div class="practice-item">
+                    <div class="homework-q">What do you want to eat? I'll eat anything.</div>
+                    <button class="control-btn reveal-btn" onclick="toggleReveal('du-1')">Show Answer</button>
+                    <div id="du-1" style="display:none; margin-top:10px;">
+                        <div class="item-content">
+                            <div class="btn-group"><button class="audio-btn" onclick="playAudioText(this)">🔊</button><button class="rec-btn" onclick="toggleRecord(this)">🎤</button><button class="play-rec-btn" disabled>▶️</button></div>
+                            <div><span class="zy-text">你(ㄋㄧˇ)想(ㄒㄧㄤˇ)吃(ㄔ)什(ㄕㄣˊ)麼(ㄇㄜ˙)？</span></div>
+                        </div>
+                        <div class="item-content">
+                            <div class="btn-group"><button class="audio-btn" onclick="playAudioText(this)">🔊</button><button class="rec-btn" onclick="toggleRecord(this)">🎤</button><button class="play-rec-btn" disabled>▶️</button></div>
+                            <div><span class="zy-text">我(ㄨㄛˇ)想(ㄒㄧㄤˇ)什(ㄕㄣˊ)麼(ㄇㄜ˙)都(ㄉㄡ)吃(ㄔ)。</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="practice-item">
+                    <div class="homework-q">I don't want to drink anything.</div>
+                    <button class="control-btn reveal-btn" onclick="toggleReveal('du-2')">Show Answer</button>
+                    <div id="du-2" style="display:none; margin-top:10px;">
+                        <div class="item-content">
+                            <div class="btn-group"><button class="audio-btn" onclick="playAudioText(this)">🔊</button><button class="rec-btn" onclick="toggleRecord(this)">🎤</button><button class="play-rec-btn" disabled>▶️</button></div>
+                            <div><span class="zy-text">我(ㄨㄛˇ)什(ㄕㄣˊ)麼(ㄇㄜ˙)都(ㄉㄡ)不(ㄅㄨˋ)想(ㄒㄧㄤˇ)喝(ㄏㄜ)。</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="practice-item">
+                    <div class="homework-q">I don't want to buy anything.</div>
+                    <button class="control-btn reveal-btn" onclick="toggleReveal('du-3')">Show Answer</button>
+                    <div id="du-3" style="display:none; margin-top:10px;">
+                        <div class="item-content">
+                            <div class="btn-group"><button class="audio-btn" onclick="playAudioText(this)">🔊</button><button class="rec-btn" onclick="toggleRecord(this)">🎤</button><button class="play-rec-btn" disabled>▶️</button></div>
+                            <div><span class="zy-text">我(ㄨㄛˇ)什(ㄕㄣˊ)麼(ㄇㄜ˙)東(ㄉㄨㄥ)西(ㄒㄧ)都(ㄉㄡ)不(ㄅㄨˋ)想(ㄒㄧㄤˇ)買(ㄇㄞˇ)。</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="practice-item">
+                    <div class="homework-q">Where do you want to go? I'm fine going anywhere.</div>
+                    <button class="control-btn reveal-btn" onclick="toggleReveal('du-4')">Show Answer</button>
+                    <div id="du-4" style="display:none; margin-top:10px;">
+                        <div class="item-content">
+                            <div class="btn-group"><button class="audio-btn" onclick="playAudioText(this)">🔊</button><button class="rec-btn" onclick="toggleRecord(this)">🎤</button><button class="play-rec-btn" disabled>▶️</button></div>
+                            <div><span class="zy-text">你(ㄋㄧˇ)想(ㄒㄧㄤˇ)去(ㄑㄩˋ)哪(ㄋㄚˇ)裡(ㄌㄧˇ)？</span></div>
+                        </div>
+                        <div class="item-content">
+                            <div class="btn-group"><button class="audio-btn" onclick="playAudioText(this)">🔊</button><button class="rec-btn" onclick="toggleRecord(this)">🎤</button><button class="play-rec-btn" disabled>▶️</button></div>
+                            <div><span class="zy-text">我(ㄨㄛˇ)想(ㄒㄧㄤˇ)哪(ㄋㄚˇ)裡(ㄌㄧˇ)都(ㄉㄡ)去(ㄑㄩˋ)。</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="practice-item">
+                    <div class="homework-q">He's happy all the time, no matter when.</div>
+                    <button class="control-btn reveal-btn" onclick="toggleReveal('du-5')">Show Answer</button>
+                    <div id="du-5" style="display:none; margin-top:10px;">
+                        <div class="item-content">
+                            <div class="btn-group"><button class="audio-btn" onclick="playAudioText(this)">🔊</button><button class="rec-btn" onclick="toggleRecord(this)">🎤</button><button class="play-rec-btn" disabled>▶️</button></div>
+                            <div><span class="zy-text">他(ㄊㄚ)什(ㄕㄣˊ)麼(ㄇㄜ˙)時(ㄕˊ)候(ㄏㄡˋ)都(ㄉㄡ)很(ㄏㄣˇ)開(ㄎㄞ)心(ㄒㄧㄣ)。</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="practice-item">
+                    <div class="homework-q">No matter how I eat, I never get full.</div>
+                    <button class="control-btn reveal-btn" onclick="toggleReveal('du-6')">Show Answer</button>
+                    <div id="du-6" style="display:none; margin-top:10px;">
+                        <div class="item-content">
+                            <div class="btn-group"><button class="audio-btn" onclick="playAudioText(this)">🔊</button><button class="rec-btn" onclick="toggleRecord(this)">🎤</button><button class="play-rec-btn" disabled>▶️</button></div>
+                            <div><span class="zy-text">不(ㄅㄨˋ)管(ㄍㄨㄢˇ)我(ㄨㄛˇ)怎(ㄗㄜˇ)麼(ㄇㄜ˙)吃(ㄔ)都(ㄉㄡ)不(ㄅㄨˊ)會(ㄏㄨㄟˋ)飽(ㄅㄠˇ)。</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="practice-item">
+                    <div class="homework-q">No matter how you go, it's fine, whether by bus or on foot, it's close either way.</div>
+                    <button class="control-btn reveal-btn" onclick="toggleReveal('du-7')">Show Answer</button>
+                    <div id="du-7" style="display:none; margin-top:10px;">
+                        <div class="item-content">
+                            <div class="btn-group"><button class="audio-btn" onclick="playAudioText(this)">🔊</button><button class="rec-btn" onclick="toggleRecord(this)">🎤</button><button class="play-rec-btn" disabled>▶️</button></div>
+                            <div><span class="zy-text">不(ㄅㄨˋ)管(ㄍㄨㄢˇ)你(ㄋㄧˇ)怎(ㄗㄜˇ)麼(ㄇㄜ˙)去(ㄑㄩˋ)，都(ㄉㄡ)可(ㄎㄜˇ)以(ㄧˇ)，搭(ㄉㄚ)公(ㄍㄨㄥ)車(ㄔㄜ)還(ㄏㄞˊ)是(ㄕˋ)走(ㄗㄡˇ)路(ㄌㄨˋ)，都(ㄉㄡ)很(ㄏㄣˇ)近(ㄐㄧㄣˋ)。</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="practice-item">
+                    <div class="homework-q">No matter how much candy you want to eat, it's fine.</div>
+                    <button class="control-btn reveal-btn" onclick="toggleReveal('du-8')">Show Answer</button>
+                    <div id="du-8" style="display:none; margin-top:10px;">
+                        <div class="item-content">
+                            <div class="btn-group"><button class="audio-btn" onclick="playAudioText(this)">🔊</button><button class="rec-btn" onclick="toggleRecord(this)">🎤</button><button class="play-rec-btn" disabled>▶️</button></div>
+                            <div><span class="zy-text">不(ㄅㄨˋ)管(ㄍㄨㄢˇ)你(ㄋㄧˇ)想(ㄒㄧㄤˇ)吃(ㄔ)多(ㄉㄨㄛ)少(ㄕㄠˇ)糖(ㄊㄤˊ)果(ㄍㄨㄛˇ)，都(ㄉㄡ)可(ㄎㄜˇ)以(ㄧˇ)。</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. 快要...了 vs. 就要...了 -->
+            <div id="l1-2" class="grammar-box">
+                <h3>2. 快要...了 vs. 就要...了</h3>
+                <table class="custom-table">
+                    <tr><th>快要...了 (a vague, approaching time)</th><th>就要...了 (a very imminent or already-scheduled time)</th></tr>
+                </table>
+                <div class="note">快要...了 is used for a fuzzy sense of time, when you notice a change in the situation and feel that something is about to happen. 就要...了 is used for a very urgent moment, or a time that's already been set, meaning the thing is about to happen right now.</div>
+
+                <div class="item-content">
+                    <div class="btn-group"><button class="audio-btn" onclick="playAudioText(this)">🔊</button><button class="rec-btn" onclick="toggleRecord(this)">🎤</button><button class="play-rec-btn" disabled>▶️</button></div>
+                    <div><span class="zy-text">火(ㄏㄨㄛˇ)車(ㄔㄜ)快(ㄎㄨㄞˋ)要(ㄧㄠˋ)來(ㄌㄞˊ)了(ㄌㄜ˙)。</span><span class="en-trans">The train is about to come.</span></div>
+                </div>
+                <div class="item-content">
+                    <div class="btn-group"><button class="audio-btn" onclick="playAudioText(this)">🔊</button><button class="rec-btn" onclick="toggleRecord(this)">🎤</button><button class="play-rec-btn" disabled>▶️</button></div>
+                    <div><span class="zy-text">五(ㄨˇ)分(ㄈㄣ)鐘(ㄓㄨㄥ)後(ㄏㄡˋ)，火(ㄏㄨㄛˇ)車(ㄔㄜ)就(ㄐㄧㄡˋ)要(ㄧㄠˋ)來(ㄌㄞˊ)了(ㄌㄜ˙)。</span><span class="en-trans">In five minutes, the train is about to come.</span></div>
+                </div>
+                <div class="item-content">
+                    <div class="btn-group"><button class="audio-btn" onclick="playAudioText(this)">🔊</button><button class="rec-btn" onclick="toggleRecord(this)">🎤</button><button class="play-rec-btn" disabled>▶️</button></div>
+                    <div><span class="zy-text">聖(ㄕㄥˋ)誕(ㄉㄢˋ)節(ㄐㄧㄝˊ)快(ㄎㄨㄞˋ)要(ㄧㄠˋ)來(ㄌㄞˊ)了(ㄌㄜ˙)。</span><span class="en-trans">Christmas is coming soon.</span></div>
+                </div>
+                <div class="item-content">
+                    <div class="btn-group"><button class="audio-btn" onclick="playAudioText(this)">🔊</button><button class="rec-btn" onclick="toggleRecord(this)">🎤</button><button class="play-rec-btn" disabled>▶️</button></div>
+                    <div><span class="zy-text">三(ㄙㄢ)天(ㄊㄧㄢ)後(ㄏㄡˋ)就(ㄐㄧㄡˋ)是(ㄕˋ)聖(ㄕㄥˋ)誕(ㄉㄢˋ)節(ㄐㄧㄝˊ)了(ㄌㄜ˙)！</span><span class="en-trans">In three days, it's Christmas!</span></div>
+                </div>
+                <div class="item-content">
+                    <div class="btn-group"><button class="audio-btn" onclick="playAudioText(this)">🔊</button><button class="rec-btn" onclick="toggleRecord(this)">🎤</button><button class="play-rec-btn" disabled>▶️</button></div>
+                    <div><span class="zy-text">天(ㄊㄧㄢ)上(ㄕㄤˋ)黑(ㄏㄟ)黑(ㄏㄟ)的(ㄉㄜ˙)，快(ㄎㄨㄞˋ)要(ㄧㄠˋ)下(ㄒㄧㄚˋ)雨(ㄩˇ)了(ㄌㄜ˙)。</span><span class="en-trans">The sky is dark, it's about to rain.</span></div>
+                </div>
+                <div class="item-content">
+                    <div class="btn-group"><button class="audio-btn" onclick="playAudioText(this)">🔊</button><button class="rec-btn" onclick="toggleRecord(this)">🎤</button><button class="play-rec-btn" disabled>▶️</button></div>
+                    <div><span class="zy-text">飛(ㄈㄟ)機(ㄐㄧ)快(ㄎㄨㄞˋ)要(ㄧㄠˋ)飛(ㄈㄟ)了(ㄌㄜ˙)。</span><span class="en-trans">The plane is about to take off.</span></div>
+                </div>
+                <div class="item-content">
+                    <div class="btn-group"><button class="audio-btn" onclick="playAudioText(this)">🔊</button><button class="rec-btn" onclick="toggleRecord(this)">🎤</button><button class="play-rec-btn" disabled>▶️</button></div>
+                    <div><span class="zy-text">一(ㄧˋ)分(ㄈㄣ)鐘(ㄓㄨㄥ)後(ㄏㄡˋ)，飛(ㄈㄟ)機(ㄐㄧ)就(ㄐㄧㄡˋ)要(ㄧㄠˋ)飛(ㄈㄟ)了(ㄌㄜ˙)。</span><span class="en-trans">In one minute, the plane is about to take off.</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 4: Translation Practice -->
+        <div class="section" id="sec-4">
+            <h2>Translation Practice</h2>
+            <div class="note">Translate each sentence into Chinese using 什麼/哪裡/多少 (+都) and 快要.../就要... from today's lesson.</div>
+
+            <div class="quiz-card">
+                <div class="homework-q">1. What do you want to do this weekend? Anything is fine!</div>
+                <textarea class="hw-textarea" placeholder="Type your translation here..."></textarea>
+            </div>
+            <div class="quiz-card">
+                <div class="homework-q">2. Where should we go eat tonight? I don't know, anywhere is fine.</div>
+                <textarea class="hw-textarea" placeholder="Type your translation here..."></textarea>
+            </div>
+            <div class="quiz-card">
+                <div class="homework-q">3. How much coffee did you drink yesterday? I didn't drink much, just one cup.</div>
+                <textarea class="hw-textarea" placeholder="Type your translation here..."></textarea>
+            </div>
+            <div class="quiz-card">
+                <div class="homework-q">4. Is this thing expensive? How much does it cost? Not expensive, it doesn't cost much.</div>
+                <textarea class="hw-textarea" placeholder="Type your translation here..."></textarea>
+            </div>
+            <div class="quiz-card">
+                <div class="homework-q">5. How's the weather in America? It hasn't been very cold recently, it's comfortable.</div>
+                <textarea class="hw-textarea" placeholder="Type your translation here..."></textarea>
+            </div>
+            <div class="quiz-card">
+                <div class="homework-q">6. Next month I'm about to go work in Taipei.</div>
+                <textarea class="hw-textarea" placeholder="Type your translation here..."></textarea>
+            </div>
+            <div class="quiz-card">
+                <div class="homework-q">7. In five more minutes, the movie is about to start.</div>
+                <textarea class="hw-textarea" placeholder="Type your translation here..."></textarea>
+            </div>
+            <div class="quiz-card">
+                <div class="homework-q">8. I'm starving to death, let's go eat!</div>
+                <textarea class="hw-textarea" placeholder="Type your translation here..."></textarea>
+            </div>
+            <div class="quiz-card">
+                <div class="homework-q">9. Winter is almost here, you should wear more clothes.</div>
+                <textarea class="hw-textarea" placeholder="Type your translation here..."></textarea>
+            </div>
+            <div class="quiz-card">
+                <div class="homework-q">10. My phone is almost out of battery.</div>
+                <textarea class="hw-textarea" placeholder="Type your translation here..."></textarea>
+            </div>
+            <div class="quiz-card">
+                <div class="homework-q">11. The car is about to leave, let's run faster!</div>
+                <textarea class="hw-textarea" placeholder="Type your translation here..."></textarea>
+            </div>
+        </div>
+
+        <!-- Section 5: Reading Comprehension -->
+        <div class="section" id="sec-5">
+            <h2>Reading Comprehension</h2>
+            <div id="rc-1" class="grammar-box">
+                <div class="note">Read the story out loud, then check your understanding with the English below.</div>
+                <div class="reading-paragraph">
+                    <div class="item-content" style="margin:0;">
+                        <div class="btn-group">
+                            <button class="audio-btn" onclick="playAudioText(this)">🔊</button>
+                            <button class="rec-btn" onclick="toggleRecord(this)">🎤</button>
+                            <button class="play-rec-btn" disabled>▶️</button>
+                        </div>
+                        <div>
+                            <span class="zy-text">上(ㄕㄤˋ)個(ㄍㄜ˙)禮(ㄌㄧˇ)拜(ㄅㄞˋ)，我(ㄨㄛˇ)和(ㄏㄢˋ)太(ㄊㄞˋ)太(ㄊㄞ˙)去(ㄑㄩˋ)芝(ㄓ)加(ㄐㄧㄚ)哥(ㄍㄜ)看(ㄎㄢˋ)球(ㄑㄧㄡˊ)賽(ㄙㄞˋ)。我(ㄨㄛˇ)們(ㄇㄣ˙)到(ㄉㄠˋ)球(ㄑㄧㄡˊ)場(ㄔㄤˇ)的(ㄉㄜ˙)時(ㄕˊ)候(ㄏㄡˋ)，我(ㄨㄛˇ)什(ㄕㄣˊ)麼(ㄇㄜ˙)都(ㄉㄡ)看(ㄎㄢˋ)不(ㄅㄨˊ)到(ㄉㄠˋ)，因(ㄧㄣ)為(ㄨㄟˋ)人(ㄖㄣˊ)太(ㄊㄞˋ)多(ㄉㄨㄛ)了(ㄌㄜ˙)。太(ㄊㄞˋ)太(ㄊㄞ˙)說(ㄕㄨㄛ)：比(ㄅㄧˇ)賽(ㄙㄞˋ)快(ㄎㄨㄞˋ)要(ㄧㄠˋ)開(ㄎㄞ)始(ㄕˇ)了(ㄌㄜ˙)，我(ㄨㄛˇ)們(ㄇㄣ˙)坐(ㄗㄨㄛˋ)下(ㄒㄧㄚˋ)吧(ㄅㄚ˙)！我(ㄨㄛˇ)們(ㄇㄣ˙)找(ㄓㄠˇ)到(ㄉㄠˋ)位(ㄨㄟˋ)子(ㄗ˙)以(ㄧˇ)後(ㄏㄡˋ)，比(ㄅㄧˇ)賽(ㄙㄞˋ)就(ㄐㄧㄡˋ)要(ㄧㄠˋ)開(ㄎㄞ)始(ㄕˇ)了(ㄌㄜ˙)。中(ㄓㄨㄥ)場(ㄔㄤˇ)的(ㄉㄜ˙)時(ㄕˊ)候(ㄏㄡˋ)，我(ㄨㄛˇ)肚(ㄉㄨˋ)子(ㄗ˙)餓(ㄜˋ)了(ㄌㄜ˙)，我(ㄨㄛˇ)問(ㄨㄣˋ)太(ㄊㄞˋ)太(ㄊㄞ˙)：妳(ㄋㄧˇ)想(ㄒㄧㄤˇ)吃(ㄔ)什(ㄕㄣˊ)麼(ㄇㄜ˙)？她(ㄊㄚ)說(ㄕㄨㄛ)：什(ㄕㄣˊ)麼(ㄇㄜ˙)都(ㄉㄡ)可(ㄎㄜˇ)以(ㄧˇ)，我(ㄨㄛˇ)不(ㄅㄨˋ)挑(ㄊㄧㄠ)。我(ㄨㄛˇ)們(ㄇㄣ˙)去(ㄑㄩˋ)買(ㄇㄞˇ)了(ㄌㄜ˙)熱(ㄖㄜˋ)狗(ㄍㄡˇ)和(ㄏㄢˋ)可(ㄎㄜˇ)樂(ㄌㄜˋ)，沒(ㄇㄟˊ)多(ㄉㄨㄛ)少(ㄕㄠˇ)錢(ㄑㄧㄢˊ)，差(ㄔㄚ)不(ㄅㄨˋ)多(ㄉㄨㄛ)十(ㄕˊ)塊(ㄎㄨㄞˋ)美(ㄇㄟˇ)金(ㄐㄧㄣ)。看(ㄎㄢˋ)完(ㄨㄢˊ)比(ㄅㄧˇ)賽(ㄙㄞˋ)以(ㄧˇ)後(ㄏㄡˋ)，天(ㄊㄧㄢ)已(ㄧˇ)經(ㄐㄧㄥ)黑(ㄏㄟ)了(ㄌㄜ˙)，外(ㄨㄞˋ)面(ㄇㄧㄢˋ)開(ㄎㄞ)始(ㄕˇ)下(ㄒㄧㄚˋ)雪(ㄒㄩㄝˇ)，看(ㄎㄢˋ)起(ㄑㄧˇ)來(ㄌㄞˊ)快(ㄎㄨㄞˋ)要(ㄧㄠˋ)下(ㄒㄧㄚˋ)大(ㄉㄚˋ)雪(ㄒㄩㄝˇ)了(ㄌㄜ˙)。我(ㄨㄛˇ)們(ㄇㄣ˙)得(ㄉㄟˇ)趕(ㄍㄢˇ)快(ㄎㄨㄞˋ)回(ㄏㄨㄟˊ)家(ㄐㄧㄚ)，因(ㄧㄣ)為(ㄨㄟˋ)最(ㄗㄨㄟˋ)後(ㄏㄡˋ)一(ㄧˋ)班(ㄅㄢ)公(ㄍㄨㄥ)車(ㄔㄜ)就(ㄐㄧㄡˋ)要(ㄧㄠˋ)開(ㄎㄞ)走(ㄗㄡˇ)了(ㄌㄜ˙)。</span>
+                        </div>
+                    </div>
+                    <div class="en-trans" style="margin-top:10px;">Last week, my wife and I went to Chicago to watch a game. When we got to the stadium, I couldn't see anything because there were so many people. My wife said, "The game is about to start, let's sit down!" After we found our seats, the game really was about to start. At halftime, I got hungry, and I asked my wife, "What do you want to eat?" She said, "Anything is fine, I'm not picky." We went and bought hot dogs and cola, it didn't cost much, about ten US dollars. After the game, it was already dark outside, and it had started snowing, it looked like heavy snow was coming soon. We had to hurry home, because the last bus was about to leave.</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const mainContent = document.getElementById('mainContent');
+            if (window.innerWidth <= 900) {
+                sidebar.classList.toggle('active');
+            } else {
+                sidebar.classList.toggle('collapsed');
+                mainContent.classList.toggle('expanded');
+            }
+        }
+
+        // ====== Parse Zhuyin on Load (DOM based) ======
+        function parseZhuyinDOM() {
+            const regex = /([一-龥a-zA-Z0-9])\((.*?)\)/g;
+            document.querySelectorAll('.zy-text').forEach(el => {
+                let html = el.innerHTML;
+                let parsed = html.replace(regex, (match, char, zy) => {
+                    let tone = '';
+                    let symbols = zy;
+                    let isNeutral = false;
+
+                    if (zy.includes('ˊ')) { tone = 'ˊ'; symbols = zy.replace('ˊ', ''); }
+                    else if (zy.includes('ˇ')) { tone = 'ˇ'; symbols = zy.replace('ˇ', ''); }
+                    else if (zy.includes('ˋ')) { tone = 'ˋ'; symbols = zy.replace('ˋ', ''); }
+                    else if (zy.includes('˙')) { isNeutral = true; symbols = zy.replace('˙', ''); }
+
+                    let toneHtml = tone ? `<span class="zy-tone">${tone}</span>` : '';
+                    let neutralHtml = isNeutral ? `<span class="zy-neutral">˙</span>` : '';
+
+                    return `<div class="zy-char-wrap"><span class="zy-char">${char}</span><div class="zy-box">${neutralHtml}<span class="zy-symbols">${symbols}</span>${toneHtml}</div></div>`;
+                });
+                el.innerHTML = parsed;
+            });
+        }
+        document.addEventListener("DOMContentLoaded", parseZhuyinDOM);
+
+        // ====== Audio Reading ======
+        let currentUtteranceText = "";
+        let audioQueue = [];
+        let audioQueueIndex = 0;
+        let audioQueueTimer = null;
+
+        function splitIntoChunks(text) {
+            const regex = /([^，。！？：]+)([，。！？：]?)/g;
+            let chunks = [];
+            let m;
+            while ((m = regex.exec(text)) !== null) {
+                if (!m[1]) continue;
+                let punct = m[2];
+                let pause = 150;
+                if (punct === '，' || punct === '：') pause = 100;
+                else if (punct === '。' || punct === '！' || punct === '？') pause = 350;
+                chunks.push({ text: m[1] + punct, pauseAfter: pause });
+            }
+            return chunks;
+        }
+
+        function speakQueue() {
+            if (audioQueueIndex >= audioQueue.length) {
+                currentUtteranceText = "";
+                return;
+            }
+            const chunk = audioQueue[audioQueueIndex];
+            const utterance = new SpeechSynthesisUtterance(chunk.text);
+            utterance.lang = 'zh-TW';
+            utterance.rate = 0.85;
+            utterance.onend = () => {
+                audioQueueIndex++;
+                audioQueueTimer = setTimeout(speakQueue, chunk.pauseAfter);
+            };
+            speechSynthesis.speak(utterance);
+        }
+
+        function playAudioText(btn) {
+            let container = btn.closest('.item-content');
+            let zyDiv = container ? container.querySelector('.zy-text') : null;
+
+            if (!zyDiv && container && container.parentElement) {
+                zyDiv = container.parentElement.querySelector('.zy-text');
+            }
+            if (!zyDiv) {
+                let th = btn.closest('th');
+                if (th) zyDiv = th.querySelector('.zy-text');
+            }
+            if (!zyDiv) {
+                let tr = btn.closest('tr');
+                if (tr) zyDiv = tr.querySelector('.zy-text');
+            }
+            if (!zyDiv) {
+                let rp = btn.closest('.reading-paragraph');
+                if (rp) zyDiv = rp.querySelector('.zy-text');
+            }
+            if(!zyDiv) return;
+
+            let wraps = zyDiv.querySelectorAll('.zy-char-wrap');
+            let cleanText = "";
+            if (wraps.length > 0) {
+                let clone = zyDiv.cloneNode(true);
+                let cloneWraps = clone.querySelectorAll('.zy-char-wrap');
+                let info = Array.from(cloneWraps).map(w => {
+                    let charEl = w.querySelector('.zy-char');
+                    let symEl = w.querySelector('.zy-symbols');
+                    let toneEl = w.querySelector('.zy-tone');
+                    let neuEl = w.querySelector('.zy-neutral');
+                    if (!charEl) return { w, ch: null, zy: '' };
+                    let ch = charEl.innerText;
+                    let zy = (neuEl ? '˙' : '') + (symEl ? symEl.innerText : '') + (toneEl ? toneEl.innerText : '');
+                    return { w, ch, zy };
+                });
+                info.forEach((item, i) => {
+                    let { w, ch, zy } = item;
+                    if (ch === null) { w.remove(); return; }
+
+                    if (ch === '和' && zy === 'ㄏㄢˋ') {
+                        ch = '漢';
+                    } else if (ch === '吐' && zy === 'ㄊㄨˋ') {
+                        ch = '兔';
+                    } else if (ch === '教' && zy === 'ㄐㄧㄠ') {
+                        ch = '交';
+                    } else if (ch === '差' && zy === 'ㄔㄚ') {
+                        ch = '插';
+                    } else if (ch === '地' && zy === 'ㄉㄧˋ') {
+                        ch = '弟';
+                    } else if (ch === '得' && zy === '˙ㄉㄜ') {
+                        ch = '的';
+                    } else if (ch === '得' && zy === 'ㄉㄜˊ') {
+                        ch = '德';
+                    } else if (ch === '西' && zy === 'ㄒㄧ') {
+                        let prev = info[i - 1];
+                        if (prev && prev.ch === '東') ch = '希';
+                    }
+                    w.replaceWith(document.createTextNode(ch));
+                });
+                clone.querySelectorAll('br').forEach(br => br.replaceWith(document.createTextNode('。')));
+                cleanText = clone.textContent.replace(/\s+/g, '').replace(/。+/g, '。');
+            } else {
+                cleanText = zyDiv.innerText.replace(/\(.*?\)/g, '');
+            }
+
+            cleanText = cleanText.replace(/^[A-Z0-9]+[：:]\s*/gi, '').replace(/\s+[A-Z0-9]+[：:]\s*/gi, ' ').replace(/[A-Z0-9]+[：:]/gi, '');
+            cleanText = cleanText.replace(/\//g, ' ');
+
+            cleanText = cleanText.replace(/在家教中文/g, '在家 教中文');
+            cleanText = cleanText.replace(/在家教/g, '在家 教');
+            cleanText = cleanText.replace(/吐了/g, '兔了');
+            cleanText = cleanText.replace(/[✅❌]/g, '');
+
+            if (speechSynthesis.speaking && currentUtteranceText === cleanText) {
+                if (speechSynthesis.paused) {
+                    speechSynthesis.resume();
+                } else {
+                    speechSynthesis.pause();
+                }
+                return;
+            }
+
+            speechSynthesis.cancel();
+            clearTimeout(audioQueueTimer);
+            currentUtteranceText = cleanText;
+            audioQueue = splitIntoChunks(cleanText);
+            audioQueueIndex = 0;
+            speakQueue();
+        }
+
+        // ====== Audio Recording ======
+        let mediaRecorders = {};
+        let recIdCounter = 0;
+        async function toggleRecord(btn) {
+            let container = btn.closest('.item-content');
+            let targetParent = container || btn.closest('td') || btn.closest('th') || btn.parentElement;
+            let player = targetParent.querySelector('audio');
+            let playBtn = targetParent.querySelector('.play-rec-btn');
+
+            if (!btn.dataset.recId) {
+                btn.dataset.recId = "rec-" + recIdCounter++;
+            }
+            let id = btn.dataset.recId;
+
+            if (!player) {
+                player = document.createElement('audio');
+                player.controls = true;
+                player.style.display = 'none';
+                player.style.width = '100%';
+                player.style.marginTop = '10px';
+                targetParent.appendChild(player);
+            }
+
+            if (!mediaRecorders[id] || mediaRecorders[id].state === "inactive") {
+                try {
+                    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                    let chunks = [];
+                    let recorder = new MediaRecorder(stream);
+
+                    recorder.ondataavailable = e => chunks.push(e.data);
+                    recorder.onstop = () => {
+                        const blob = new Blob(chunks, { 'type': 'audio/webm' });
+                        player.src = URL.createObjectURL(blob);
+                        player.style.display = 'block';
+                        playBtn.disabled = false;
+                        playBtn.onclick = () => player.play();
+                        stream.getTracks().forEach(track => track.stop());
+                    };
+
+                    recorder.start();
+                    mediaRecorders[id] = recorder;
+                    btn.innerHTML = "⏹️";
+                    btn.classList.add("recording");
+                    player.style.display = 'none';
+                } catch (err) {
+                    alert("Microphone access denied. 請允許瀏覽器使用麥克風。");
+                }
+            } else {
+                mediaRecorders[id].stop();
+                btn.innerHTML = "🎤";
+                btn.classList.remove("recording");
+            }
+        }
+
+        // ====== Reveal (Show Answer) ======
+        function toggleReveal(id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.style.display = (el.style.display === 'none' || !el.style.display) ? 'block' : 'none';
+        }
+
+        // Toggle visibility
+        let zyVisible = true;
+        let enVisible = true;
+
+        function toggleZhuyin() {
+            zyVisible = !zyVisible;
+            document.querySelectorAll('.zy-box').forEach(el => {
+                el.style.display = zyVisible ? 'inline-flex' : 'none';
+            });
+        }
+
+        function toggleEnglish() {
+            enVisible = !enVisible;
+            document.querySelectorAll('.en-trans').forEach(el => {
+                el.style.display = enVisible ? 'block' : 'none';
+            });
+        }
+    </script>
+</body>
+</html>
