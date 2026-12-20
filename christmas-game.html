@@ -163,6 +163,22 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 .q-answer .a-mean{font-size:clamp(18px,2.8vw,23px);font-weight:800;color:var(--gold);margin-top:4px}
 .q-answer .a-note{color:#e9dfc9;margin-top:6px;line-height:1.6;font-size:16.5px}
 .a-mean-fr{color:#bcd6c9;font-weight:700;font-size:16px;margin-top:2px}
+#aqAnswer .a-sentence{display:block;font-size:clamp(23px,3.4vw,32px);line-height:1.95}
+.a-label{display:inline-block;background:rgba(233,180,76,.22);color:var(--gold);border-radius:999px;padding:2px 12px;font-weight:900;font-size:14px;margin-bottom:8px}
+.a-qtrans{margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,248,236,.18);color:#d9e4da;font-size:16px;line-height:1.65}
+.a-qtrans .a-label{background:rgba(255,248,236,.12);color:#f3e2b8;margin-bottom:5px}
+.a-qtrans .fr{color:#bcd6c9}
+.game1-help{margin-top:16px;background:var(--cream2);border:1px solid var(--line);border-radius:18px;padding:14px 18px;color:var(--ink)}
+.game1-help h3{margin:0 0 7px;font-size:19px;font-weight:900;line-height:1.6}
+.game1-help p{margin:4px 0;font-size:16px;line-height:1.65;font-weight:700}
+.game1-help p.en{color:#4c5a50}
+.game1-help p.fr{color:#6b7a70}
+.game1-help p.zh-p{line-height:1.95}
+.advent-layout>*{min-width:0}
+@media (max-width:640px){
+  .advent-layout{grid-template-columns:1fr}
+  .door{aspect-ratio:1}
+}
 .q-hint .hint-fr{display:block;color:#bcd6c9;font-size:.86em;margin-top:4px}
 .bank-item .b-mean-fr{color:#8a9a8f;font-weight:700;font-size:13.5px;display:block}
 .speak{border:2px solid rgba(255,248,236,.4);background:transparent;color:var(--cream);border-radius:999px;padding:8px 16px;font-weight:900;font-size:15.5px}
@@ -524,6 +540,11 @@ html{scroll-padding-top:78px}
 .btn-know:hover{border-color:var(--leni)}
 .btn-know.on{background:var(--leni);border-color:var(--leni);color:#fff}
 .flash-mark .btn[disabled]{opacity:.4;cursor:not-allowed}
+@media (max-width:640px){
+  .card .advent-layout{grid-template-columns:1fr}
+  .card .door{aspect-ratio:1}
+  #adventQ{scroll-margin-top:98px}
+}
 @media (max-width:560px){
   .flash-card{height:300px}
   .flash-face{padding:22px 18px}
@@ -615,6 +636,12 @@ html{scroll-padding-top:78px}
             <div class="q-answer" id="aqAnswer"></div>
           </div>
         </div>
+      </div>
+      <div class="game1-help">
+        <h3>游戏说明</h3>
+        <p class="zh-p">选一格，看问题，用中文回答。答对有 1 分。不知道，点「看答案」。</p>
+        <p class="en" lang="en"><b>How to play:</b> Pick a box, read the question, and answer in Chinese. A correct answer gets 1 point. If you don't know, tap “See the answer” — the question and the answer are explained in English and French there.</p>
+        <p class="fr" lang="fr"><b>Comment jouer :</b> Choisis une case, lis la question et réponds en chinois. Une bonne réponse = 1 point. Si tu ne sais pas, touche « Voir la réponse » : la question et la réponse y sont expliquées en anglais et en français.</p>
       </div>
     </div>
   </section>
@@ -751,8 +778,8 @@ html{scroll-padding-top:78px}
       </div>
       <div class="flash-filter" role="group" aria-label="看哪些字">
         <button type="button" data-flash-filter="all">全部<span class="f-count" id="filterCountAll"></span></button>
-        <button type="button" data-flash-filter="dont">我不会的<span class="f-count" id="filterCountDont"></span></button>
-        <button type="button" data-flash-filter="know">我会了的<span class="f-count" id="filterCountKnow"></span></button>
+        <button type="button" data-flash-filter="dont">我不会<span class="f-count" id="filterCountDont"></span></button>
+        <button type="button" data-flash-filter="know">我会了<span class="f-count" id="filterCountKnow"></span></button>
       </div>
 
       <div class="flash-stage">
@@ -779,8 +806,8 @@ html{scroll-padding-top:78px}
       </div>
 
       <div class="flash-mark">
-        <button class="btn btn-dont" id="flashDont" type="button">我不会</button>
-        <button class="btn btn-know" id="flashKnow" type="button">我会了</button>
+        <button class="btn btn-dont" id="flashDont" type="button">我不会！</button>
+        <button class="btn btn-know" id="flashKnow" type="button">我会了！</button>
       </div>
 
       <div class="flash-nav">
@@ -1055,32 +1082,101 @@ WORDS.forEach(function(w){ BY_ZH[w.zh] = w; });
 function W(zh){ return BY_ZH[zh]; }
 
 /* ================= advent: 24 curated boxes =================
-   type: meaning 看字说意思 / say 看提示说中文 / listen 听一听 / talk 回答・造句 */
+   q = question (Chinese, with pinyin) · a = answer sentence
+   qen/qfr = question in English/French, aen/afr = answer in
+   English/French: both shown inside 看答案, so they can review
+   on their own without Jany explaining. */
 var ADVENT = [
- {type:"talk", word:"中国菜", q:"你会做什么中国菜？", qen:"What Chinese dish can you cook?", qfr:"Quel plat chinois sais-tu cuisiner ?", note:"马苏会炒茄子猪肉、水饺；莱尼喜欢做蛋糕。"},
- {type:"talk", word:"房间", q:"你们的新家有几个房间？", qen:"How many rooms does your new home have?", qfr:"Combien de pièces a votre nouvelle maison ?", note:"卧室、客厅、厨房、浴室……"},
- {type:"talk", word:"工作", q:"马苏的爸爸做什么工作？", qen:"What does Margot's dad do for work?", qfr:"Quel est le travail du papa de Margot ?", note:"莱尼也可以说。"},
- {type:"say", word:"可颂", prompt:"croissant", qen:"How do you say croissant in Chinese?", qfr:"Comment dit-on croissant en chinois ?", note:"一个可颂 1 块。你们早餐吃可颂吗？"},
- {type:"talk", word:"芒果", q:"你们最喜欢的水果是什么？", qen:"What is your favourite fruit?", qfr:"Quel est votre fruit préféré ?", note:"芒果！马苏不喜欢香蕉。"},
- {type:"talk", word:"厨房", q:"厨房在哪里？", qen:"Where is the kitchen?", qfr:"Où est la cuisine ?", note:"上面／下面／左边／右边／前面／后面／旁边。"},
- {type:"talk", word:"沙发", q:"你们新家的沙发是什么颜色？", qen:"What colour is the sofa in your new home?", qfr:"De quelle couleur est le canapé de votre nouvelle maison ?", note:"说什么颜色？"},
- {type:"talk", word:"圣诞节", q:"圣诞节你打算去哪里？", qen:"Where do you plan to go for Christmas?", qfr:"Où comptes-tu aller pour Noël ?", note:"去家人家、在家、去市集，都可以。"},
- {type:"talk", word:"眼镜", q:"眼睛、眼镜，一样吗？", qen:"What is the difference between 眼睛 and 眼镜?", qfr:"Quelle est la différence entre 眼睛 et 眼镜 ?", note:"眼睛在头上。眼镜是戴的。"},
- {type:"talk", word:"蛋糕", q:"圣诞节，你们想吃什么？", qen:"What do you want to cook for Christmas?", qfr:"Que voulez-vous cuisiner pour Noël ?", note:"莱尼做蛋糕。马苏做中国菜：炒茄子猪肉、水饺、麻辣豆腐。"},
- {type:"talk", word:"茶", q:"你喜欢喝什么茶？", qen:"What tea do you like to drink?", qfr:"Quel thé aimes-tu boire ?", note:"茉莉花茶、红茶、绿茶、乌龙茶、伯爵红茶。"},
- {type:"say", word:"好久不见", prompt:"long time no see", qen:"How do you say 'long time no see' in Chinese?", qfr:"Comment dit-on « ça fait longtemps » en chinois ?", note:"好久不见！"},
- {type:"talk", word:"毛衣", q:"你今天穿什么？", qen:"What are you wearing today?", qfr:"Que portes-tu aujourd'hui ?", note:"穿毛衣、穿外套、穿衬衫、穿裙子。"},
- {type:"talk", word:"水果", q:"你喜欢吃什么水果？", qen:"What fruit do you like to eat?", qfr:"Quel fruit aimes-tu manger ?", note:"芒果、葡萄、荔枝、木瓜、凤梨、柠檬……"},
- {type:"talk", word:"麻将", q:"麻将有东、南、西、北，还有什么牌？", qen:"Mahjong has east, south, west and north. What other tiles are there?", qfr:"Au mahjong, il y a l'est, le sud, l'ouest et le nord. Quelles autres tuiles ?", note:"中、发、白板。"},
- {type:"talk", word:"手机", q:"你的手机现在在哪里？", qen:"Where is your phone now?", qfr:"Où est ton téléphone maintenant ?", note:"在口袋里／桌子上面。不要放在冰箱里！"},
- {type:"talk", word:"加拿大", q:"你们在加拿大吃过什么？", qen:"What did you eat in Canada?", qfr:"Qu'avez-vous mangé au Canada ?", note:"在加拿大吃过小笼包。"},
- {type:"talk", word:"臭豆腐", q:"谁不喜欢吃臭豆腐？", qen:"Who dislikes stinky tofu?", qfr:"Qui n'aime pas le tofu puant ?", note:"马苏不喜欢，莱尼还好。你们都喜欢蓝起司！"},
- {type:"say", word:"卤肉饭", prompt:"braised pork rice", qen:"How do you say 'braised pork rice' in Chinese?", qfr:"Comment dit-on « riz au porc braisé » en chinois ?", note:"台湾的卤肉饭！你们吃过。"},
- {type:"talk", word:"罗浮宫", q:"罗浮宫，几岁不用钱？", qen:"At the Louvre, free under what age?", qfr:"Au Louvre, gratuit jusqu'à quel âge ?", note:"26 岁以下不用钱。马苏工作，也不用钱。"},
- {type:"talk", word:"爆米花", q:"看电影的时候你们吃什么？", qen:"When you watch a movie, what do you eat?", qfr:"Quand vous regardez un film, que mangez-vous ?", note:"吃爆米花！"},
- {type:"talk", word:"下雪", q:"今年巴黎下雪了吗？", qen:"Has it snowed in Paris this year?", qfr:"A-t-il neigé à Paris cette année ?", note:"雪、太阳、云、星星、月亮。希望圣诞节下雪！"},
- {type:"talk", word:"小矮人", q:"你们在哪里买小矮人？", qen:"Where do you buy your gnome?", qfr:"Où achetez-vous votre gnome ?", note:"在圣诞市集买。今年买了吗？"},
- {type:"talk", word:"圣诞树", big:true, q:"你喜欢真的圣诞树还是假的？", qen:"Do you like a real Christmas tree or a fake one?", qfr:"Vrai sapin ou faux sapin ?", note:"你们不一样，没关系！说了就有分。圣诞快乐！"}
+ {word:"中国菜", q:"你会做什么中国菜？", qen:"What Chinese dish can you cook?", qfr:"Quel plat chinois sais-tu cuisiner ?",
+  a:"马苏会做炒饭、麻婆豆腐，莱尼会做包子。",
+  aen:"Margot can make fried rice and mapo tofu. Léni can make baozi (steamed buns).",
+  afr:"Margot sait faire du riz sauté et du mapo tofu. Léni sait faire des baozi (petits pains vapeur)."},
+ {word:"房间", q:"你们的新家有几个房间？", qen:"How many rooms does your new home have?", qfr:"Combien de pièces a votre nouvelle maison ?",
+  a:"我们新家有四个房间。",
+  aen:"Our new home has four rooms.",
+  afr:"Notre nouvelle maison a quatre pièces."},
+ {word:"义大利面", q:"马苏的爸爸做什么工作？", qen:"What does Margot's dad do for work?", qfr:"Quel est le travail du papa de Margot ?",
+  a:"马苏的爸爸是买卖义大利面的。",
+  aen:"Margot's dad buys and sells pasta.",
+  afr:"Le papa de Margot achète et vend des pâtes."},
+ {type:"say", word:"可颂", prompt:"croissant", qen:"How do you say croissant in Chinese?", qfr:"Comment dit-on croissant en chinois ?",
+  a:"可颂。", aen:"croissant", afr:"croissant"},
+ {word:"芒果", q:"你最喜欢的水果是什么？", qen:"What is your favourite fruit?", qfr:"Quel est ton fruit préféré ?",
+  a:"我最喜欢的水果是芒果。",
+  aen:"My favourite fruit is mango.",
+  afr:"Mon fruit préféré, c'est la mangue."},
+ {word:"厨房", q:"厨房在哪里？", qen:"Where is the kitchen?", qfr:"Où est la cuisine ?",
+  a:"厨房在左边。",
+  aen:"The kitchen is on the left.",
+  afr:"La cuisine est à gauche."},
+ {word:"沙发", q:"你们新家的沙发是什么颜色？", qen:"What colour is the sofa in your new home?", qfr:"De quelle couleur est le canapé de votre nouvelle maison ?",
+  a:"我们新家的沙发是绿色。",
+  aen:"The sofa in our new home is green.",
+  afr:"Le canapé de notre nouvelle maison est vert."},
+ {word:"圣诞节", q:"圣诞节你打算做什么？", qen:"What do you plan to do at Christmas?", qfr:"Que comptes-tu faire à Noël ?",
+  a:"圣诞节我打算回家。",
+  aen:"At Christmas, I plan to go home.",
+  afr:"À Noël, je compte rentrer à la maison."},
+ {word:"眼镜", q:"眼睛、眼镜，一样吗？", qen:"Are 眼睛 and 眼镜 the same?", qfr:"眼睛 et 眼镜, c'est la même chose ?",
+  a:"眼睛是 eyes，眼镜是 glasses。",
+  aen:"眼睛 means “eyes”, 眼镜 means “glasses”.",
+  afr:"眼睛 veut dire « yeux », 眼镜 veut dire « lunettes »."},
+ {word:"蛋糕", q:"圣诞节你们想吃什么？", qen:"What do you want to eat at Christmas?", qfr:"Que voulez-vous manger à Noël ?",
+  a:"圣诞节我们想吃蛋糕。",
+  aen:"At Christmas, we want to eat cake.",
+  afr:"À Noël, nous voulons manger du gâteau."},
+ {word:"茉莉花茶", q:"你喜欢喝什么茶？", qen:"What tea do you like to drink?", qfr:"Quel thé aimes-tu boire ?",
+  a:"我喜欢喝茉莉花茶。",
+  aen:"I like drinking jasmine tea.",
+  afr:"J'aime boire du thé au jasmin."},
+ {type:"say", word:"好久不见", prompt:"long time no see", qen:"How do you say “long time no see” in Chinese?", qfr:"Comment dit-on « ça fait longtemps » en chinois ?",
+  a:"好久不见。", aen:"Long time no see!", afr:"Ça fait longtemps !"},
+ {word:"毛衣", q:"你今天穿什么？", qen:"What are you wearing today?", qfr:"Que portes-tu aujourd'hui ?",
+  a:"我今天穿蓝色毛衣和咖啡色裤子。",
+  aen:"Today I am wearing a blue sweater and brown trousers.",
+  afr:"Aujourd'hui, je porte un pull bleu et un pantalon marron."},
+ {word:"猫", q:"你喜欢猫还是狗？", qen:"Do you like cats or dogs?", qfr:"Tu aimes les chats ou les chiens ?",
+  a:"我喜欢猫。/ 我喜欢狗。",
+  aen:"I like cats. / I like dogs.",
+  afr:"J'aime les chats. / J'aime les chiens."},
+ {word:"麻将", q:"麻将有东、南、西、北，还有什么牌？", qen:"Mahjong has east, south, west and north. What other tiles are there?", qfr:"Au mahjong, il y a l'est, le sud, l'ouest et le nord. Quelles autres tuiles y a-t-il ?",
+  a:"还有红中、发、白板、花牌。",
+  aen:"There are also the red dragon （红中）, the green dragon （发）, the white dragon （白板） and the flower tiles.",
+  afr:"Il y a aussi le dragon rouge （红中）, le dragon vert （发）, le dragon blanc （白板） et les tuiles fleurs."},
+ {word:"手机", q:"你的手机现在在哪里？", qen:"Where is your phone now?", qfr:"Où est ton téléphone maintenant ?",
+  a:"我的手机现在在桌上。",
+  aen:"My phone is on the table now.",
+  afr:"Mon téléphone est sur la table maintenant."},
+ {word:"小笼包", q:"你们在加拿大吃过什么？", qen:"What have you eaten in Canada?", qfr:"Qu'avez-vous mangé au Canada ?",
+  a:"我们在加拿大吃过小笼包。",
+  aen:"In Canada, we have eaten xiaolongbao (soup dumplings).",
+  afr:"Au Canada, nous avons mangé des xiaolongbao (raviolis soupe)."},
+ {word:"蓝起司", q:"谁不喜欢吃臭豆腐？", qen:"Who doesn't like stinky tofu?", qfr:"Qui n'aime pas le tofu puant ?",
+  a:"马苏不喜欢，莱尼还好，但是我们都喜欢蓝起司。",
+  aen:"Margot doesn't like it, Léni is okay with it, but we both like blue cheese.",
+  afr:"Margot ne l'aime pas, Léni ça va, mais nous aimons tous les deux le fromage bleu."},
+ {type:"say", word:"卤肉饭", prompt:"braised pork rice", qen:"How do you say “braised pork rice” in Chinese?", qfr:"Comment dit-on « riz au porc braisé » en chinois ?",
+  a:"卤肉饭。", aen:"braised pork rice", afr:"riz au porc braisé"},
+ {word:"罗浮宫", q:"罗浮宫几岁以下不用钱？", qen:"Under what age is the Louvre free?", qfr:"Jusqu'à quel âge le Louvre est-il gratuit ?",
+  a:"罗浮宫25岁以下不用钱。",
+  aen:"The Louvre is free for people under 25.",
+  afr:"Le Louvre est gratuit pour les moins de 25 ans."},
+ {word:"爆米花", q:"看电影的时候，你们吃什么？", qen:"When you watch a movie, what do you eat?", qfr:"Quand vous regardez un film, que mangez-vous ?",
+  a:"看电影的时候，我们吃爆米花。",
+  aen:"When we watch a movie, we eat popcorn.",
+  afr:"Quand nous regardons un film, nous mangeons du pop-corn."},
+ {word:"下雪", q:"今年巴黎下雪了吗？", qen:"Has it snowed in Paris this year?", qfr:"A-t-il neigé à Paris cette année ?",
+  a:"今年巴黎还没下雪。",
+  aen:"It hasn't snowed in Paris yet this year.",
+  afr:"Il n'a pas encore neigé à Paris cette année."},
+ {word:"小矮人", q:"马苏在哪里买小矮人？", qen:"Where does Margot buy the gnome?", qfr:"Où Margot achète-t-elle le gnome ?",
+  a:"马苏在马赛的圣诞市集买小矮人。",
+  aen:"Margot buys the gnome at the Christmas market in Marseille.",
+  afr:"Margot achète le gnome au marché de Noël de Marseille."},
+ {word:"圣诞树", q:"你喜欢真的圣诞树还是假的圣诞树？", qen:"Do you like a real Christmas tree or a fake one?", qfr:"Tu aimes les vrais sapins de Noël ou les faux ?",
+  a:"我喜欢真的圣诞树。我都喜欢。",
+  aen:"I like a real Christmas tree. I like both.",
+  afr:"J'aime les vrais sapins de Noël. J'aime les deux."}
 ];
 
 /* ================= gifts: guess with Chinese clues ================= */
@@ -1245,13 +1341,13 @@ function renderDoors(){
     b.type="button";
     var st=doorState[i];
     if(st.done){
-      b.className="door done "+(st.winner==="M"?"wm":st.winner==="L"?"wl":"wn")+(item.big?" big":"");
+      b.className="door done "+(st.winner==="M"?"wm":st.winner==="L"?"wl":"wn");
       var who=st.winner==="M"?'<span class="d-who m">马苏 +1</span>':st.winner==="L"?'<span class="d-who l">莱尼 +1</span>':'<span class="d-who n">都不会</span>';
       b.innerHTML='<span class="d-num-sm">第 '+(i+1)+' 格</span><span class="d-word">'+esc(item.word)+'</span>'+who;
       b.setAttribute("aria-label","第"+(i+1)+"格 "+item.word);
     }else{
-      b.className="door c"+(i%5)+(item.big?" big":"");
-      b.innerHTML='<span class="d-star">★</span><span>'+(i+1)+'</span>'+(item.big?'<span class="d-note">大礼物 GRAND CADEAU</span>':'');
+      b.className="door c"+(i%5);
+      b.innerHTML='<span class="d-star">★</span><span>'+(i+1)+'</span>';
       b.setAttribute("aria-label","打开第"+(i+1)+"格");
     }
     b.addEventListener("click",function(){ openDoor(i); });
@@ -1260,34 +1356,40 @@ function renderDoors(){
   var done=doorState.filter(function(d){return d.done;}).length;
   $("adventProgress").innerHTML="开了 <b>"+done+" / 24</b>。"+(done===24?"都开了，恭喜！":"还有 "+(24-done)+" 格。");
 }
-function answerHTML(w,note){
-  return '<span class="a-zh">'+esc(w.zh)+'</span>'+
-         meaningBoth(w)+
-         (note?'<div class="a-note">'+esc(note)+'</div>':'');
+function answerHTML(item){
+  return '<span class="a-label">答案 · Answer · Réponse</span>'+
+         '<span class="a-zh a-sentence">'+esc(item.a)+'</span>'+
+         '<div class="a-mean" lang="en">'+esc(item.aen)+'</div>'+
+         '<div class="a-mean-fr" lang="fr">'+esc(item.afr)+'</div>'+
+         '<div class="a-qtrans"><span class="a-label">问题 · Question</span><br>'+
+         '<span lang="en">'+esc(item.qen)+'</span><br>'+
+         '<span class="fr" lang="fr">'+esc(item.qfr)+'</span></div>';
 }
 function openDoor(i,keep){
   var wasAnswerOn=$("aqAnswer").classList.contains("on");
   currentDoor=i; doorAwarded=doorState[i].done;
-  var item=ADVENT[i], w=W(item.word);
+  var item=ADVENT[i];
   var tag=$("aqTag"), main=$("aqMain"), hint=$("aqHint");
-  tag.className="q-tag"+(item.big?" gold":"");
+  tag.className="q-tag";
   tag.textContent="第 "+(i+1)+" 格 · 换 "+(state.turn==="M"?"马苏":"莱尼");
   if(item.type==="say"){
     main.innerHTML=esc(item.prompt)+' 中文怎么说？';
   }else{
     main.innerHTML=esc(item.q);
   }
-  /* No English/French translation under the question: they read the
-     pinyin (ruby on the Chinese above) to work out the meaning.
-     The answer's English stays inside the hidden answer box until
-     the teacher taps 看答案 (or awards the door). */
+  /* No English/French under the question itself: they read the pinyin
+     to work out the meaning first. The English + French for both the
+     question and the answer are inside 看答案, for reviewing alone. */
   hint.textContent="";
   hint.style.display="none";
   $("aqAnswer").className="q-answer"+((keep&&wasAnswerOn)||doorAwarded?" on":"");
-  $("aqAnswer").innerHTML=answerHTML(w,item.note);
+  $("aqAnswer").innerHTML=answerHTML(item);
   $("aqReveal").style.display=doorAwarded?"none":"";
   $("aqAwardRow").style.display=doorAwarded?"none":"flex";
   $("adventQ").classList.add("on");
+  if(!keep && window.innerWidth<=640){
+    setTimeout(function(){ $("adventQ").scrollIntoView({behavior:"smooth",block:"start"}); },60);
+  }
 }
 $("aqReveal").addEventListener("click",function(){ $("aqAnswer").classList.add("on"); $("aqReveal").style.display="none"; });
 function finishDoor(winner,ev){
@@ -1636,7 +1738,7 @@ $("giftFinale").addEventListener("click",showFinale);
 /* ================= flashcards: 今年学过的字 =================
    Front EN/FR, back 中文+pinyin. 我会了 / 我不会 is remembered on
    this device (same phone/computer + browser), so next time they
-   can start from 我不会的. */
+   can start from 我不会. */
 var FLASH_KEY="margot-leni-flash-v1";
 var flashMarks={};
 try{
@@ -1654,7 +1756,7 @@ function flashCounts(){
   });
   return {know:know,dont:dont};
 }
-/* coming back with words still to learn: start on 我不会的 */
+/* coming back with words still to learn: start on 我不会 */
 var flashDeck=WORDS.slice(), flashIdx=0, flashFlipped=false, flashQuery="";
 var flashFilter=flashCounts().dont>0 ? "dont" : "all";
 var flashMoving=false;
@@ -1674,8 +1776,8 @@ function renderFlash(){
   var mark=w?flashMarks[w.zh]:null;
   $("flashKnow").classList.toggle("on",mark==="know");
   $("flashDont").classList.toggle("on",mark==="dont");
-  $("flashKnow").textContent=(mark==="know"?"✓ ":"")+"我会了";
-  $("flashDont").textContent=(mark==="dont"?"✓ ":"")+"我不会";
+  $("flashKnow").textContent=(mark==="know"?"✓ ":"")+"我会了！";
+  $("flashDont").textContent=(mark==="dont"?"✓ ":"")+"我不会！";
   $("flashKnow").disabled=!w;
   $("flashDont").disabled=!w;
   $("flashPrev").disabled=!w;
@@ -1692,11 +1794,11 @@ function renderFlash(){
     }else if(flashFilter==="dont"){
       $("fcWord").textContent=fr?"Bravo !":"Great job!";
       $("fcHintSub").textContent=fr?"Tous les mots sont appris":"You know them all";
-      $("bankCount").innerHTML="太好了！没有「我不会」的字了。";
+      $("bankCount").innerHTML="太好了！「我不会」没有了。";
     }else if(flashFilter==="know"){
       $("fcWord").textContent=fr?"Pas encore":"Not yet";
       $("fcHintSub").textContent=fr?"Commencez par « Tous »":"Start with All";
-      $("bankCount").innerHTML="还没有「我会了」的字。先看「全部」。";
+      $("bankCount").innerHTML="还没有「我会了」。先看「全部」。";
     }else{
       $("fcWord").textContent=fr?"Aucun mot":"No words";
       $("fcHintSub").textContent="";
@@ -1754,7 +1856,7 @@ function markFlash(status,ev){
     if(staysInDeck){
       if(flashDeck.length>1) flashIdx=(flashIdx+1)%flashDeck.length;
     }else{
-      /* it leaves this list (e.g. learned while reviewing 我不会的):
+      /* it leaves this list (e.g. learned while reviewing 我不会):
          the next word slides into its place */
       flashDeck.splice(flashIdx,1);
       if(flashIdx>=flashDeck.length) flashIdx=0;
@@ -1970,10 +2072,17 @@ Object.assign(PHRASE_PINYIN, {
  "圣诞节":"shèng dàn jié","圣诞树":"shèng dàn shù","罗浮宫":"luó fú gōng","爆米花":"bào mǐ huā",
  "小矮人":"xiǎo ǎi rén","臭豆腐":"chòu dòu fu","卤肉饭":"lǔ ròu fàn","好久不见":"hǎo jiǔ bú jiàn",
  "眼睛":"yǎn jīng","眼镜":"yǎn jìng","手机":"shǒu jī","麻将":"má jiàng","毛衣":"máo yī","蛋糕":"dàn gāo",
- "白板":"bái bǎn","几乎":"jī hū","有几个人":"yǒu jǐ gè rén","几个人":"jǐ gè rén","几公斤":"jǐ gōng jīn","几岁":"jǐ suì","几天":"jǐ tiān","切蛋糕":"qiē dàn gāo","切":"qiē","马苏":"mǎ sū","莱尼":"lái ní"
+ "白板":"bái bǎn","几乎":"jī hū","有几个人":"yǒu jǐ gè rén","几个人":"jǐ gè rén","几公斤":"jǐ gōng jīn","几岁":"jǐ suì","几天":"jǐ tiān","切蛋糕":"qiē dàn gāo","切":"qiē","马苏":"mǎ sū","莱尼":"lái ní",
+ "麻婆豆腐":"má pó dòu fu","豆腐":"dòu fu","包子":"bāo zi","买卖":"mǎi mài",
+ "咖啡色":"kā fēi sè","咖啡":"kā fēi","但是":"dàn shì","桌上":"zhuō shàng",
+ "马赛":"mǎ sài","红中":"hóng zhōng","花牌":"huā pái","游戏说明":"yóu xì shuō míng",
+ "选一格":"xuǎn yí gé","一格":"yí gé","不知道":"bù zhī dào","中文":"zhōng wén",
+ "苹果汁":"píng guǒ zhī","苹果":"píng guǒ","高兴":"gāo xìng","回家":"huí jiā",
+ "最喜欢":"zuì xǐ huan","都喜欢":"dōu xǐ huan","不喜欢":"bù xǐ huan"
 });
 var CHAR_OVERRIDE = {"绩":"jì","重":"chóng","算":"suàn","牌":"pái","巴":"bā","加":"jiā","旁":"páng","发":"fā","白":"bái","板":"bǎn","间":"jiān","房":"fáng","菜":"cài","水":"shuǐ","茶":"chá","果":"guǒ","喝":"hē","穿":"chuān","谁":"shuí","岁":"suì","钱":"qián","们":"men","么":"me","吗":"ma","呢":"ne","吧":"ba","啊":"a","的":"de",
- "了":"le","著":"zhe","子":"zi","还":"hái","干":"gān","得":"de","里":"lǐ","几":"jǐ","切":"qiē","马":"mǎ","苏":"sū","莱":"lái","尼":"ní","次":"cì","图":"tú","片":"piàn","看":"kàn"};
+ "了":"le","著":"zhe","子":"zi","还":"hái","干":"gān","得":"de","里":"lǐ","几":"jǐ","切":"qiē","马":"mǎ","苏":"sū","莱":"lái","尼":"ní","次":"cì","图":"tú","片":"piàn","看":"kàn",
+ "婆":"pó","卖":"mài","赛":"sài","咖":"kā","啡":"fēi","但":"dàn","明":"míng","苹":"píng","兴":"xìng"};
 var HAN_RE=/[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]/;
 function rubyFor(text){
   var frag=document.createDocumentFragment(), buf="", i=0;
