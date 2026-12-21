@@ -75,6 +75,9 @@
   .card p{font-size:.875rem;color:var(--dim);line-height:1.65;margin:.5rem 0 0}
   .card .field{background:var(--bg)}
   .promo{margin-top:1.25rem;border-top:1px solid var(--border);padding-top:1rem}
+  .send-reminder{margin-top:1.25rem;border-radius:1rem;background:var(--blue-soft);padding:1rem}
+  .send-reminder h3{font-family:var(--font-display);font-size:1rem;margin:0;line-height:1.35}
+  .send-reminder p{font-size:.875rem;line-height:1.65;margin:.5rem 0 0}
   .btn-link{display:inline-block;margin-top:.75rem;border-radius:999px;background:var(--blue-soft);
     color:var(--blue);padding:.625rem 1.25rem;font-family:var(--font-display);font-weight:700;
     font-size:.875rem;text-decoration:none;min-height:2.25rem}
@@ -407,6 +410,11 @@ function render(){
       "student stories, how my lessons work, and a free 30-minute trial lesson are waiting there.</p>" +
       '<a class="btn-link" href="'+WEBSITE_URL+'" target="_blank" rel="noreferrer">' +
       "Visit my website →</a></div></div>";
+    h += '<div class="send-reminder"><h3>Before you send</h3>' +
+      "<p>When you tap <strong>Send my answers by email</strong> below, your email app will open " +
+      "with your answers already written for you. Please press <strong>Send</strong> in your email " +
+      "app too — that is the step that actually sends them to me. If you close the email without " +
+      "sending, I won't receive your answers.</p></div>";
   }
 
   app.innerHTML = h;
