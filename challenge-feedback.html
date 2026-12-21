@@ -90,6 +90,7 @@
   .next{flex:1;border:0;border-radius:999px;background:var(--accent);color:var(--on-accent);
     padding:.875rem 1.25rem;font-family:var(--font-display);font-weight:700;font-size:1rem;
     box-shadow:0 1px 3px rgba(0,0,0,.15)}
+  .next:disabled,.back:disabled{opacity:.6;cursor:wait}
   .error{margin:0 0 .5rem;border-radius:1rem;background:var(--accent-soft);color:var(--accent);
     padding:.625rem 1rem;font-size:.875rem;font-weight:500}
   .thanks-img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 38%;border-radius:1.5rem;display:block}
@@ -185,6 +186,8 @@ function emptyDraft(){
 var draft = emptyDraft();
 var step = 0;
 var submitted = false;
+var sending = false;
+var sendFailed = false;
 var errorMsg = "";
 
 function esc(s){
@@ -231,13 +234,6 @@ function render(){
       '<h1 class="center">謝謝你！Thank you!</h1>' +
       '<p class="lead center" style="max-width:28rem;margin-left:auto;margin-right:auto">' +
       "I will read every word. See you in the Discord — keep speaking, one day at a time.</p>" +
-      '<div class="send-note"><p class="small">Your email app should have opened with your answers ' +
-      "ready to send to me. Please press <strong>Send</strong> there — that's the last step. " +
-      "If nothing opened, you can copy your answers and send them to me on Discord instead.</p>" +
-      '<div class="send-actions">' +
-      '<button type="button" class="ghost" data-action="reopen-email">Open the email again</button>' +
-      '<button type="button" class="ghost" data-action="copy-answers">Copy my answers</button>' +
-      "</div><p class=\"small\" id=\"copy-status\" role=\"status\"></p></div>" +
       '<div class="thanks-card"><h2>Keep walking with me</h2>' +
       "<p>On my website you can read student stories, see how my lessons work, and book a free " +
       "30-minute trial lesson with me.</p>" +
@@ -259,9 +255,8 @@ function render(){
       "Challenge is wrapping up. Whether you joined every day, joined a few days, or didn't join " +
       "this time, I would love to hear from you. It takes about 3 minutes, and every answer helps " +
       "me plan what comes next.</p>" +
-      '<p class="small">When you finish, your answers open in your email app, ready to send to me, ' +
-      "so I will see the email address you send from. Your Discord name and mailing address are " +
-      "only needed if you would like a thank-you gift.</p>";
+      '<p class="small">You can answer anonymously — I will not see your email address. ' +
+      "Your Discord name and mailing address are only needed if you would like a thank-you gift.</p>";
   }
 
   if (step === 1){
@@ -378,7 +373,7 @@ function render(){
     var giftChosen = draft.giftChoice && draft.giftChoice !== "No gift needed, thank you";
     h += question("Your Discord name (optional)",
       giftChosen ? "Please leave your Discord name so I can contact you about your gift."
-                 : "So I can say thank you, or tell you first when a program opens.",
+                 : "Leave it blank to stay anonymous, or leave it so I can say thank you.",
       '<input class="field" style="margin-top:0" aria-label="Your Discord name (optional)" ' +
       'placeholder="e.g. mandarin_learner_88" data-field="discordName" value="'+
       esc(draft.discordName)+'" />');
@@ -410,24 +405,30 @@ function render(){
       "student stories, how my lessons work, and a free 30-minute trial lesson are waiting there.</p>" +
       '<a class="btn-link" href="'+WEBSITE_URL+'" target="_blank" rel="noreferrer">' +
       "Visit my website →</a></div></div>";
-    h += '<div class="send-reminder"><h3>Before you send</h3>' +
-      "<p>When you tap <strong>Send my answers by email</strong> below, your email app will open " +
-      "with your answers already written for you. Please press <strong>Send</strong> in your email " +
-      "app too — that is the step that actually sends them to me. If you close the email without " +
-      "sending, I won't receive your answers.</p></div>";
+    h += '<div class="send-reminder"><h3>One tap and you\'re done</h3>' +
+      "<p>Tap <strong>Send my answers</strong> below and your answers come straight to me. " +
+      "You can stay anonymous — I won't see your email address.</p>" +
+      (sendFailed
+        ? '<div class="send-actions" style="justify-content:flex-start">' +
+          '<button type="button" class="ghost" data-action="copy-answers">Copy my answers instead</button></div>' +
+          '<p class="small" id="copy-status" role="status"></p>'
+        : "") +
+      "</div>";
   }
 
   app.innerHTML = h;
 
   var row = document.getElementById("nav-row");
   var navHtml = "";
-  if (step > 0) navHtml += '<button type="button" class="back" data-action="back">Back</button>';
+  if (step > 0) navHtml += '<button type="button" class="back" data-action="back"'+
+      (sending ? " disabled" : "")+">Back</button>";
   else navHtml += '<span class="small">About 3 minutes</span>';
   if (step < 4){
     navHtml += '<button type="button" class="next" data-action="next">'+
       (step === 0 ? "Start" : "Next")+"</button>";
   } else {
-    navHtml += '<button type="button" class="next" data-action="send">Send my answers by email</button>';
+    navHtml += '<button type="button" class="next" data-action="send"'+
+      (sending ? " disabled" : "")+">"+(sending ? "Sending…" : "Send my answers")+"</button>";
   }
   row.innerHTML = navHtml;
 }
@@ -481,19 +482,103 @@ function answersText(){
   return lines.join("\n");
 }
 
-function openEmail(){
-  var subject = "21 Day Challenge feedback" +
-    (draft.discordName.trim() ? " — " + draft.discordName.trim() : "");
-  var a = document.createElement("a");
-  a.href = "mailto:" + CONTACT_EMAIL +
-    "?subject=" + encodeURIComponent(subject) +
-    "&body=" + encodeURIComponent(answersText());
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
+function answersPayload(){
+  var payload = {
+    _subject: "21 Day Challenge feedback" +
+      (draft.discordName.trim() ? " — " + draft.discordName.trim() : " — anonymous"),
+    _template: "table",
+    _captcha: "false",
+    _honey: ""
+  };
+  function add(label, value){
+    if (value === null || value === undefined || value === "") return;
+    if (Array.isArray(value)){ if (!value.length) return; value = value.join("; "); }
+    payload[label] = value;
+  }
+  add("Joined the challenge",
+    draft.participated === "yes" ? "Yes" : draft.participated === "no" ? "No" : null);
+  add("Mandarin level", draft.level);
+  if (draft.participated === "no"){
+    add("Why I didn't join", draft.notJoinedReasons);
+  } else {
+    add("Days joined", draft.daysJoined);
+    add("What I gained", draft.gains);
+    add("Something else I gained", draft.gainsOther.trim());
+    add("What was hard", draft.difficulties);
+    add("Something else that was hard", draft.difficultiesOther.trim());
+  }
+  add("What I'd like in the Discord", draft.discordWants);
+  add("Another Discord idea", draft.discordOther.trim());
+  var paidLabel = null;
+  PAID_OPTIONS.forEach(function(o){ if (o.id === draft.paidInterest) paidLabel = o.label; });
+  add("Would join a paid program", paidLabel);
+  if (draft.paidInterest === "yes" || draft.paidInterest === "maybe"){
+    COURSE_TYPES.forEach(function(course){
+      var c = draft.courses[course.id];
+      if (!c) return;
+      var parts = [];
+      if (c.subOptions.length) parts.push(c.subOptions.join("; "));
+      if (c.otherText.trim()) parts.push(c.otherText.trim());
+      if (c.priceRange) parts.push("fair price: " + c.priceRange + " USD " + course.priceUnit);
+      payload["Course interest — " + course.label] = parts.length ? parts.join(" | ") : "Interested";
+    });
+  }
+  if (draft.paidInterest === "not_now") add("What holds me back", draft.notNowReasons);
+  if (draft.participated !== "no"){
+    add("Thank-you gift", draft.giftChoice);
+    add("Another gift idea", draft.giftOther.trim());
+    if (draft.giftChoice === COUPLETS) add("Mailing address", draft.mailingAddress.trim());
+  }
+  payload["Discord name"] = draft.discordName.trim() || "Not provided (anonymous)";
+  add("Anything else", draft.anythingElse.trim());
+  add("Words for Jany's website", draft.testimonial.trim());
+  add("How Jany may use my words",
+    draft.testimonialPermission === "name" ? "With my name" :
+    draft.testimonialPermission === "anonymous" ? "Anonymous is fine" :
+    draft.testimonialPermission === "private" ? "Please don't share them" : null);
+  return payload;
+}
+
+function submitAnswers(){
+  sending = true;
+  sendFailed = false;
+  errorMsg = "";
+  render();
+  fetch("https://formsubmit.co/ajax/" + CONTACT_EMAIL, {
+    method: "POST",
+    headers: {"Content-Type": "application/json", "Accept": "application/json"},
+    body: JSON.stringify(answersPayload())
+  }).then(function(response){
+    return response.json();
+  }).then(function(data){
+    var ok = data && (data.success === true || data.success === "true");
+    /* Until Jany clicks FormSubmit's activation link, submissions are not
+       delivered, so do not show the thank-you page for them. */
+    var activationNeeded = data && typeof data.message === "string" &&
+      /activation/i.test(data.message);
+    if (!ok && activationNeeded){
+      sending = false;
+      sendFailed = true;
+      errorMsg = "Sorry, sending is not ready just yet. Please try again in a little while, " +
+        "or copy your answers below and send them to me on Discord.";
+      render();
+      return;
+    }
+    if (!ok) throw new Error("Submission was not accepted");
+    sending = false;
+    submitted = true;
+    render();
+  }).catch(function(){
+    sending = false;
+    sendFailed = true;
+    errorMsg = "Sorry, your answers could not be sent just now. Please try again, " +
+      "or copy them below and send them to me on Discord.";
+    render();
+  });
 }
 
 function handleSend(){
+  if (sending) return;
   var hasAnswer = draft.participated !== null || draft.level !== null ||
     draft.notJoinedReasons.length || draft.gains.length || draft.gainsOther.trim() ||
     draft.difficulties.length || draft.difficultiesOther.trim() ||
@@ -512,10 +597,7 @@ function handleSend(){
     errorMsg = "Please choose how I may use your words above.";
     render(); return;
   }
-  errorMsg = "";
-  openEmail();
-  submitted = true;
-  render();
+  submitAnswers();
 }
 
 document.addEventListener("click", function(e){
@@ -523,17 +605,17 @@ document.addEventListener("click", function(e){
   if (!btn) return;
   var action = btn.getAttribute("data-action");
   var value = btn.getAttribute("data-value");
+  if (sending) return;
 
-  if (action === "next"){ step = Math.min(4, step+1); errorMsg=""; render(); window.scrollTo({top:0}); return; }
-  if (action === "back"){ step = Math.max(0, step-1); errorMsg=""; render(); window.scrollTo({top:0}); return; }
+  if (action === "next"){ step = Math.min(4, step+1); errorMsg=""; sendFailed=false; render(); window.scrollTo({top:0}); return; }
+  if (action === "back"){ step = Math.max(0, step-1); errorMsg=""; sendFailed=false; render(); window.scrollTo({top:0}); return; }
   if (action === "send"){ handleSend(); return; }
-  if (action === "reopen-email"){ openEmail(); return; }
-  if (action === "restart"){ draft = emptyDraft(); step = 0; submitted = false; errorMsg=""; render(); return; }
+  if (action === "restart"){ draft = emptyDraft(); step = 0; submitted = false; sending = false; sendFailed = false; errorMsg=""; render(); return; }
   if (action === "copy-answers"){
     var status = document.getElementById("copy-status");
     function done(ok){ if (status) status.textContent = ok
       ? "Copied! You can paste it to me on Discord."
-      : "Copy didn't work here — please use the email button above."; }
+      : "Copy didn't work here — please try sending again."; }
     if (navigator.clipboard && navigator.clipboard.writeText){
       navigator.clipboard.writeText(answersText()).then(function(){done(true);},function(){done(false);});
     } else done(false);
