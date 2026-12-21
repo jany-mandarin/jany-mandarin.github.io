@@ -125,7 +125,8 @@ var CONTACT_EMAIL = "janywu8261@gmail.com";
 var STEP_DOTS = [0,5,11,16,21];
 
 var LEVEL_OPTIONS = ["HSK 1","HSK 2","HSK 3","HSK 4","HSK 5","Not sure"];
-var DAYS_OPTIONS = ["1–5 days","6–10 days","11–15 days","16–20 days","All 21 days!","Not sure"];
+var DAYS_OPTIONS = ["1–5 days","6–9 days","10–15 days","16–20 days","All 21 days!","Not sure"];
+var LESSON_ELIGIBLE_DAYS = ["10–15 days","16–20 days","All 21 days!"];
 var NOT_JOINED = ["I didn't know about it","No time","I felt too nervous to record my voice",
   "The schedule didn't work for me","It felt too hard for my level","It felt too easy for my level",
   "I just wanted to watch first"];
@@ -192,6 +193,18 @@ var sending = false;
 var sendFailed = false;
 var errorMsg = "";
 
+function lessonEligible(){
+  return draft.participated !== "no" &&
+    LESSON_ELIGIBLE_DAYS.indexOf(draft.daysJoined) >= 0;
+}
+function availableGiftOptions(){
+  return lessonEligible() ? GIFT_OPTIONS :
+    [COUPLETS, "No gift needed, thank you"];
+}
+function clearIneligibleLesson(){
+  if (!lessonEligible() && draft.giftChoice === LESSON_GIFT)
+    draft.giftChoice = null;
+}
 function esc(s){
   return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
     .replace(/"/g,"&quot;");
@@ -236,7 +249,7 @@ function render(){
       '<h1 class="center">謝謝你！Thank you!</h1>' +
       '<p class="lead center" style="max-width:28rem;margin-left:auto;margin-right:auto">' +
       "I will read every word.<br>See you in the Discord.<br>Keep speaking, one day at a time.</p>" +
-      (draft.giftChoice === LESSON_GIFT
+      (draft.giftChoice === LESSON_GIFT && lessonEligible()
         ? '<div class="thanks-card"><h2>Your free 1-hour lesson</h2>' +
           "<p>If you have not booked yet, you can pick a time for your free 1-hour lesson with me here.</p>" +
           '<a class="visit" href="'+LESSON_BOOKING_URL+'" target="_blank" rel="noreferrer">' +
@@ -286,7 +299,8 @@ function render(){
     } else {
       h += question("How many days did you join?",
         "Not sure? I counted for everyone in the #event-discussion channel on Discord. " +
-        "Or just pick the closest one. No need to go check.",
+        "Or just pick the closest one. No need to go check. " +
+        "The free 1-hour lesson gift is for friends who joined for 10 days or more.",
         chips(DAYS_OPTIONS, draft.daysJoined ? [draft.daysJoined] : [], "daysJoined"));
       h += question("What did you gain from the challenge?", "Pick as many as you like.",
         chips(GAINS, draft.gains, "gains") +
@@ -357,13 +371,24 @@ function render(){
   if (step === 4){
     h += '<h2 class="step">Last little things</h2>';
     if (draft.participated !== "no"){
+      var giftIntro = lessonEligible()
+        ? "<p>You joined for 10 days or more. Thank you for staying with me. " +
+          "I would love to give you a thank-you gift. Which would you like?</p>"
+        : "<p>So I would love to give you a small thank-you gift. " +
+          "The free 1-hour lesson is a special thank-you for friends who joined for " +
+          "10 days or more, and spring couplets are for everyone who joined. " +
+          "Which would you like?</p>" +
+          (!draft.daysJoined || draft.daysJoined === "Not sure"
+            ? "<p>If you joined for 10 days or more, please go back to the days question " +
+              "and pick your closest answer. The lesson choice will appear here.</p>"
+            : "");
       h += '<div class="card blue"><h3>A thank-you gift for you</h3>' +
         "<p>This challenge wasn't only a challenge for you. It was also a challenge for me, " +
         "learning how hard or easy a challenge like this really is. I am truly grateful to " +
         "everyone who joined, and I learned so much from you too.</p>" +
-        "<p>So I would love to give you a small thank-you gift. Which would you like?</p>" +
-        chips(GIFT_OPTIONS, draft.giftChoice ? [draft.giftChoice] : [], "giftChoice", "blue") +
-        (draft.giftChoice === LESSON_GIFT
+        giftIntro +
+        chips(availableGiftOptions(), draft.giftChoice ? [draft.giftChoice] : [], "giftChoice", "blue") +
+        (draft.giftChoice === LESSON_GIFT && lessonEligible()
           ? '<div style="margin-top:1rem">' +
             '<p style="color:var(--text);font-weight:500">Book your free 1-hour lesson here:</p>' +
             '<a class="btn-link" href="'+LESSON_BOOKING_URL+'" target="_blank" rel="noreferrer">' +
@@ -487,7 +512,9 @@ function answersText(){
     lines.push("Course interest: " + course.label + (parts.length ? ": " + parts.join(" | ") : ""));
   });
   add("What holds me back", draft.notNowReasons);
-  add("Thank-you gift", draft.giftChoice);
+  add("Thank-you gift",
+    draft.participated === "no" ||
+    (draft.giftChoice === LESSON_GIFT && !lessonEligible()) ? null : draft.giftChoice);
   add("Another gift idea", draft.giftOther.trim());
   if (draft.giftChoice === COUPLETS) add("Mailing address", "\n" + draft.mailingAddress.trim());
   add("Discord name", draft.discordName.trim());
@@ -543,7 +570,8 @@ function answersPayload(){
   }
   if (draft.paidInterest === "not_now") add("What holds me back", draft.notNowReasons);
   if (draft.participated !== "no"){
-    add("Thank-you gift", draft.giftChoice);
+    add("Thank-you gift",
+      draft.giftChoice === LESSON_GIFT && !lessonEligible() ? null : draft.giftChoice);
     add("Another gift idea", draft.giftOther.trim());
     if (draft.giftChoice === COUPLETS) add("Mailing address", draft.mailingAddress.trim());
   }
@@ -607,6 +635,12 @@ function handleSend(){
     errorMsg = "Please answer at least one question before sending.";
     render(); return;
   }
+  if (draft.giftChoice === LESSON_GIFT && !lessonEligible()){
+    draft.giftChoice = null;
+    errorMsg = "The free 1-hour lesson is for friends who joined for 10 days or more. " +
+      "Please choose another thank-you gift above.";
+    render(); return;
+  }
   if (draft.giftChoice === COUPLETS && !draft.mailingAddress.trim()){
     errorMsg = "Please write your mailing address above so I can mail your spring couplets to you.";
     render(); return;
@@ -642,11 +676,14 @@ document.addEventListener("click", function(e){
   if (action === "participated"){
     var v = value === "Yes, I joined" ? "yes" : "no";
     draft.participated = draft.participated === v ? null : v;
+    clearIneligibleLesson();
   } else if (action === "level"){
     draft.level = draft.level === value ? null : value;
   } else if (action === "daysJoined"){
     draft.daysJoined = draft.daysJoined === value ? null : value;
+    clearIneligibleLesson();
   } else if (action === "giftChoice"){
+    if (value === LESSON_GIFT && !lessonEligible()) return;
     draft.giftChoice = draft.giftChoice === value ? null : value;
   } else if (action === "paidInterest"){
     draft.paidInterest = value;
