@@ -119,6 +119,8 @@
 
 <script>
 var WEBSITE_URL = "https://oops-mandarin.github.io/";
+var LESSON_GIFT = "A free 1-hour Chinese lesson with me";
+var LESSON_BOOKING_URL = "https://calendly.com/janywu/chinese-class-with-jany";
 var CONTACT_EMAIL = "janywu8261@gmail.com";
 var STEP_DOTS = [0,5,11,16,21];
 
@@ -143,7 +145,7 @@ var PAID_OPTIONS = [
 ];
 var NOT_NOW = ["Price","No time right now","My level doesn't fit yet",
   "The free Discord is enough for me","I prefer learning on my own"];
-var GIFT_OPTIONS = ["A free 1-hour Chinese lesson with me",
+var GIFT_OPTIONS = [LESSON_GIFT,
   "Spring couplets (春聯) mailed to me","No gift needed, thank you"];
 var COUPLETS = "Spring couplets (春聯) mailed to me";
 var COURSE_TYPES = [
@@ -234,6 +236,13 @@ function render(){
       '<h1 class="center">謝謝你！Thank you!</h1>' +
       '<p class="lead center" style="max-width:28rem;margin-left:auto;margin-right:auto">' +
       "I will read every word.<br>See you in the Discord.<br>Keep speaking, one day at a time.</p>" +
+      (draft.giftChoice === LESSON_GIFT
+        ? '<div class="thanks-card"><h2>Your free 1-hour lesson</h2>' +
+          "<p>If you have not booked yet, you can pick a time for your free 1-hour lesson with me here.</p>" +
+          '<a class="visit" href="'+LESSON_BOOKING_URL+'" target="_blank" rel="noreferrer">' +
+          "Book my free 1-hour lesson</a>" +
+          '<p class="small" style="margin-top:.625rem">calendly.com/janywu/chinese-class-with-jany</p></div>'
+        : "") +
       '<div class="thanks-card"><h2>Keep walking with me</h2>' +
       "<p>On my website you can read student stories, see how my lessons work, and book a free " +
       "30-minute trial lesson with me.</p>" +
@@ -354,6 +363,15 @@ function render(){
         "everyone who joined, and I learned so much from you too.</p>" +
         "<p>So I would love to give you a small thank-you gift. Which would you like?</p>" +
         chips(GIFT_OPTIONS, draft.giftChoice ? [draft.giftChoice] : [], "giftChoice", "blue") +
+        (draft.giftChoice === LESSON_GIFT
+          ? '<div style="margin-top:1rem">' +
+            '<p style="color:var(--text);font-weight:500">Book your free 1-hour lesson here:</p>' +
+            '<a class="btn-link" href="'+LESSON_BOOKING_URL+'" target="_blank" rel="noreferrer">' +
+            "Book my free 1-hour lesson →</a>" +
+            "<p>Pick a time that works for you. It opens in a new tab, so please come back " +
+            "and finish this survey after booking. And please leave your Discord name below, " +
+            "so I know the booking is yours.</p></div>"
+          : "") +
         "<p>春聯 (chūnlián) are red banners with lucky words for Lunar New Year. If you choose " +
         "them, I will mail a few to you by post before Lunar New Year. Please write your mailing " +
         "address below so I can send them to you.</p>" +
