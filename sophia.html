@@ -210,6 +210,26 @@
   .math span{white-space:nowrap}
   .math strong{font-variant-numeric:tabular-nums}
 
+  /* ---------- next lesson ---------- */
+  .next-lesson{
+    margin-top:16px;background:var(--teal-soft);border:1px solid var(--line);
+    border-radius:22px;padding:20px 22px;box-shadow:var(--shadow);
+  }
+  .next-lesson .label{margin:0;color:var(--teal-ink);font-weight:700;font-size:.95rem}
+  .next-lesson .when{
+    margin:4px 0 0;font-family:"Newsreader",Georgia,serif;font-weight:700;
+    font-size:clamp(1.45rem,4.5vw,1.9rem);line-height:1.3;
+  }
+  .next-lesson .detail{margin:6px 0 0;color:var(--muted)}
+  .badge{
+    display:inline-block;vertical-align:2px;margin-left:8px;
+    background:var(--coral-soft);color:var(--coral-ink);
+    border:1px solid var(--line);border-radius:999px;padding:1px 10px;
+    font-size:.82rem;font-weight:800;white-space:nowrap;
+  }
+  li.booked .no{border-color:var(--coral);color:var(--coral-ink);background:var(--coral-soft)}
+  li.booked .lesson-title{color:var(--ink)}
+
   /* ---------- booking ---------- */
   .booking{
     background:var(--surface);border:1px solid var(--line);border-radius:22px;
@@ -282,6 +302,9 @@
     Preply 42 堂 + 後來 21 堂 = 總共 63 堂。
     後來付了五輪、每輪 5 堂（共 25 堂），已用 21 堂，還剩 4 堂。
     目前是第五輪（2026/11/23 付），已上 1 堂（波士頓時間 2026/12/03 20:30，累計第 63 堂），剩 4 堂。
+    下一堂已預約：波士頓時間 2027/01/12（週二）21:00（台灣 2027/01/13 10:00），是累計第 64 堂；
+    先顯示在頁面上，堂數不先扣，上完才扣（上完後總堂數 64、剩 3、第五輪 2/5）。
+    預約時間過了之後，頁面會自動把「下一堂課」改成尚未預約，等上完再手動更新堂數。
     她住波士頓，頁面上的上課日期時間都是波士頓時間（America/New_York），由台灣行事曆時間換算；Calendly 也帶 timezone=America/New_York。
     2025/11/24 20:00（波士頓時間；台灣 11/25）她忘記上課，說還是算錢，所以算一堂（累計第 44 堂）。
     2026/05/18 08:30（波士頓時間）只有一次（累計第 53 堂）。
@@ -375,6 +398,12 @@
     <span>25 paid &minus; 21 used = <strong>4 lessons left</strong></span>
   </div>
 
+  <article class="next-lesson" id="nextLesson">
+    <p class="label">Your next lesson</p>
+    <p class="when" id="nextLessonWhen">Tuesday, January 12, 2027 at 9:00 PM</p>
+    <p class="detail" id="nextLessonDetail">Boston time (America/New_York) &middot; Lesson 64. This lesson is booked, and it will be counted after we meet, so your remaining lessons stay at 4 for now. See you then!</p>
+  </article>
+
   <section>
     <h2>Book your next lesson</h2>
     <p class="sec-sub">Pick a time that works for you. Times are shown in Boston time (America/New_York).</p>
@@ -398,7 +427,7 @@
       </div>
       <ol class="lessons">
         <li class="done"><span class="no">63</span><div class="lesson-main"><span class="lesson-title">Lesson 63</span> <span class="lesson-date">&middot; December 3, 2026 at 8:30 PM Boston time</span></div></li>
-        <li class="todo"><span class="no">64</span><div class="lesson-main"><span class="lesson-title">Lesson 64</span> <span class="lesson-date">&middot; not used yet</span></div></li>
+        <li class="todo booked" id="lesson64"><span class="no">64</span><div class="lesson-main"><span class="lesson-title">Lesson 64</span><span class="badge">Booked</span> <span class="lesson-date">&middot; <span id="lesson64Date">January 12, 2027 at 9:00 PM Boston time</span></span></div></li>
         <li class="todo"><span class="no">65</span><div class="lesson-main"><span class="lesson-title">Lesson 65</span> <span class="lesson-date">&middot; not used yet</span></div></li>
         <li class="todo"><span class="no">66</span><div class="lesson-main"><span class="lesson-title">Lesson 66</span> <span class="lesson-date">&middot; not used yet</span></div></li>
         <li class="todo"><span class="no">67</span><div class="lesson-main"><span class="lesson-title">Lesson 67</span> <span class="lesson-date">&middot; not used yet</span></div></li>
@@ -490,6 +519,22 @@
     var g = greetings[season] || greetings.christmas;
     document.getElementById("seasonGreeting").textContent = g[0];
     document.getElementById("seasonWish").textContent = g[1];
+
+    /* ----- next booked lesson: Jan 12, 2027 9:00 PM Boston time -----
+       After that lesson ends (10:00 PM Boston time), show that no next
+       lesson is booked yet. The lesson count is updated by hand after
+       the lesson, so it is not deducted here. */
+    var nextLessonEnd = new Date("2027-01-13T03:00:00Z"); /* Jan 12, 2027 10:00 PM EST */
+    if (now > nextLessonEnd) {
+      document.getElementById("nextLessonWhen").textContent = "No next lesson booked yet";
+      document.getElementById("nextLessonDetail").textContent =
+        "Pick a time below whenever you are ready. I look forward to seeing you again!";
+      var row = document.getElementById("lesson64");
+      row.classList.remove("booked");
+      var badge = row.querySelector(".badge");
+      if (badge) badge.remove();
+      document.getElementById("lesson64Date").textContent = "not used yet";
+    }
 
     /* ----- string lights along the garland wire ----- */
     var svg = document.getElementById("garlandSvg");
