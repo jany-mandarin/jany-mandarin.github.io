@@ -236,6 +236,31 @@
             </div>`;
         }
 
+        function renderMatchTable(group) {
+            let rows = '';
+            group.forEach(item => {
+                item.entries.forEach(e => {
+                    let btnId = `play-btn-${counter}`;
+                    let recId = `rec-${counter}`;
+                    counter++;
+                    rows += `<tr>
+                        <td style="padding:6px; border-bottom:1px solid #eee; font-size:14px;">${e.promptEn || ''}</td>
+                        <td style="padding:6px; border-bottom:1px solid #eee; font-size:19px;">${parsePinyin(e.zh)}</td>
+                        <td style="padding:6px; border-bottom:1px solid #eee;">${e.en || ''}</td>
+                        <td style="padding:6px; border-bottom:1px solid #eee; white-space:nowrap;">
+                            <button class="icon-btn" id="${btnId}" onclick="togglePlayAudio('${e.zh.replace(/'/g, "\\'")}', '${btnId}')" title="Listen">&#128266;</button>
+                            <button class="icon-btn" onclick="toggleRecord(this, '${recId}')" title="Record">&#127908;</button>
+                            <button class="icon-btn" id="play-rec-${recId}" title="Play Mine" disabled>&#9654;&#65039;</button>
+                        </td>
+                    </tr>`;
+                });
+            });
+            return `<div class="practice-item"><table style="width:100%; border-collapse:collapse;">
+                <tr style="background:var(--primary); color:#fff;"><th style="padding:6px; text-align:left;">Picture</th><th style="padding:6px; text-align:left;">Word</th><th style="padding:6px; text-align:left;">Meaning</th><th style="padding:6px;"></th></tr>
+                ${rows}
+            </table></div>`;
+        }
+
         function renderItem(item) {
             let html = '';
             if (item.kind === 'match') {
@@ -356,7 +381,20 @@
             out += `<div class="en-trans" style="margin-bottom:10px;">${lesson.titleEn}</div>`;
             lesson.sections.forEach(sec => {
                 out += `<div class="section"><h3 class="lesson-sub">${sec.sectionTitle}</h3>`;
-                sec.items.forEach(item => { out += renderItem(item); });
+                let i = 0;
+                while (i < sec.items.length) {
+                    if (sec.items[i].kind === 'match') {
+                        let group = [];
+                        while (i < sec.items.length && sec.items[i].kind === 'match') {
+                            group.push(sec.items[i]);
+                            i++;
+                        }
+                        out += renderMatchTable(group);
+                    } else {
+                        out += renderItem(sec.items[i]);
+                        i++;
+                    }
+                }
                 out += `</div>`;
             });
             out += `</div>`;
