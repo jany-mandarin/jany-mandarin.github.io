@@ -48,10 +48,14 @@
 
         .text-content { display: flex; flex-direction: column; flex-grow: 1; }
 
-        h2 { color: #8C6239; border-left: 5px solid var(--primary); padding-left: 10px; margin-top: 30px; scroll-margin-top: 60px; }
+        h2 { color: #8C6239; border-left: 5px solid var(--primary); padding-left: 10px; margin-top: 30px; scroll-margin-top: 60px; margin-bottom: 0; }
         h3.lesson-sub { color: #8C6239; margin-top: 24px; font-size: 16px; }
         .section { margin-bottom: 30px; background: var(--white); padding: 25px; border-radius: 12px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); scroll-margin-top: 130px; }
         .lesson-block { margin-bottom: 40px; }
+        .lesson-header { cursor: pointer; display: flex; align-items: center; gap: 10px; }
+        .lesson-header h2 { flex-grow: 1; }
+        .lesson-arrow { font-size: 18px; color: #8C6239; transition: transform 0.2s; display: inline-block; }
+        .lesson-block.open .lesson-arrow { transform: rotate(90deg); }
 
         .pinyin-group { display: inline-flex; flex-direction: column; align-items: center; margin-right: 2px; vertical-align: bottom; }
         .py-text { font-size: 11px; color: #777; line-height: 1; margin-bottom: 2px; }
@@ -378,7 +382,8 @@
         let out = '';
         lessonData.forEach(lesson => {
             out += `<div class="lesson-block" id="lesson-${lesson.num}">`;
-            out += `<h2>Lesson ${lesson.num}: ${parsePinyin(lesson.titleZh)}</h2>`;
+            out += `<div class="lesson-header" onclick="toggleLesson(${lesson.num})"><span class="lesson-arrow">&#9654;</span><h2>Lesson ${lesson.num}: ${parsePinyin(lesson.titleZh)}</h2></div>`;
+            out += `<div class="lesson-content" id="lesson-content-${lesson.num}" style="display:none;">`;
             out += `<div class="en-trans" style="margin-bottom:10px;">${lesson.titleEn}</div>`;
             lesson.sections.forEach(sec => {
                 out += `<div class="section"><h3 class="lesson-sub">${sec.sectionTitle}</h3>`;
@@ -398,9 +403,24 @@
                 }
                 out += `</div>`;
             });
-            out += `</div>`;
+            out += `</div></div>`;
         });
         container.innerHTML = out;
+
+        let openLessonNum = null;
+        function toggleLesson(num) {
+            if (openLessonNum !== null) {
+                document.getElementById(`lesson-content-${openLessonNum}`).style.display = 'none';
+                document.getElementById(`lesson-${openLessonNum}`).classList.remove('open');
+            }
+            if (openLessonNum === num) {
+                openLessonNum = null;
+            } else {
+                document.getElementById(`lesson-content-${num}`).style.display = 'block';
+                document.getElementById(`lesson-${num}`).classList.add('open');
+                openLessonNum = num;
+            }
+        }
 
         let pinyinVisible = true;
         let enVisible = true;
