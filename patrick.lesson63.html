@@ -223,24 +223,6 @@
             return h;
         }
 
-        function buildPicTable(cols) {
-            let h = `<div style="display:flex; gap:15px; flex-wrap:wrap; margin:15px 0;">`;
-            cols.forEach(c => {
-                let btnId = `play-btn-${counter}`;
-                counter++;
-                h += `<div style="flex:1; min-width:150px; background:white; border:1px solid #E6D5B8; border-radius:8px; padding:12px; text-align:center;">
-                    <div style="display:flex; align-items:center; justify-content:center; gap:6px; font-size:19px; margin-bottom:6px;">
-                        <button class="icon-btn" id="${btnId}" onclick="togglePlayAudio('${c.zh}', '${btnId}')" title="Listen Audio" style="width:30px; height:30px; flex-shrink:0;">🔊</button>
-                        <div>${parsePinyin(c.zh)}</div>
-                    </div>
-                    <div class="en-trans" style="margin-bottom:8px;">${c.en}</div>
-                    ${c.img ? `<img src="${c.img}" class="lesson-img" alt="" style="margin:0 auto;">` : ''}
-                </div>`;
-            });
-            h += `</div>`;
-            return h;
-        }
-
         let currentUtterance = null;
         let activePlayBtn = null;
 
@@ -343,18 +325,12 @@
                             ["姐(jiě)姐(jie)", "older sister"],
                             ["接(jiē) + person", "to pick someone up"],
                             ["介(jiè)绍(shào)", "to introduce"]
-                        ]) + buildPicTable([
-                            { zh: "接(jiē)", en: "to pick (someone) up", img: "https://cdn.phototourl.com/member/2026-12-23-69a57a48-ef9a-4e92-88a3-ce48f262faf3.png" },
-                            { zh: "介(jiè)绍(shào)", en: "to introduce", img: "https://cdn.phototourl.com/member/2026-12-23-92af115d-7d18-4571-8e80-af10f0e74d75.png" }
                         ]),
                         examples: [
                             { zh: "她(tā)是(shì)王(wáng)小(xiǎo)姐(jiě)。", en: "She is Miss Wang." },
                             { zh: "这(zhè)是(shì)我(wǒ)姐(jiě)姐(jie)。", en: "This is my older sister." },
                             { zh: "我(wǒ)去(qù)机(jī)场(chǎng)接(jiē)你(nǐ)。", en: "I'll go pick you up at the airport." },
-                            { zh: "和(hé)你(nǐ)介(jiè)绍(shào)一(yí)下(xià)，这(zhè)是(shì)我(wǒ)女(nǚ)友(yǒu)。", en: "Let me introduce you, this is my girlfriend." },
-                            { zh: "我(wǒ)在(zài)机(jī)场(chǎng)接(jiē)朋(péng)友(you)。", en: "I'll pick up my friend at the airport." },
-                            { zh: "谢(xiè)谢(xie)你(nǐ)来(lái)接(jiē)我(wǒ)。", en: "Thank you for coming to pick me up." },
-                            { zh: "他(tā)给(gěi)我(wǒ)们(men)介(jiè)绍(shào)很(hěn)多(duō)东(dōng)西(xi)。", en: "He introduced a lot of things to us." }
+                            { zh: "和(hé)你(nǐ)介(jiè)绍(shào)一(yí)下(xià)，这(zhè)是(shì)我(wǒ)女(nǚ)友(yǒu)。", en: "Let me introduce you, this is my girlfriend." }
                         ]
                     },
                     {
@@ -472,14 +448,6 @@
                             ["请(qǐng)", "Polite, to ask someone to do you a favour, or to treat someone to something (like a meal)."],
                             ["让(ràng)", "To allow or let someone do something."],
                             ["叫(jiào)", "To tell or get someone to do something, often a boss assigning a task, or a doctor giving an instruction."]
-                        ]) + buildPicTable([
-                            { zh: "请(qǐng)你(nǐ)坐(zuò)下(xià)。", en: "Please sit down (polite request).", img: "https://cdn.phototourl.com/member/2026-12-23-ee9adc4d-9a36-4c2b-b88d-199e2511524c.png" },
-                            { zh: "让(ràng)你(nǐ)坐(zuò)下(xià)。", en: "Let you sit down (giving permission).", img: "https://cdn.phototourl.com/member/2026-12-23-913d1ff4-9593-4b6d-85d6-6aaed2d9c1f7.png" },
-                            { zh: "叫(jiào)你(nǐ)坐(zuò)下(xià)。", en: "Tell you to sit down (an instruction).", img: "https://cdn.phototourl.com/member/2026-12-23-7da5ba1a-fadc-419c-a3aa-91637b1f86e8.png" }
-                        ]) + buildPicTable([
-                            { zh: "请(qǐng)你(nǐ)开(kāi)门(mén)。", en: "Please open the door (polite request).", img: "https://cdn.phototourl.com/member/2026-12-23-f76be838-4b15-4f1b-a4f6-0dafaae52e8d.png" },
-                            { zh: "让(ràng)你(nǐ)开(kāi)门(mén)。", en: "Let you open the door (giving permission).", img: "https://cdn.phototourl.com/member/2026-12-23-627d8811-ccd3-4195-b81f-9fb45674cc70.png" },
-                            { zh: "叫(jiào)你(nǐ)开(kāi)门(mén)。", en: "Tell you to open the door (an instruction).", img: "https://cdn.phototourl.com/member/2026-12-23-ff1a06e2-fc43-4755-9550-b125192e4d6e.png" }
                         ])
                     },
                     {
@@ -491,15 +459,6 @@
                             { en: "Mum doesn't let me watch TV.", zh: "妈(mā)妈(ma)不(bú)让(ràng)我(wǒ)看(kàn)电(diàn)视(shì)。" },
                             { en: "My boss told me to go to work.", zh: "老(lǎo)板(bǎn)叫(jiào)我(wǒ)去(qù)上(shàng)班(bān)。" },
                             { en: "The doctor told him to drink more water.", zh: "医(yī)生(shēng)叫(jiào)他(tā)多(duō)喝(hē)水(shuǐ)。" }
-                        ]
-                    },
-                    {
-                        type: "practiceReveal",
-                        title: "Picture Practice",
-                        items: [
-                            { img: "https://cdn.phototourl.com/member/2026-12-23-845d1f12-a2cb-4d3f-9edc-ab375f27ac50.png", en: "Today's work made me really tired.", zh: "今(jīn)天(tiān)的(de)工(gōng)作(zuò)让(ràng)我(wǒ)很(hěn)累(lèi)。" },
-                            { img: "https://cdn.phototourl.com/member/2026-12-23-62467aa8-d771-4cfb-bd5e-a1188ce2ef51.png", en: "She invited me to buy ice cream.", zh: "她(tā)请(qǐng)我(wǒ)去(qù)买(mǎi)冰(bīng)淇(qí)淋(lín)。" },
-                            { img: "https://cdn.phototourl.com/member/2026-12-23-b7dfd91c-77c2-4b97-b398-fd158b250992.png", en: "She told me to go buy ice cream.", zh: "她(tā)叫(jiào)我(wǒ)去(qù)买(mǎi)冰(bīng)淇(qí)淋(lín)。" }
                         ]
                     }
                 ]
