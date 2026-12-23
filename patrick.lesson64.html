@@ -358,15 +358,15 @@
                         ]
                     },
                     {
-                        type: "translatePractice",
+                        type: "practiceReveal",
                         title: "Translate Practice",
-                        note: "Listen to each sentence and try to translate it into English, then check your answer.",
+                        note: "Try to say each sentence in Chinese, then check your answer.",
                         items: [
-                            { zh: "请(qǐng)你(nǐ)喝(hē)茶(chá)。", en: "Please have some tea." },
-                            { zh: "他(tā)请(qǐng)我(wǒ)吃(chī)晚(wǎn)饭(fàn)。", en: "He treated me to dinner." },
-                            { zh: "妈(mā)妈(ma)让(ràng)我(wǒ)去(qù)朋(péng)友(you)家(jiā)玩(wán)。", en: "Mum let me go play at my friend's house." },
-                            { zh: "老(lǎo)师(shī)叫(jiào)我(wǒ)们(men)回(huí)家(jiā)。", en: "The teacher told us to go home." },
-                            { zh: "医(yī)生(shēng)叫(jiào)我(wǒ)多(duō)休(xiū)息(xi)。", en: "The doctor told me to rest more." }
+                            { en: "Please have some tea.", zh: "请(qǐng)你(nǐ)喝(hē)茶(chá)。" },
+                            { en: "He treated me to dinner.", zh: "他(tā)请(qǐng)我(wǒ)吃(chī)晚(wǎn)饭(fàn)。" },
+                            { en: "Mum let me go play at my friend's house.", zh: "妈(mā)妈(ma)让(ràng)我(wǒ)去(qù)朋(péng)友(you)家(jiā)玩(wán)。" },
+                            { en: "The boss told me to do a lot of work.", zh: "老(lǎo)板(bǎn)叫(jiào)我(wǒ)做(zuò)很(hěn)多(duō)工(gōng)作(zuò)。" },
+                            { en: "The doctor told me to rest more.", zh: "医(yī)生(shēng)叫(jiào)我(wǒ)多(duō)休(xiū)息(xi)。" }
                         ]
                     }
                 ]
@@ -434,33 +434,6 @@
                                         <div style="font-size:22px;">${parsePinyin(p.zh)}</div>
                                     </div>
                                 </div>
-                            </div>
-                        </div>`;
-                        counter++;
-                    });
-                    html += `</div>`;
-                } else if (item.type === "translatePractice") {
-                    html += `<div class="grammar-box" ${anchorAttr}>
-                        <div style="font-weight:bold; font-size:17px; color:#8C6239; margin-bottom:8px;">${item.title}</div>`;
-                    if(item.note) html += `<div class="note">${item.note}</div>`;
-                    item.items.forEach(p => {
-                        let revealId = `reveal-${counter}`;
-                        let btnId = `play-btn-${counter}`;
-                        let recId = `rec-${counter}`;
-                        html += `<div class="practice-item">
-                            <div class="sentence-row">
-                                <div class="buttons-group">
-                                    <button class="icon-btn" id="${btnId}" onclick="togglePlayAudio('${p.zh}', '${btnId}')" title="Listen Audio">🔊</button>
-                                    <button class="icon-btn" onclick="toggleRecord(this, '${recId}')" title="Record Audio">🎤</button>
-                                    <button class="icon-btn" id="play-rec-${recId}" title="Play Mine" disabled>▶️</button>
-                                </div>
-                                <div class="text-content">
-                                    <div style="font-size:22px;">${parsePinyin(p.zh)}</div>
-                                </div>
-                            </div>
-                            <button class="control-btn reveal-btn" onclick="toggleReveal('${revealId}')">Show Answer</button>
-                            <div id="${revealId}" style="display:none; margin-top:10px;">
-                                <div class="en-trans" style="font-size:16px;">${p.en}</div>
                             </div>
                         </div>`;
                         counter++;
