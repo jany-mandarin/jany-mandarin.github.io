@@ -109,7 +109,7 @@
     <div class="main-content" id="mainContent">
         <div class="header">
             <h1>HSK 3.0 Textbook Answer Key</h1>
-            <p>《新HSK教程2》 New HSK Course 2, Lessons 1-15</p>
+            <p>New HSK Course 2, Lessons 1-15</p>
         </div>
 
         <div class="controls">
@@ -337,7 +337,7 @@
                 html += `<div style="font-size:19px; margin-bottom:6px;">${parsePinyin(item.promptZh)}</div>`;
                 if (item.promptEn) html += `<div class="en-trans" style="margin-bottom:8px;">${item.promptEn}</div>`;
                 html += `<table style="width:100%; border-collapse:collapse; margin-bottom:10px;">`;
-                html += `<tr style="background:var(--primary); color:#fff;"><th style="padding:6px; text-align:left;">项目 Items</th><th style="padding:6px; text-align:left;">关键词 Key Words</th></tr>`;
+                html += `<tr style="background:var(--primary); color:#fff;"><th style="padding:6px; text-align:left;">Items</th><th style="padding:6px; text-align:left;">Key Words</th></tr>`;
                 item.rows.forEach(r => {
                     html += `<tr><td style="padding:6px; border-bottom:1px solid #eee;">${parsePinyin(r.itemZh)} ${r.itemEn}</td><td style="padding:6px; border-bottom:1px solid #eee;">${parsePinyin(r.keywordZh)}</td></tr>`;
                 });
