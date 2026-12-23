@@ -352,7 +352,7 @@
                         type: "practiceReveal",
                         title: "Picture Practice",
                         items: [
-                            { img: "https://cdn.phototourl.com/member/2026-12-23-845d1f12-a2cb-4d3f-9edc-ab375f27ac50.png", en: "Today's work made me really tired.", zh: "今(jīn)天(tiān)的(de)工(gōng)作(zuò)让(ràng)我(wǒ)很(hěn)累(lèi)。" },
+                            { img: "https://cdn.phototourl.com/member/2026-12-23-845d1f12-a2cb-4d3f-9edc-ab375f27ac50.png", en: "Today's work made me really tired.", zh: "今(jīn)天(tiān)的(de)工(gōng)作(zuò)让(ràng)我(wǒ)很(hěn)累(lèi)。", note: "Here 让 means \"make/cause\" (not \"let\"): 让 + feeling/state = make someone feel that way. This is different from the 让 + verb = \"let someone do something\" pattern taught above." },
                             { img: "https://cdn.phototourl.com/member/2026-12-23-62467aa8-d771-4cfb-bd5e-a1188ce2ef51.png", en: "She asked me to go buy ice cream.", zh: "她(tā)请(qǐng)我(wǒ)去(qù)买(mǎi)冰(bīng)淇(qí)淋(lín)。" },
                             { img: "https://cdn.phototourl.com/member/2026-12-23-b7dfd91c-77c2-4b97-b398-fd158b250992.png", en: "She told me to go buy ice cream.", zh: "她(tā)叫(jiào)我(wǒ)去(qù)买(mǎi)冰(bīng)淇(qí)淋(lín)。" }
                         ]
@@ -434,6 +434,7 @@
                                         <div style="font-size:22px;">${parsePinyin(p.zh)}</div>
                                     </div>
                                 </div>
+                                ${p.note ? `<div class="note" style="margin-top:10px;">${parsePinyin(p.note)}</div>` : ''}
                             </div>
                         </div>`;
                         counter++;
