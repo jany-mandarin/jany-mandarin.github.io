@@ -75,7 +75,7 @@
         .lesson-img { max-width: 100%; border-radius: 8px; margin: 10px 0; border: 1px solid #E6D5B8; display: block; }
 
         .practice-item { margin: 16px 0; padding: 14px; background: #fdfaf6; border: 1px solid #E6D5B8; border-radius: 8px; }
-        .practice-item img.lesson-img { max-width: 420px; }
+        .practice-item img.lesson-img { max-width: 220px; }
         .reveal-btn { font-size: 13px; padding: 6px 12px; }
         .hw-options { font-size: 16px; font-weight: bold; color: #8C6239; margin: 10px 0; }
 
@@ -340,6 +340,12 @@
                             { zh: "请(qǐng)你(nǐ)开(kāi)门(mén)。", en: "Please open the door (polite request).", img: "https://cdn.phototourl.com/member/2026-12-23-f76be838-4b15-4f1b-a4f6-0dafaae52e8d.png" },
                             { zh: "让(ràng)你(nǐ)开(kāi)门(mén)。", en: "Let you open the door (giving permission).", img: "https://cdn.phototourl.com/member/2026-12-23-627d8811-ccd3-4195-b81f-9fb45674cc70.png" },
                             { zh: "叫(jiào)你(nǐ)开(kāi)门(mén)。", en: "Tell you to open the door (an instruction).", img: "https://cdn.phototourl.com/member/2026-12-23-ff1a06e2-fc43-4755-9550-b125192e4d6e.png" }
+                        ]) + buildTable(["请(qǐng)", "让(ràng)", "叫(jiào)"], [
+                            [
+                                "Polite, to ask someone to do you a favour, or to treat someone to something (like a meal).",
+                                "To allow or let someone do something.",
+                                "To tell or get someone to do something, often a boss assigning a task, or a doctor giving an instruction."
+                            ]
                         ])
                     },
                     {
@@ -349,6 +355,18 @@
                             { img: "https://cdn.phototourl.com/member/2026-12-23-845d1f12-a2cb-4d3f-9edc-ab375f27ac50.png", en: "Today's work made me really tired.", zh: "今(jīn)天(tiān)的(de)工(gōng)作(zuò)让(ràng)我(wǒ)很(hěn)累(lèi)。" },
                             { img: "https://cdn.phototourl.com/member/2026-12-23-62467aa8-d771-4cfb-bd5e-a1188ce2ef51.png", en: "She asked me to go buy ice cream.", zh: "她(tā)请(qǐng)我(wǒ)去(qù)买(mǎi)冰(bīng)淇(qí)淋(lín)。" },
                             { img: "https://cdn.phototourl.com/member/2026-12-23-b7dfd91c-77c2-4b97-b398-fd158b250992.png", en: "She told me to go buy ice cream.", zh: "她(tā)叫(jiào)我(wǒ)去(qù)买(mǎi)冰(bīng)淇(qí)淋(lín)。" }
+                        ]
+                    },
+                    {
+                        type: "translatePractice",
+                        title: "Translate Practice",
+                        note: "Listen to each sentence and try to translate it into English, then check your answer.",
+                        items: [
+                            { zh: "请(qǐng)你(nǐ)喝(hē)茶(chá)。", en: "Please have some tea." },
+                            { zh: "他(tā)请(qǐng)我(wǒ)吃(chī)晚(wǎn)饭(fàn)。", en: "He treated me to dinner." },
+                            { zh: "妈(mā)妈(ma)让(ràng)我(wǒ)去(qù)朋(péng)友(you)家(jiā)玩(wán)。", en: "Mum let me go play at my friend's house." },
+                            { zh: "老(lǎo)师(shī)叫(jiào)我(wǒ)们(men)安(ān)静(jìng)。", en: "The teacher told us to be quiet." },
+                            { zh: "医(yī)生(shēng)叫(jiào)我(wǒ)多(duō)休(xiū)息(xi)。", en: "The doctor told me to rest more." }
                         ]
                     }
                 ]
@@ -416,6 +434,33 @@
                                         <div style="font-size:22px;">${parsePinyin(p.zh)}</div>
                                     </div>
                                 </div>
+                            </div>
+                        </div>`;
+                        counter++;
+                    });
+                    html += `</div>`;
+                } else if (item.type === "translatePractice") {
+                    html += `<div class="grammar-box" ${anchorAttr}>
+                        <div style="font-weight:bold; font-size:17px; color:#8C6239; margin-bottom:8px;">${item.title}</div>`;
+                    if(item.note) html += `<div class="note">${item.note}</div>`;
+                    item.items.forEach(p => {
+                        let revealId = `reveal-${counter}`;
+                        let btnId = `play-btn-${counter}`;
+                        let recId = `rec-${counter}`;
+                        html += `<div class="practice-item">
+                            <div class="sentence-row">
+                                <div class="buttons-group">
+                                    <button class="icon-btn" id="${btnId}" onclick="togglePlayAudio('${p.zh}', '${btnId}')" title="Listen Audio">🔊</button>
+                                    <button class="icon-btn" onclick="toggleRecord(this, '${recId}')" title="Record Audio">🎤</button>
+                                    <button class="icon-btn" id="play-rec-${recId}" title="Play Mine" disabled>▶️</button>
+                                </div>
+                                <div class="text-content">
+                                    <div style="font-size:22px;">${parsePinyin(p.zh)}</div>
+                                </div>
+                            </div>
+                            <button class="control-btn reveal-btn" onclick="toggleReveal('${revealId}')">Show Answer</button>
+                            <div id="${revealId}" style="display:none; margin-top:10px;">
+                                <div class="en-trans" style="font-size:16px;">${p.en}</div>
                             </div>
                         </div>`;
                         counter++;
