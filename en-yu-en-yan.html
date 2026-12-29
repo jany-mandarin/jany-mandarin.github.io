@@ -226,8 +226,9 @@
   <div class="upcoming" aria-label="最近預約（美國時間）">
     <p class="upcoming-title">最近預約（美國時間）</p>
     <div class="upcoming-list">
-      <p class="upcoming-item yu"><span class="upcoming-name">恩語</span><span data-upcoming="yu">2026/12/29（二）19:30–20:00</span></p>
-      <p class="upcoming-item yan"><span class="upcoming-name">恩言</span><span data-upcoming="yan">2026/12/30（三）19:30–20:00</span></p>
+      <p class="upcoming-item yu"><span class="upcoming-name">恩語</span><span>2026/12/29（二）19:30–20:00</span></p>
+      <p class="upcoming-item yu"><span class="upcoming-name">恩語</span><span>2026/12/30（三）18:00–18:30</span></p>
+      <p class="upcoming-item yan"><span class="upcoming-name">恩言</span><span>2026/12/30（三）19:30–20:00</span></p>
     </div>
   </div>
 
@@ -579,21 +580,47 @@
     課程時間一過，頁面最上面會自動改顯示「未預約」，下面下一堂也會變回「待預約」，不用手動刪。
   */
   var UPCOMING_BOOKINGS = {
-    yu:  { label: "2026/12/29（二）19:30–20:00", endsAt: "2026-12-30T12:00:00+08:00" },
-    yan: { label: "2026/12/30（三）19:30–20:00", endsAt: "2026-12-31T12:00:00+08:00" }
+    yu: [
+      { label: "2026/12/29（二）19:30–20:00", endsAt: "2026-12-30T12:00:00+08:00" },
+      { label: "2026/12/30（三）18:00–18:30", endsAt: "2026-12-31T10:30:00+08:00" }
+    ],
+    yan: [
+      { label: "2026/12/30（三）19:30–20:00", endsAt: "2026-12-31T12:00:00+08:00" }
+    ]
   };
+  var UPCOMING_NAMES = { yu: "恩語", yan: "恩言" };
+
+  function upcomingBookings(key) {
+    var now = new Date();
+    return (UPCOMING_BOOKINGS[key] || []).filter(function (booking) {
+      return now < new Date(booking.endsAt);
+    });
+  }
 
   function upcomingBooking(key) {
-    var booking = UPCOMING_BOOKINGS[key];
-    return booking && new Date() < new Date(booking.endsAt) ? booking : null;
+    var bookings = upcomingBookings(key);
+    return bookings.length ? bookings[0] : null;
   }
 
   function renderUpcoming() {
+    var list = document.querySelector(".upcoming-list");
+    if (!list) return;
+    list.innerHTML = "";
     ["yu", "yan"].forEach(function (key) {
-      var el = document.querySelector('[data-upcoming="' + key + '"]');
-      var booking = upcomingBooking(key);
-      el.textContent = booking ? booking.label : "未預約";
-      el.parentElement.classList.toggle("is-empty", !booking);
+      var bookings = upcomingBookings(key);
+      var labels = bookings.length ? bookings.map(function (b) { return b.label; }) : ["未預約"];
+      labels.forEach(function (label) {
+        var item = document.createElement("p");
+        item.className = "upcoming-item " + key + (bookings.length ? "" : " is-empty");
+        var name = document.createElement("span");
+        name.className = "upcoming-name";
+        name.textContent = UPCOMING_NAMES[key];
+        var when = document.createElement("span");
+        when.textContent = label;
+        item.appendChild(name);
+        item.appendChild(when);
+        list.appendChild(item);
+      });
     });
   }
 
