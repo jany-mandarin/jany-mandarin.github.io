@@ -222,16 +222,6 @@
 <body>
 <div class="wrap">
 
-  <!-- ===== 最近預約（美國時間；時間過了會自動顯示未預約） ===== -->
-  <div class="upcoming" aria-label="最近預約（美國時間）">
-    <p class="upcoming-title">最近預約（美國時間）</p>
-    <div class="upcoming-list">
-      <p class="upcoming-item yu"><span class="upcoming-name">恩語</span><span>2026/12/29（二）19:30–20:00</span></p>
-      <p class="upcoming-item yu"><span class="upcoming-name">恩語</span><span>2026/12/30（三）18:00–18:30</span></p>
-      <p class="upcoming-item yan"><span class="upcoming-name">恩言</span><span>2026/12/30（三）19:30–20:00</span></p>
-    </div>
-  </div>
-
   <header>
     <p class="hello">Jany 老師的中文課</p>
     <h1><span class="yu">恩語</span> &amp; <span class="yan">恩言</span> 上課紀錄</h1>
@@ -286,12 +276,12 @@
           <h3 style="margin-bottom:12px">錄影播放清單</h3>
           <div class="playlist-frame">
             <iframe title="恩語上課錄影播放清單" data-playlist-frame="yu"
-                    src="https://www.youtube-nocookie.com/embed/IqRYrsUsdtg?list=PL_F6dHObOjXxkrB9zHEd0dTua2UaBqloM"
+                    src="https://www.youtube-nocookie.com/embed/vQlsQOjugYs?list=PL_F6dHObOjXxkrB9zHEd0dTua2UaBqloM"
                     loading="lazy" allowfullscreen
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                     referrerpolicy="strict-origin-when-cross-origin"></iframe>
           </div>
-          <a class="playlist-link" data-playlist-link="yu" href="https://www.youtube.com/watch?v=IqRYrsUsdtg&amp;list=PL_F6dHObOjXxkrB9zHEd0dTua2UaBqloM" target="_blank" rel="noopener"><span class="play" aria-hidden="true"></span>在 YouTube 開啟恩語播放清單</a>
+          <a class="playlist-link" data-playlist-link="yu" href="https://www.youtube.com/watch?v=vQlsQOjugYs&amp;list=PL_F6dHObOjXxkrB9zHEd0dTua2UaBqloM" target="_blank" rel="noopener"><span class="play" aria-hidden="true"></span>在 YouTube 開啟恩語播放清單</a>
         </div>
         <div class="rounds">
           <div class="rounds-head"><h3>看哪一輪</h3></div>
@@ -306,12 +296,12 @@
           <h3 style="margin-bottom:12px">錄影播放清單</h3>
           <div class="playlist-frame">
             <iframe title="恩言上課錄影播放清單" data-playlist-frame="yan"
-                    src="https://www.youtube-nocookie.com/embed/qRkQtCsjFMA?list=PL_F6dHObOjXyyJkG97ILTZh-APtr68ght"
+                    src="https://www.youtube-nocookie.com/embed/TBYYvDvdIIc?list=PL_F6dHObOjXyyJkG97ILTZh-APtr68ght"
                     loading="lazy" allowfullscreen
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                     referrerpolicy="strict-origin-when-cross-origin"></iframe>
           </div>
-          <a class="playlist-link" data-playlist-link="yan" href="https://www.youtube.com/watch?v=qRkQtCsjFMA&amp;list=PL_F6dHObOjXyyJkG97ILTZh-APtr68ght" target="_blank" rel="noopener"><span class="play" aria-hidden="true"></span>在 YouTube 開啟恩言播放清單</a>
+          <a class="playlist-link" data-playlist-link="yan" href="https://www.youtube.com/watch?v=TBYYvDvdIIc&amp;list=PL_F6dHObOjXyyJkG97ILTZh-APtr68ght" target="_blank" rel="noopener"><span class="play" aria-hidden="true"></span>在 YouTube 開啟恩言播放清單</a>
         </div>
         <div class="rounds">
           <div class="rounds-head"><h3>看哪一輪</h3></div>
@@ -342,7 +332,7 @@
     例：19: { date: "2026/12/20", video: "https://www.youtube.com/watch?v=..." }
   */
   var PACK_SIZE = 10;
-  var TOTAL_DONE = { yu: 29, yan: 20 }; /* 恩語累計 29 堂，第三輪 9/10（第 29 堂 2026/12/16，錄影連結已補）；恩言累計 20 堂，第二輪 10/10 已完成（第 20 堂 2026/12/16，錄影連結已補） */
+  var TOTAL_DONE = { yu: 31, yan: 21 }; /* 恩語累計 29 堂，第三輪 9/10（第 29 堂 2026/12/16，錄影連結已補）；恩言累計 20 堂，第二輪 10/10 已完成（第 20 堂 2026/12/16，錄影連結已補） */
   var PAID_TOTAL = { yu: 40, yan: 30 }; /* 媽媽已匯款加下一輪（2026/12/18）：恩語已付到第四輪（累計 40 堂），目前第三輪還剩第 30 堂；恩言已付到第三輪（累計 30 堂），第二輪已上滿，直接進第三輪 0/10 */
   var NAMES = { yu: "恩語", yan: "恩言" };
   var PLAYLISTS = {
@@ -383,7 +373,9 @@
       26: { date: "2026/11/24", video: "https://www.youtube.com/watch?v=_GUfzgFIe-I" },
       27: { date: "2026/12/1", video: "https://www.youtube.com/watch?v=578de5gJbCQ" },
       28: { date: "2026/12/8", video: "https://www.youtube.com/watch?v=HchPYgOZSK4" },
-      29: { date: "2026/12/16", video: "https://www.youtube.com/watch?v=IqRYrsUsdtg" }
+      29: { date: "2026/12/16", video: "https://www.youtube.com/watch?v=IqRYrsUsdtg" },
+      30: { date: "2026/12/29", video: "https://www.youtube.com/watch?v=8M4_thQnKq0" },
+      31: { date: "2026/12/30", video: "https://www.youtube.com/watch?v=vQlsQOjugYs" }
     },
     yan: { /* 恩言，依累計堂數：第 1–10 堂第一輪，第 11–20 堂第二輪（已完成），第三輪第 21–30 堂媽媽已匯款加好 */
       1: { date: "2026/5/21", video: "https://www.youtube.com/watch?v=a0TQJ8GXU7k" },
@@ -405,7 +397,8 @@
       17: { date: "2026/11/25", video: "https://www.youtube.com/watch?v=CcfzXdG505I" },
       18: { date: "2026/11/30", video: "https://www.youtube.com/watch?v=zo_KC9Z4jUk" },
       19: { date: "2026/12/7", video: "https://www.youtube.com/watch?v=zYx5Wo6XW1A" },
-      20: { date: "2026/12/16", video: "https://youtu.be/qRkQtCsjFMA" }
+      20: { date: "2026/12/16", video: "https://youtu.be/qRkQtCsjFMA" },
+      21: { date: "2026/12/30", video: "https://www.youtube.com/watch?v=TBYYvDvdIIc" }
     }
   };
 
