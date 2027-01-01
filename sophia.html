@@ -259,6 +259,15 @@
     font-size:clamp(1.45rem,4.5vw,1.9rem);line-height:1.3;
   }
   .next-lesson .detail{margin:6px 0 0;color:var(--muted)}
+  .meet-btn{
+    display:inline-flex;align-items:center;gap:9px;margin-top:16px;
+    background:var(--teal-ink);color:var(--surface);text-decoration:none;
+    font-weight:800;font-size:1.02rem;line-height:1.2;
+    padding:12px 20px;border-radius:999px;box-shadow:var(--shadow);
+  }
+  .meet-btn svg{flex:0 0 auto}
+  .meet-btn:hover{filter:brightness(1.12)}
+  .meet-btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
   .next-lesson .recent{
     margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line);
     color:var(--muted);font-weight:600;
@@ -346,7 +355,8 @@
     Preply 42 堂 + 後來 21 堂 = 總共 63 堂。
     後來付了五輪、每輪 5 堂（共 25 堂），已用 21 堂，還剩 4 堂。
     目前是第五輪（2026/11/23 付），已上 1 堂（波士頓時間 2026/12/03 20:30，累計第 63 堂），剩 4 堂。
-    下一堂已預約：波士頓時間 2027/01/12（週二）21:00（台灣 2027/01/13 10:00），是累計第 64 堂；
+    下一堂已預約：波士頓時間 2027/01/12（週二）21:00（台灣 2027/01/13 10:00），是累計第 64 堂，
+    Google Meet 連結 https://meet.google.com/sof-qwev-zzi 放在下一堂課卡片的按鈕上，課結束後自動隱藏；
     先顯示在頁面上，堂數不先扣，上完才扣（上完後總堂數 64、剩 3、第五輪 2/5）。
     預約時間過了之後，頁面會自動把「下一堂課」改成尚未預約，等上完再手動更新堂數。
     她住波士頓，頁面上的上課日期時間都是波士頓時間（America/New_York），由台灣行事曆時間換算；Calendly 也帶 timezone=America/New_York。
@@ -488,6 +498,10 @@
     <p class="label">Your next lesson</p>
     <p class="when" id="nextLessonWhen">Tuesday, January 12, 2027 at 9:00 PM</p>
     <p class="detail" id="nextLessonDetail">Boston time (America/New_York) &middot; Lesson 64. This lesson is booked, and it will be counted after we meet, so your remaining lessons stay at 4 for now. See you then!</p>
+    <a class="meet-btn" id="meetBtn" href="https://meet.google.com/sof-qwev-zzi" target="_blank" rel="noopener">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 8-6 4 6 4V8Z"></path><rect x="2" y="6" width="14" height="12" rx="2"></rect></svg>
+      Join Google Meet
+    </a>
     <p class="recent">Most recent lesson: <strong>Lesson 63 &middot; December 3, 2026 at 8:30 PM Boston time</strong></p>
   </article>
 
@@ -614,6 +628,8 @@
       document.getElementById("nextLessonWhen").textContent = "No next lesson booked yet";
       document.getElementById("nextLessonDetail").textContent =
         "Pick a time below whenever you are ready. I look forward to seeing you again!";
+      var meetBtn = document.getElementById("meetBtn");
+      if (meetBtn) meetBtn.remove();
       var row = document.getElementById("lesson64");
       row.classList.remove("booked");
       var badge = row.querySelector(".badge");
