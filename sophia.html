@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-season="christmas">
+<html lang="en" data-season="newyear">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -8,12 +8,13 @@
 <title>Sophia Lesson Record</title>
 <script>
   /* Seasonal theme, chosen from the visitor's date:
-     Dec 1-26 Christmas, Dec 27-Feb winter, Mar-May spring,
-     Jun-Aug summer, Sep-Nov autumn. */
+     Dec 1-26 Christmas, Dec 27-Jan 15 New Year, Jan 16-Feb winter,
+     Mar-May spring, Jun-Aug summer, Sep-Nov autumn. */
   (function () {
     var now = new Date(), m = now.getMonth() + 1, d = now.getDate(), s;
     if (m === 12 && d <= 26) s = "christmas";
-    else if (m === 12 || m <= 2) s = "winter";
+    else if ((m === 12 && d >= 27) || (m === 1 && d <= 15)) s = "newyear";
+    else if (m <= 2) s = "winter";
     else if (m <= 5) s = "spring";
     else if (m <= 8) s = "summer";
     else s = "autumn";
@@ -66,6 +67,15 @@
     --orn1:#dbe7f2; --orn2:#7fb0d6; --orn3:#b0526b;
     --bulb1:#7fb0d6; --bulb2:#dbe7f2; --bulb3:#b0526b; --bulb4:#e9b44c;
   }
+  html[data-season="newyear"]{
+    --bg:#eceef7; --surface-2:#f0f1fa; --ink:#232946; --muted:#5b6284; --line:#d3d8ec;
+    --coral:#bf2f45; --coral-soft:#fae8ec; --coral-ink:#a32439;
+    --teal:#2f3a8f; --teal-soft:#e2e5f8; --teal-ink:#28327a;
+    --gold:#c9962e; --shadow:0 10px 30px rgba(35,41,70,.10);
+    --foliage:#2f3a8f; --foliage-deep:#232946; --ground:#d9ddf2;
+    --orn1:#bf2f45; --orn2:#e0aa3e; --orn3:#7c8cf0;
+    --bulb1:#e0aa3e; --bulb2:#bf2f45; --bulb3:#7c8cf0; --bulb4:#e58aa5;
+  }
   @media (prefers-color-scheme: dark){
     :root{
       --bg:#0e1a15; --surface:#17251e; --surface-2:#1d2f26;
@@ -98,6 +108,12 @@
       --coral:#ef9db0; --coral-soft:#3a2530; --coral-ink:#f7bcc9;
       --teal:#7fc4d6; --teal-soft:#1c3442; --teal-ink:#a9dcea;
       --foliage:#35705f; --foliage-deep:#28594c; --ground:#31445c;
+    }
+    html[data-season="newyear"]{
+      --bg:#10132a; --surface:#1b1f42; --surface-2:#232950; --ink:#f4f1e4; --muted:#b9bde0; --line:#363e73;
+      --coral:#ff8fa3; --coral-soft:#3d2438; --coral-ink:#ffb3c0;
+      --teal:#a9b4ff; --teal-soft:#262c5c; --teal-ink:#c3cbff;
+      --foliage:#a9b4ff; --foliage-deep:#c3cbff; --ground:#2c3263;
     }
   }
   *{box-sizing:border-box}
@@ -170,6 +186,28 @@
   html[data-season="summer"] .tree .snow-cap,
   html[data-season="autumn"] .tree .snow-cap{display:none}
 
+  /* New Year artwork: fireworks over a skyline, shown only in newyear season */
+  .newyear-art{display:none}
+  html[data-season="newyear"] .tree{display:none}
+  html[data-season="newyear"] .tree.newyear-art{display:block}
+  .newyear-art .fw{fill:none;stroke-width:3.5;stroke-linecap:round}
+  .newyear-art .fw-gold{stroke:var(--gold)}
+  .newyear-art .fw-red{stroke:var(--coral)}
+  .newyear-art .fw-indigo{stroke:var(--teal)}
+  .newyear-art .fw-dot-gold{fill:var(--gold)}
+  .newyear-art .fw-dot-red{fill:var(--coral)}
+  .newyear-art .fw-dot-indigo{fill:var(--teal)}
+  .newyear-art .spark{fill:var(--gold);animation:twinkle 2.2s ease-in-out infinite}
+  .newyear-art .skyline{fill:var(--foliage-deep)}
+  .newyear-art .window{fill:var(--gold)}
+  .newyear-art .year{
+    font-family:"Newsreader",Georgia,serif;font-weight:700;font-size:46px;
+    fill:var(--coral-ink);letter-spacing:2px;
+  }
+  @media (prefers-reduced-motion: reduce){
+    .newyear-art .spark{animation:none}
+  }
+
   /* ---------- summary ---------- */
   .summary{display:grid;grid-template-columns:1.25fr 1fr;gap:16px}
   @media (max-width:620px){ .summary{grid-template-columns:1fr} }
@@ -221,12 +259,18 @@
     font-size:clamp(1.45rem,4.5vw,1.9rem);line-height:1.3;
   }
   .next-lesson .detail{margin:6px 0 0;color:var(--muted)}
+  .next-lesson .recent{
+    margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line);
+    color:var(--muted);font-weight:600;
+  }
+  .next-lesson .recent strong{color:var(--ink)}
   .badge{
     display:inline-block;vertical-align:2px;margin-left:8px;
     background:var(--coral-soft);color:var(--coral-ink);
     border:1px solid var(--line);border-radius:999px;padding:1px 10px;
     font-size:.82rem;font-weight:800;white-space:nowrap;
   }
+  .badge.recent{background:var(--teal-soft);color:var(--teal-ink)}
   li.booked .no{border-color:var(--coral);color:var(--coral-ink);background:var(--coral-soft)}
   li.booked .lesson-title{color:var(--ink)}
 
@@ -311,19 +355,61 @@
     紀錄由最新列到最舊：目前這輪在最上面，已上的課由新到舊，
     還沒用的課排在目前這輪已上課的下面。
     之後上完一堂課，記得同時改：總堂數、還剩堂數、目前這輪的圓點，
-    並把那堂「not used yet」改成日期、移到目前這輪的最上面。
+    並把那堂「not used yet」改成日期、移到目前這輪的最上面；
+    上方卡片的「Most recent lesson」和歷史紀錄裡的 Most recent 標籤也要移到最新那堂。
     季節氛圍會依打開頁面的日期自動換：12/1-12/26 聖誕節、
-    12/27-2 月冬天、3-5 月春天、6-8 月夏天、9-11 月秋天，
-    顏色、祝福、樹和飄落效果（雪／花瓣／落葉）都會跟著換，不用手動改。
+    12/27-1/15 新年（煙火、2027、五彩紙屑）、1/16-2 月冬天、
+    3-5 月春天、6-8 月夏天、9-11 月秋天，
+    顏色、祝福、插圖和飄落效果都會跟著換，不用手動改。
+    跨年後記得把新年插圖裡的年份（2027）改成新的一年。
   -->
 
   <header>
     <div class="header-text">
-      <p class="greeting"><span class="g-dot" aria-hidden="true"></span><span id="seasonGreeting">Merry Christmas, Sophia</span></p>
+      <p class="greeting"><span class="g-dot" aria-hidden="true"></span><span id="seasonGreeting">Happy New Year, Sophia</span></p>
       <p class="hello">Mandarin lessons with Jany</p>
       <h1><span class="name">Sophia&rsquo;s</span> lesson record</h1>
       <p class="sub">A simple record of our lessons together. Thank you for learning with me, Sophia.</p>
-      <p class="wish" id="seasonWish">Wishing you a warm and restful holiday.</p>
+      <p class="wish" id="seasonWish">Wishing you a happy and healthy 2027.</p>
+    </div>
+    <div class="tree newyear-art" aria-hidden="true">
+      <svg viewBox="0 0 220 262">
+        <!-- fireworks -->
+        <g class="fw fw-gold">
+          <path d="M110 30 V14 M110 78 V94 M86 54 H70 M134 54 H150 M93 37 L82 26 M127 37 L138 26 M93 71 L82 82 M127 71 L138 82"></path>
+        </g>
+        <circle class="fw-dot-gold" cx="110" cy="54" r="5"></circle>
+        <circle class="fw-dot-red" cx="110" cy="8" r="3"></circle>
+        <circle class="fw-dot-indigo" cx="62" cy="54" r="3"></circle>
+        <circle class="fw-dot-red" cx="158" cy="54" r="3"></circle>
+        <g class="fw fw-red">
+          <path d="M46 104 V92 M46 140 V152 M28 122 H16 M64 122 H76 M33 109 L25 101 M59 109 L67 101 M33 135 L25 143 M59 135 L67 143"></path>
+        </g>
+        <circle class="fw-dot-red" cx="46" cy="122" r="4"></circle>
+        <g class="fw fw-indigo">
+          <path d="M174 104 V92 M174 140 V152 M156 122 H144 M192 122 H204 M161 109 L153 101 M187 109 L195 101 M161 135 L153 143 M187 135 L195 143"></path>
+        </g>
+        <circle class="fw-dot-indigo" cx="174" cy="122" r="4"></circle>
+        <!-- sparkles -->
+        <polygon class="spark" points="78,96 80.5,102 86,104 80.5,106 78,112 75.5,106 70,104 75.5,102"></polygon>
+        <polygon class="spark" points="142,88 144,93 149,95 144,97 142,102 140,97 135,95 140,93" style="animation-delay:.7s"></polygon>
+        <polygon class="spark" points="110,118 112,123 117,125 112,127 110,132 108,127 103,125 108,123" style="animation-delay:1.3s"></polygon>
+        <!-- year -->
+        <text class="year" x="110" y="192" text-anchor="middle">2027</text>
+        <!-- skyline -->
+        <path class="skyline" d="M6 262 V226 H34 V210 H58 V232 H84 V216 H110 V206 H136 V230 H160 V212 H186 V228 H214 V262 Z"></path>
+        <g>
+          <rect class="window" x="15" y="236" width="6" height="8"></rect>
+          <rect class="window" x="42" y="220" width="6" height="8"></rect>
+          <rect class="window" x="66" y="242" width="6" height="8"></rect>
+          <rect class="window" x="92" y="226" width="6" height="8"></rect>
+          <rect class="window" x="118" y="216" width="6" height="8"></rect>
+          <rect class="window" x="118" y="236" width="6" height="8"></rect>
+          <rect class="window" x="144" y="240" width="6" height="8"></rect>
+          <rect class="window" x="168" y="222" width="6" height="8"></rect>
+          <rect class="window" x="194" y="238" width="6" height="8"></rect>
+        </g>
+      </svg>
     </div>
     <div class="tree" aria-hidden="true">
       <svg viewBox="0 0 220 262">
@@ -402,6 +488,7 @@
     <p class="label">Your next lesson</p>
     <p class="when" id="nextLessonWhen">Tuesday, January 12, 2027 at 9:00 PM</p>
     <p class="detail" id="nextLessonDetail">Boston time (America/New_York) &middot; Lesson 64. This lesson is booked, and it will be counted after we meet, so your remaining lessons stay at 4 for now. See you then!</p>
+    <p class="recent">Most recent lesson: <strong>Lesson 63 &middot; December 3, 2026 at 8:30 PM Boston time</strong></p>
   </article>
 
   <section>
@@ -426,7 +513,7 @@
         <span class="status">1 of 5 used &middot; 4 left</span>
       </div>
       <ol class="lessons">
-        <li class="done"><span class="no">63</span><div class="lesson-main"><span class="lesson-title">Lesson 63</span> <span class="lesson-date">&middot; December 3, 2026 at 8:30 PM Boston time</span></div></li>
+        <li class="done"><span class="no">63</span><div class="lesson-main"><span class="lesson-title">Lesson 63</span><span class="badge recent">Most recent</span> <span class="lesson-date">&middot; December 3, 2026 at 8:30 PM Boston time</span></div></li>
         <li class="todo booked" id="lesson64"><span class="no">64</span><div class="lesson-main"><span class="lesson-title">Lesson 64</span><span class="badge">Booked</span> <span class="lesson-date">&middot; <span id="lesson64Date">January 12, 2027 at 9:00 PM Boston time</span></span></div></li>
         <li class="todo"><span class="no">65</span><div class="lesson-main"><span class="lesson-title">Lesson 65</span> <span class="lesson-date">&middot; not used yet</span></div></li>
         <li class="todo"><span class="no">66</span><div class="lesson-main"><span class="lesson-title">Lesson 66</span> <span class="lesson-date">&middot; not used yet</span></div></li>
@@ -508,14 +595,12 @@
     /* ----- seasonal greeting (simple English) ----- */
     var greetings = {
       christmas: ["Merry Christmas, Sophia", "Wishing you a warm and restful holiday."],
+      newyear: ["Happy New Year, Sophia", "Wishing you a happy and healthy " + (now.getMonth() === 11 ? now.getFullYear() + 1 : now.getFullYear()) + "."],
       winter: ["Warm winter wishes, Sophia", "Stay warm and take good care."],
       spring: ["Happy spring, Sophia", "Wishing you a bright and gentle spring."],
       summer: ["Happy summer, Sophia", "Wishing you sunny days and good rest."],
       autumn: ["Happy autumn, Sophia", "Wishing you a cozy and colorful autumn."]
     };
-    if (now.getMonth() === 0 && now.getDate() <= 15) {
-      greetings.winter = ["Happy New Year, Sophia", "Wishing you a happy and healthy new year."];
-    }
     var g = greetings[season] || greetings.christmas;
     document.getElementById("seasonGreeting").textContent = g[0];
     document.getElementById("seasonWish").textContent = g[1];
@@ -570,6 +655,7 @@
     var canvas = document.getElementById("seasonFx");
     var ctx = canvas.getContext("2d");
     var palettes = {
+      newyear: ["rgba(224,170,62,", "rgba(191,47,69,", "rgba(124,140,240,", "rgba(229,138,165,"],
       christmas: ["rgba(255,255,255,", "rgba(255,255,255,", "rgba(233,180,76,"],
       winter: ["rgba(255,255,255,", "rgba(219,231,242,"],
       spring: ["rgba(242,180,200,", "rgba(233,150,178,", "rgba(255,255,255,"],
@@ -587,7 +673,7 @@
       return {
         x: Math.random() * W,
         y: seedTop ? Math.random() * H : -12,
-        r: leafy ? 3.5 + Math.random() * 3.5 : 1.2 + Math.random() * 2.4,
+        r: (leafy || season === "newyear") ? 3.5 + Math.random() * 3.5 : 1.2 + Math.random() * 2.4,
         vy: 0.35 + Math.random() * 0.75,
         sway: Math.random() * Math.PI * 2,
         swaySpeed: 0.004 + Math.random() * 0.01,
@@ -611,7 +697,14 @@
           var x = p.x + Math.sin(p.sway) * 22;
           ctx.fillStyle = p.color + p.alpha + ")";
           ctx.beginPath();
-          if (leafy) {
+          if (season === "newyear") {
+            /* confetti: small tumbling rectangles */
+            ctx.save();
+            ctx.translate(x, p.y);
+            ctx.rotate(p.rot);
+            ctx.fillRect(-p.r, -p.r * 0.45, p.r * 2, p.r * 0.9);
+            ctx.restore();
+          } else if (leafy) {
             ctx.ellipse(x, p.y, p.r, p.r * 0.55, p.rot, 0, Math.PI * 2);
           } else {
             ctx.arc(x, p.y, p.r, 0, Math.PI * 2);
